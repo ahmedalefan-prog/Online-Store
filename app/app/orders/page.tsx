@@ -1,41 +1,53 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Icon } from "@/components/Icon";
+import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
 import { OrderRow } from "@/components/OrderBits";
-import { Screen, TabHeader } from "@/components/Shell";
-import { Button, Chip, Empty, Sep } from "@/components/ui";
+import { Screen } from "@/components/Shell";
+import { Button, Empty, Segmented, Sep } from "@/components/ui";
 import { payStatus } from "@/lib/data/orders";
 import { useData } from "@/lib/data/store";
 import { toLatinDigits } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
-import { TODAY } from "@/lib/jalali";
+import { addDays, monthOf, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
-import type { OrderStatus, PayStatus, Source } from "@/lib/types";
+import type { Order, OrderStatus, PayStatus, Source } from "@/lib/types";
 
-const STATUSES: OrderStatus[] = ["new", "delivered", "cancelled"];
+type Tab = "open" | "delivered" | "cancelled";
+type Range = "today" | "week" | "month";
 const PAYS: PayStatus[] = ["unpaid", "partial", "paid"];
 const SOURCES: Source[] = ["whatsapp", "telegram", "walkin", "instagram"];
+const RANGES: Range[] = ["today", "week", "month"];
+
+/** Needs action: not yet delivered, or delivered/not-yet-delivered with money still owed. */
+const isOpen = (o: Order) => o.status !== "cancelled" && (o.status === "new" || payStatus(o) !== "paid");
 
 export default function OrdersPage() {
   const { tr, t, fmt } = useSession();
   const q = useQ();
   const data = useData();
   const state = q.get("state");
-  const qStatus = q.get("status") as OrderStatus | null;
-  const [status, setStatus] = useState<OrderStatus | null>(STATUSES.includes(qStatus as OrderStatus) ? qStatus : null);
-  const [pay, setPay] = useState<PayStatus | null>(null);
-  const [source, setSource] = useState<Source | null>(null);
-  const [today, setToday] = useState(false);
-  const [text, setText] = useState("");
+  const qStatus = q.get("status");
+  const qTab = q.get("tab") ?? (qStatus === "delivered" || qStatus === "cancelled" ? qStatus : "open");
+  const [tab, setTab] = useState<Tab>(qTab === "delivered" || qTab === "cancelled" ? qTab : "open");
+  const [delivery, setDelivery] = useState<"new" | "delivered" | null>(qStatus === "new" ? "new" : null);
+  const [pay, setPay] = useState<PayStatus | null>(PAYS.find((p) => p === q.get("pay")) ?? null);
+  const [source, setSource] = useState<Source | null>(SOURCES.find((s) => s === q.get("source")) ?? null);
+  const [range, setRange] = useState<Range | null>(RANGES.find((r) => r === q.get("range")) ?? null);
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [text, setText] = useState(q.get("find") ?? "");
+  const [sheet, setSheet] = useState(q.get("sheet") === "filter");
 
-  const list = useMemo(() => {
+  // Everything except the tab, so the tab counts always match what the sheet and search leave.
+  const base = useMemo(() => {
     if (state === "empty" || state === "no-results") return [];
     const needle = toLatinDigits(text).trim().toLowerCase();
     return data.orders.filter((o) => {
-      if (status && o.status !== status) return false;
+      if (delivery && o.status !== delivery) return false;
       if (pay && payStatus(o) !== pay) return false;
       if (source && o.source !== source) return false;
-      if (today && o.date !== TODAY) return false;
+      if (range === "today" && o.date !== TODAY) return false;
+      if (range === "week" && o.date < addDays(TODAY, -6)) return false;
+      if (range === "month" && monthOf(o.date) !== monthOf(TODAY)) return false;
       if (needle) {
         const c = data.customers.find((x) => x.id === o.customerId);
         const hay = `${o.number} ${c?.name ?? ""} ${c?.phone ?? ""}`.toLowerCase();
@@ -43,57 +55,65 @@ export default function OrdersPage() {
       }
       return true;
     });
-  }, [data, state, status, pay, source, today, text]);
+  }, [data, state, delivery, pay, source, range, text]);
+
+  const counts = { open: base.filter(isOpen).length, delivered: base.filter((o) => o.status === "delivered").length, cancelled: base.filter((o) => o.status === "cancelled").length };
+  const list = base.filter((o) => (tab === "open" ? isOpen(o) : o.status === (tab as OrderStatus)));
 
   const groups = useMemo(() => {
-    const m = new Map<string, typeof list>();
+    const m = new Map<string, Order[]>();
     for (const o of list) m.set(o.date, [...(m.get(o.date) ?? []), o]);
     return [...m.entries()];
   }, [list]);
 
-  const filtered = !!(status || pay || source || today || text);
-  const clear = () => { setStatus(null); setPay(null); setSource(null); setToday(false); setText(""); };
+  const rangeLabel = (r: Range) => (r === "today" ? t("c.today") : r === "week" ? tr("{n} روز اخیر", { n: fmt.id(7) }) : tr("این ماه"));
+  const filterGroups: FilterGroup[] = [
+    { id: "delivery", label: tr("وضعیت تحویل"), value: delivery, onChange: (v) => setDelivery(v as typeof delivery), options: [{ value: "new", label: t("st.new") }, { value: "delivered", label: t("st.delivered") }] },
+    { id: "pay", label: tr("وضعیت پرداخت"), value: pay, onChange: (v) => setPay(v as PayStatus | null), options: PAYS.map((p) => ({ value: p, label: t(`pay.${p}` as Key) })) },
+    { id: "source", label: t("orders.source"), value: source, onChange: (v) => setSource(v as Source | null), options: SOURCES.map((s) => ({ value: s, label: t(`src.${s}` as Key) })) },
+    { id: "range", label: t("orders.date"), value: range, onChange: (v) => setRange(v as Range | null), options: RANGES.map((r) => ({ value: r, label: rangeLabel(r) })) },
+  ];
+  const active = [delivery && t(`st.${delivery}` as Key), pay && t(`pay.${pay}` as Key), source && t(`src.${source}` as Key), range && rangeLabel(range)].filter(Boolean) as string[];
+  const clearFilters = () => { setDelivery(null); setPay(null); setSource(null); setRange(null); };
+  const clearAll = () => { clearFilters(); setText(""); setSearchOpen(false); };
+  const narrowed = active.length > 0 || text.trim() !== "";
 
   return (
-    <Screen header={<TabHeader title={t("orders.title")} />} tab="orders" fab>
-      <div className="space-y-1 px-4 pt-3">
-        <label htmlFor="order-search" className="sr-only">{t("c.search")}</label>
-        <div className="relative">
-          <Icon name="search" size={20} className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
-          <input id="order-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("orders.search")}
-            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-base placeholder:text-muted" />
-        </div>
+    <Screen
+      header={<ListHeader title={t("orders.title")} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: t("orders.search") }} filter={{ count: active.length, onOpen: () => setSheet(true) }} />}
+      tab="orders" fab>
+      <div className="px-4 pt-3">
+        <Segmented compact label={tr("نوع سفارش")} value={tab} onChange={setTab} options={[
+          { value: "open", label: tr("باز"), count: counts.open },
+          { value: "delivered", label: t("st.delivered"), count: counts.delivered },
+          { value: "cancelled", label: t("st.cancelled"), count: counts.cancelled },
+        ]} />
       </div>
-      <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
-        {STATUSES.map((s) => <Chip key={s} selected={status === s} onClick={() => setStatus(status === s ? null : s)}>{t(`st.${s}` as Key)}</Chip>)}
-        <span className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
-        {PAYS.map((s) => <Chip key={s} selected={pay === s} onClick={() => setPay(pay === s ? null : s)}>{t(`pay.${s}` as Key)}</Chip>)}
-        <span className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
-        {SOURCES.map((s) => <Chip key={s} selected={source === s} onClick={() => setSource(source === s ? null : s)}>{t(`src.${s}` as Key)}</Chip>)}
-        <span className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
-        <Chip selected={today} icon="calendar" onClick={() => setToday(!today)}>{t("c.today")}</Chip>
-      </div>
+      <ActiveFilters labels={active} onClear={clearFilters} />
 
       {list.length === 0 ? (
-        state === "empty" || (!filtered && state !== "no-results") ? (
+        state === "empty" || (!narrowed && state !== "no-results" && data.orders.length === 0) ? (
           <Empty icon="orders" text={t("orders.empty")} action={<Button href="/orders/new">{t("home.firstOrder")}</Button>} />
+        ) : narrowed || state === "no-results" ? (
+          <Empty icon="search" text={t("orders.noResults")} action={<Button variant="secondary" onClick={clearAll}>{t("c.clearFilters")}</Button>} />
         ) : (
-          <Empty icon="search" text={t("orders.noResults")} action={<Button variant="secondary" onClick={clear}>{t("c.clearFilters")}</Button>} />
+          <Empty icon="check" text={tab === "open" ? tr("همهٔ سفارش‌ها تحویل و پرداخت شده است") : tr("سفارشی در این بخش نیست")} />
         )
       ) : (
-        <div className="space-y-4 px-4 pb-4">
+        <div className="space-y-3 px-4 pt-3 pb-4">
           {groups.map(([date, rows]) => (
             <section key={date} aria-label={fmt.date(date)}>
-              <h2 className="mb-1 text-sm font-semibold text-muted">
+              <h2 className="mb-1 px-1 text-xs font-semibold text-muted">
                 {date === TODAY ? tr("{today}، ", { today: t("c.today") }) : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
               </h2>
               <div className="divide-y divide-line overflow-hidden card">
-                {rows.map((o) => <OrderRow key={o.number} order={o} customer={data.customers.find((c) => c.id === o.customerId)} />)}
+                {rows.map((o) => <OrderRow key={o.number} order={o} showAge={tab === "open"} customer={data.customers.find((c) => c.id === o.customerId)} />)}
               </div>
             </section>
           ))}
         </div>
       )}
+      <FilterSheet open={sheet} onClose={() => setSheet(false)} groups={filterGroups} resultCount={list.length} activeCount={active.length} onClear={clearFilters} />
     </Screen>
   );
 }

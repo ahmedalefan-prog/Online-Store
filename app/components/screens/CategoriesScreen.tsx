@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
-import { DetailHeader, Screen } from "@/components/Shell";
+import { ListHeader } from "@/components/ListBar";
+import { Screen } from "@/components/Shell";
 import { Button, Chip, Empty, Notice, Section, Segmented, Tag, TextField, Sep } from "@/components/ui";
 import { useActions, useData } from "@/lib/data/store";
 import { useQ, useSession } from "@/lib/session";
@@ -23,10 +24,15 @@ export function CategoriesScreen() {
   const data = useData();
   const [editing, setEditing] = useState<Category | "new" | null>(q.get("sheet") === "add" ? "new" : q.get("edit") ? data.categories.find((c) => c.id === q.get("edit")) ?? null : null);
   const systemLabel = (s: System) => (s === "letters" ? tr("حروفی") : s === "numbers" ? tr("عددی") : tr("فری‌سایز"));
-  const list = q.get("state") === "empty" ? [] : data.categories;
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [text, setText] = useState(q.get("find") ?? "");
+  const all = q.get("state") === "empty" ? [] : data.categories;
+  const list = all.filter((c) => !text.trim() || c.name.includes(text.trim()));
   return (
-    <Screen header={<DetailHeader title={tr("دسته‌ها و سایزها")} backHref="/more" extra={<Button size="sm" icon="plus" onClick={() => setEditing("new")}>{tr("دستهٔ جدید")}</Button>} />}>
-      {list.length === 0 ? (
+    <Screen header={<ListHeader title={tr("دسته‌ها و سایزها")} backHref="/more" add={{ label: tr("جدید"), name: tr("دستهٔ جدید"), onClick: () => setEditing("new") }} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("نام دسته") }} />}>
+      {list.length === 0 && all.length > 0 ? (
+        <Empty icon="search" text={tr("دسته‌ای پیدا نشد")} action={<Button variant="secondary" onClick={() => { setText(""); setSearchOpen(false); }}>{tr("پاک کردن جستجو")}</Button>} />
+      ) : list.length === 0 ? (
         <Empty icon="tag" text={tr("هنوز دسته‌ای ندارید")} action={<Button icon="plus" onClick={() => setEditing("new")}>{tr("دستهٔ جدید")}</Button>} />
       ) : (
         <Section>

@@ -34,7 +34,7 @@ export function Button({ variant = "primary", size = "md", icon, loading, href, 
       <span>{children}</span>
     </>
   );
-  if (href && !disabled) return <Link href={href} className={cls}>{inner}</Link>;
+  if (href && !disabled) return <Link href={href} className={cls} aria-label={rest["aria-label"]}>{inner}</Link>;
   return (
     <button type="button" className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest}>
       {inner}
@@ -160,15 +160,16 @@ export function Stepper({ value, onChange, min = 0, max = 99, label }: { value: 
   );
 }
 
-export function Segmented<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string }) {
+export function Segmented<T extends string>({ value, onChange, options, label, compact }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; count?: number }[]; label: string; compact?: boolean }) {
+  const { fmt } = useSession();
   return (
     <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col rounded-full border border-line bg-panel p-1">
       {options.map((o) => {
         const on = o.value === value;
         return (
           <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-semibold ${on ? "bg-accent text-accent-ink" : "text-ink hover:bg-soft"}`}>
-            {on ? <Icon name="check" size={16} /> : null}{o.label}
+            className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm font-semibold ${on ? "bg-accent text-accent-ink" : "text-ink hover:bg-soft"}`}>
+            {on && !compact ? <Icon name="check" size={16} /> : null}<span>{o.label}</span>{o.count !== undefined ? <span className={`text-sm ${on ? "opacity-80" : "text-muted"}`}><bdi>{fmt.id(o.count)}</bdi></span> : null}
           </button>
         );
       })}

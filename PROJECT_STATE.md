@@ -101,6 +101,8 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
+- v5 (2026-11-29): owner said orders were chaotic and the search/filter-chip bar on every page should be collapsible → list pattern (collapsed search, one filter sheet, segmented Orders tabs باز/تحویل‌شده/لغوشده, two-line rows, pills only when outstanding). Open question: a delivered-but-unpaid order appears in both باز and تحویل‌شده.
+- Label printer recommendation written (`hardware/label-printer.md`): Xprinter XP-365B USB+Bluetooth (TSPL, bitmap printing), alternative XP-P323B (battery). Waiting on: do power cuts happen often in the shop? Bench test before writing printer code.
 - Fix loops so far: 1 (middle-dot separator read as Persian zero, found by orchestrator review).
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 

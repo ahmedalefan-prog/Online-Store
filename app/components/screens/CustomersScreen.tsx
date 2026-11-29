@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Sheet } from "@/components/Sheet";
-import { DetailHeader, Screen } from "@/components/Shell";
-import { BigFigure, BigMoney, Button, Chip, Digits, Empty, Money, Section, StripCard, Tag, TextField, Thumb, Sep } from "@/components/ui";
+import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
+import { Screen } from "@/components/Shell";
+import { BigFigure, BigMoney, Button, Digits, Empty, Money, Section, StripCard, Tag, TextField, Thumb, Sep } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { customerDebt, dueRows } from "@/lib/data/orders";
 import { useActions, useData } from "@/lib/data/store";
@@ -20,7 +21,9 @@ export function CustomersScreen() {
   const state = q.get("state");
   const data = useData();
   const [filter, setFilter] = useState<Filter>(q.get("filter") === "debt" ? "debt" : q.get("filter") === "overdue" ? "overdue" : "all");
-  const [text, setText] = useState("");
+  const [text, setText] = useState(q.get("find") ?? "");
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [sheet, setSheet] = useState(q.get("sheet") === "filter");
   const [add, setAdd] = useState(q.get("sheet") === "add");
 
   const rows = useMemo(() => {
@@ -37,32 +40,27 @@ export function CustomersScreen() {
     return rows.filter((r) => (filter === "all" || (filter === "debt" ? r.debt > 0 : r.late)) && (!n || normText(r.c.name).includes(n) || (pk.length >= 3 && phoneKey(r.c.phone ?? "").includes(pk))));
   }, [rows, filter, text, state]);
 
+  const filterGroups: FilterGroup[] = [
+    { id: "debt", label: tr("وضعیت بدهی"), value: filter === "all" ? null : filter, onChange: (v) => setFilter((v as Filter | null) ?? "all"),
+      options: [{ value: "debt", label: tr("دارای بدهی ({n})", { n: fmt.id(debtors.length) }) }, { value: "overdue", label: tr("معوق") }] },
+  ];
+  const active = filter === "all" ? [] : [filter === "debt" ? tr("دارای بدهی") : tr("معوق")];
+
   return (
-    <Screen header={<DetailHeader title={tr("مشتریان")} backHref="/more" extra={<Button size="sm" icon="plus" onClick={() => setAdd(true)}>{tr("مشتری جدید")}</Button>} />}>
+    <Screen header={<ListHeader title={tr("مشتریان")} backHref="/more" add={{ label: tr("جدید"), name: tr("مشتری جدید"), onClick: () => setAdd(true) }} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("نام یا تلفن مشتری") }} filter={{ count: active.length, onOpen: () => setSheet(true) }} />}>
       <Section>
         <StripCard strip={totalDebt > 0 ? "orange" : undefined} pad="px-4 py-4">
           <BigFigure caption={tr("جمع بدهی مشتریان")}><BigMoney v={totalDebt} /></BigFigure>
           <p className="mt-1 text-center text-sm text-muted">{tr("{n} مشتری بدهکار از {all} مشتری", { n: fmt.id(debtors.length), all: fmt.id(rows.length) })}</p>
         </StripCard>
       </Section>
-      <div className="px-4">
-        <label htmlFor="cust-search" className="sr-only">{tr("نام یا تلفن مشتری")}</label>
-        <div className="relative">
-          <Icon name="search" size={20} className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
-          <input id="cust-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("نام یا تلفن مشتری")} className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-base" />
-        </div>
-      </div>
-      <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
-        <Chip selected={filter === "all"} onClick={() => setFilter("all")}>{tr("همه")}</Chip>
-        <Chip selected={filter === "debt"} icon="coins" onClick={() => setFilter(filter === "debt" ? "all" : "debt")}>{tr("دارای بدهی ({n})", { n: fmt.id(debtors.length) })}</Chip>
-        <Chip selected={filter === "overdue"} icon="alert" onClick={() => setFilter(filter === "overdue" ? "all" : "overdue")}>{tr("معوق")}</Chip>
-      </div>
-
+      <ActiveFilters labels={active} onClear={() => setFilter("all")} />
+      <div className="h-3" />
       {list.length === 0 ? (
         state === "empty" || rows.length === 0 ? (
           <Empty icon="user" text={tr("هنوز مشتری‌ای ثبت نشده")} action={<Button icon="plus" onClick={() => setAdd(true)}>{tr("مشتری جدید")}</Button>} />
         ) : (
-          <Empty icon="search" text={tr("مشتری‌ای پیدا نشد")} action={<><Button variant="secondary" onClick={() => { setText(""); setFilter("all"); }}>{tr("پاک کردن فیلترها")}</Button><Button icon="plus" onClick={() => setAdd(true)}>{tr("مشتری جدید")}</Button></>} />
+          <Empty icon="search" text={tr("مشتری‌ای پیدا نشد")} action={<><Button variant="secondary" onClick={() => { setText(""); setSearchOpen(false); setFilter("all"); }}>{tr("پاک کردن فیلترها")}</Button><Button icon="plus" onClick={() => setAdd(true)}>{tr("مشتری جدید")}</Button></>} />
         )
       ) : (
         <ul className="mx-4 divide-y divide-line overflow-hidden card">
@@ -83,6 +81,7 @@ export function CustomersScreen() {
           ))}
         </ul>
       )}
+      <FilterSheet open={sheet} onClose={() => setSheet(false)} groups={filterGroups} resultCount={list.length} activeCount={active.length} onClear={() => setFilter("all")} />
       <NewCustomerSheet open={add} onClose={() => setAdd(false)} />
     </Screen>
   );

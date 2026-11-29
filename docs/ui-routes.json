@@ -22,6 +22,13 @@
 
     { "name": "orders", "path": "/orders?lock=off", "allViewports": true },
     { "name": "orders-new-filter", "path": "/orders?status=new&lock=off" },
+    { "name": "orders-delivered", "path": "/orders?tab=delivered&lock=off" },
+    { "name": "orders-cancelled", "path": "/orders?tab=cancelled&lock=off" },
+    { "name": "orders-search-open", "path": "/orders?search=open&lock=off" },
+    { "name": "orders-search-text", "path": "/orders?search=open&find=الهام&lock=off" },
+    { "name": "orders-filter-sheet", "path": "/orders?sheet=filter&lock=off" },
+    { "name": "orders-filters-active", "path": "/orders?pay=unpaid&source=whatsapp&lock=off" },
+    { "name": "orders-filter-sheet-active", "path": "/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off" },
     { "name": "orders-empty", "path": "/orders?state=empty&lock=off" },
     { "name": "orders-no-results", "path": "/orders?state=no-results&lock=off" },
 
@@ -80,6 +87,9 @@
     { "name": "products-low-stock", "path": "/products?filter=low&lock=off" },
     { "name": "products-low-stock-empty", "path": "/products?filter=low&state=low-empty&lock=off" },
     { "name": "products-archived", "path": "/products?state=archived&lock=off" },
+    { "name": "products-filter-sheet", "path": "/products?sheet=filter&lock=off" },
+    { "name": "products-filter-active", "path": "/products?cat=cat-pants&lock=off" },
+    { "name": "products-search-open", "path": "/products?search=open&lock=off" },
 
     { "name": "product-detail", "path": "/products/p-001?lock=off", "allViewports": true },
     { "name": "product-detail-privacy-off", "path": "/products/p-001?privacy=off&lock=off" },
@@ -101,6 +111,7 @@
 
     { "name": "debts", "path": "/debts?lock=off", "allViewports": true },
     { "name": "debts-empty", "path": "/debts?state=empty&lock=off" },
+    { "name": "debts-filter-sheet", "path": "/debts?sheet=filter&lock=off" },
     { "name": "debts-no-phone-row", "path": "/debts?state=no-phone&lock=off" },
     { "name": "debts-payment-prefilled", "path": "/debts?sheet=payment&state=prefilled&lock=off" },
 
@@ -116,6 +127,7 @@
     { "name": "expenses", "path": "/expenses?lock=off", "allViewports": true },
     { "name": "expenses-empty", "path": "/expenses?state=empty&lock=off" },
     { "name": "expenses-add-sheet", "path": "/expenses?sheet=add&lock=off" },
+    { "name": "expenses-filter-sheet", "path": "/expenses?sheet=filter&lock=off" },
     { "name": "expenses-invalid", "path": "/expenses?sheet=add&state=invalid&lock=off" },
     { "name": "expenses-day-closed", "path": "/expenses?state=closed-day-note&lock=off" },
 
@@ -203,6 +215,8 @@
     { "name": "customers", "path": "/customers?lock=off", "allViewports": true },
     { "name": "customers-debt-filter", "path": "/customers?filter=debt&lock=off" },
     { "name": "customers-overdue-filter", "path": "/customers?filter=overdue&lock=off" },
+    { "name": "customers-filter-sheet", "path": "/customers?sheet=filter&lock=off" },
+    { "name": "customers-search-open", "path": "/customers?search=open&lock=off" },
     { "name": "customers-empty", "path": "/customers?state=empty&lock=off" },
     { "name": "customers-add-sheet", "path": "/customers?sheet=add&lock=off" },
     { "name": "customers-arabic", "path": "/customers?lang=ar&lock=off" },
@@ -220,6 +234,7 @@
     { "name": "categories", "path": "/categories?lock=off", "allViewports": true },
     { "name": "categories-empty", "path": "/categories?state=empty&lock=off" },
     { "name": "categories-add-sheet", "path": "/categories?sheet=add&lock=off" },
+    { "name": "categories-search-open", "path": "/categories?search=open&lock=off" },
     { "name": "categories-edit-letters", "path": "/categories?edit=cat-manto&lock=off" },
     { "name": "categories-edit-numbers", "path": "/categories?edit=cat-pants&lock=off" },
     { "name": "categories-edit-free", "path": "/categories?edit=cat-scarf&lock=off" },
@@ -228,6 +243,7 @@
     { "name": "suppliers", "path": "/suppliers?lock=off", "allViewports": true },
     { "name": "suppliers-empty", "path": "/suppliers?state=empty&lock=off" },
     { "name": "suppliers-add-sheet", "path": "/suppliers?sheet=add&lock=off" },
+    { "name": "suppliers-search-open", "path": "/suppliers?search=open&lock=off" },
     { "name": "supplier-detail", "path": "/suppliers/s-001?lock=off" },
     { "name": "supplier-detail-privacy-off", "path": "/suppliers/s-001?privacy=off&lock=off" },
     { "name": "supplier-detail-no-purchases", "path": "/suppliers/s-001?state=empty&lock=off" },

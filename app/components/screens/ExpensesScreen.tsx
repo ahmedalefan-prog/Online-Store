@@ -2,8 +2,10 @@
 import { useState } from "react";
 import { DateField } from "@/components/DateField";
 import { Sheet } from "@/components/Sheet";
-import { DetailHeader, Screen } from "@/components/Shell";
-import { BigFigure, BigMoney, Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Tag, TextField, Sep } from "@/components/ui";
+import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
+import { Screen } from "@/components/Shell";
+import { BigFigure, BigMoney, Button, Chip, Empty, Segmented, Money, Notice, NumberField, Panel, Section, Tag, TextField, Sep } from "@/components/ui";
+import { normText } from "@/lib/data/search";
 import { useActions, useData } from "@/lib/data/store";
 import { EXPENSE_CATEGORIES } from "@/lib/fixtures/expenses";
 import { monthOf, TODAY } from "@/lib/jalali";
@@ -25,16 +27,29 @@ export function ExpensesScreen() {
   const [date, setDate] = useState(TODAY);
   const [note, setNote] = useState("");
   const [tried, setTried] = useState(state === "invalid");
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [text, setText] = useState(q.get("find") ?? "");
+  const [sheetF, setSheetF] = useState(q.get("sheet") === "filter");
+  const [fCat, setFCat] = useState<string | null>(null);
+  const [fMethod, setFMethod] = useState<Method | null>(null);
   const [voidId, setVoidId] = useState<string | null>(null);
   const [voidReason, setVoidReason] = useState("");
 
   const all = state === "empty" ? [] : data.expenses;
   const month = monthOf(TODAY);
   const inMonth = all.filter((e) => monthOf(e.date) === month);
-  const shown = (period === "today" ? inMonth.filter((e) => e.date === TODAY) : inMonth).filter(Boolean);
+  const inPeriod = period === "today" ? inMonth.filter((e) => e.date === TODAY) : inMonth;
+  const needle = normText(text);
+  const shown = inPeriod.filter((e) => (!fCat || e.category === fCat) && (!fMethod || e.method === fMethod) && (!needle || normText(`${e.category} ${e.note}`).includes(needle)));
   const live = shown.filter((e) => !e.void);
   const total = live.reduce((s, e) => s + e.amount, 0);
-  const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, v: live.filter((e) => e.category === c).reduce((s, e) => s + e.amount, 0) }));
+  const byCat = EXPENSE_CATEGORIES.map((c) => ({ c, v: inPeriod.filter((e) => !e.void && e.category === c).reduce((s, e) => s + e.amount, 0) }));
+  const filterGroups: FilterGroup[] = [
+    { id: "cat", label: tr("دستهٔ هزینه"), value: fCat, onChange: setFCat, options: EXPENSE_CATEGORIES.map((c) => ({ value: c, label: c })) },
+    { id: "method", label: tr("روش پرداخت"), value: fMethod, onChange: (v) => setFMethod(v as Method | null), options: (["cash", "card", "transfer"] as Method[]).map((m) => ({ value: m, label: t(`m.${m}` as Key) })) },
+  ];
+  const active = [fCat, fMethod && t(`m.${fMethod}` as Key)].filter(Boolean) as string[];
+  const clearFilters = () => { setFCat(null); setFMethod(null); };
   const dates = [...new Set(shown.map((e) => e.date))].sort().reverse();
   const closed = state === "closed-day-note" || data.dayClosedAt !== null;
   const error = tried && !amount ? tr("مبلغ هزینه را وارد کنید") : "";
@@ -48,23 +63,23 @@ export function ExpensesScreen() {
   }
 
   return (
-    <Screen header={<DetailHeader title={t("more.expenses")} backHref="/more" extra={<Button size="sm" icon="plus" onClick={() => setOpen(true)}>{tr("هزینهٔ جدید")}</Button>} />} bar={<Button full size="lg" icon="plus" onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} barHeight="6.5rem">
+    <Screen header={<ListHeader title={t("more.expenses")} backHref="/more" add={{ label: tr("جدید"), name: tr("هزینهٔ جدید"), onClick: () => setOpen(true) }} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("دسته یا یادداشت هزینه") }} filter={{ count: active.length, onOpen: () => setSheetF(true) }} />} bar={<Button full size="lg" icon="plus" onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} barHeight="6.5rem">
       {closed ? <div className="px-4 pt-3"><Notice>{tr("ثبت جدید به فردا اضافه می‌شود؛ حساب امروز بسته شده است.")}</Notice></div> : null}
       <Section>
         <Panel className="px-4 py-4">
           <BigFigure caption={period === "month" ? `${fmt.monthName(month)} ${fmt.digits(1405)}` : tr("امروز، {TODAY}", { TODAY: fmt.date(TODAY) })}><BigMoney v={total} /></BigFigure>
         </Panel>
-        <div className="mt-2 flex gap-2" role="group" aria-label={tr("دورهٔ گزارش")}>
-          <Chip selected={period === "today"} onClick={() => setPeriod("today")}>{tr("امروز")}</Chip>
-          <Chip selected={period === "month"} onClick={() => setPeriod("month")}>{tr("این ماه")}</Chip>
-        </div>
+        <div className="mt-2"><Segmented compact label={tr("دورهٔ گزارش")} value={period} onChange={setPeriod} options={[{ value: "today", label: tr("امروز") }, { value: "month", label: tr("این ماه") }]} /></div>
       </Section>
+      <ActiveFilters labels={active} onClear={clearFilters} />
       <Section title={tr("جمع هر دسته")}>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
           {byCat.map(({ c, v }) => <div key={c} className="min-w-28 shrink-0 card p-3"><p className="text-sm text-muted">{c}</p><p className="font-semibold"><Money v={v} /></p></div>)}
         </div>
       </Section>
-      {shown.length === 0 ? (
+      {shown.length === 0 && (active.length > 0 || needle) ? (
+        <Empty icon="search" text={tr("هزینه‌ای پیدا نشد")} action={<Button variant="secondary" onClick={() => { clearFilters(); setText(""); setSearchOpen(false); }}>{tr("پاک کردن فیلترها")}</Button>} />
+      ) : shown.length === 0 ? (
         <Empty icon="wallet" text={tr("هنوز هزینه‌ای ثبت نشده")} action={<Button onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} />
       ) : (
         dates.map((d) => (
@@ -84,6 +99,7 @@ export function ExpensesScreen() {
         ))
       )}
 
+      <FilterSheet open={sheetF} onClose={() => setSheetF(false)} groups={filterGroups} resultCount={shown.length} activeCount={active.length} onClear={clearFilters} />
       <Sheet open={open} onClose={() => { setOpen(false); setTried(false); }} title={tr("افزودن هزینه")} footer={<Button full size="lg" disabled={!amount} onClick={submit}>{tr("ثبت هزینه {amount}", { amount: fmt.money(amount ?? 0) })}</Button>}>
         <div className="space-y-4 pt-2">
           <NumberField label={tr("مبلغ")} value={amount} onChange={setAmount} unit error={error} />

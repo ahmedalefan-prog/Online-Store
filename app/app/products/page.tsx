@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { Screen, TabHeader } from "@/components/Shell";
-import { Button, Chip, Empty, Money, Tag, Thumb, Sep } from "@/components/ui";
+import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
+import { Screen } from "@/components/Shell";
+import { Button, Empty, Money, Tag, Thumb, Sep } from "@/components/ui";
 import { available, hasLow, lowVariants, totalStock } from "@/lib/data/products";
 import { useData, useCategories } from "@/lib/data/store";
 import { toLatinDigits } from "@/lib/format";
@@ -16,8 +17,10 @@ export default function ProductsPage() {
   const data = useData();
   const cats = useCategories();
   const [filter, setFilter] = useState<"all" | "low" | "archived">(q.get("filter") === "low" ? "low" : state === "archived" ? "archived" : "all");
-  const [cat, setCat] = useState<string | null>(null);
-  const [text, setText] = useState("");
+  const [cat, setCat] = useState<string | null>(q.get("cat"));
+  const [text, setText] = useState(q.get("find") ?? "");
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [sheet, setSheet] = useState(q.get("sheet") === "filter");
 
   const low = useMemo(() => (state === "low-empty" ? [] : lowVariants(data.products)), [data.products, state]);
   const lowCount = lowVariants(data.products).length;
@@ -29,23 +32,21 @@ export default function ProductsPage() {
     return base.filter((p) => (!cat || p.categoryId === cat) && (!n || p.name.includes(n) || p.variants.some((v) => v.barcode.includes(n))));
   }, [data.products, filter, cat, text, state]);
 
+  const filterGroups: FilterGroup[] = [
+    { id: "status", label: tr("وضعیت موجودی"), value: filter === "all" ? null : filter, onChange: (v) => { setFilter((v as "low" | "archived" | null) ?? "all"); if (v === "low") setCat(null); },
+      options: [{ value: "low", label: tr("کمبود موجودی ({lowCount})", { lowCount: fmt.id(lowCount) }) }, { value: "archived", label: tr("بایگانی‌شده") }] },
+    { id: "cat", label: tr("دسته"), value: cat, onChange: (v) => { setCat(v); if (v && filter === "low") setFilter("all"); }, options: cats.map((c) => ({ value: c.id, label: c.name })) },
+  ];
+  const active = [filter === "low" && tr("کمبود موجودی"), filter === "archived" && tr("بایگانی‌شده"), cat && cats.find((c) => c.id === cat)?.name].filter(Boolean) as string[];
+  const clearFilters = () => { setFilter("all"); setCat(null); };
+  const resultCount = filter === "low" ? low.length : list.length;
+
   return (
-    <Screen header={<TabHeader title={t("nav.products")} extra={<Button size="sm" icon="plus" href="/products/new">{tr("افزودن محصول")}</Button>} />} tab="products" fab>
-      <div className="px-4 pt-3">
-        <label htmlFor="prod-search" className="sr-only">{t("c.search")}</label>
-        <div className="relative">
-          <Icon name="search" size={20} className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
-          <input id="prod-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("نام محصول یا بارکد")}
-            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-base placeholder:text-muted" />
-        </div>
-      </div>
-      <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
-        <Chip selected={filter === "all" && !cat} onClick={() => { setFilter("all"); setCat(null); }}>{t("c.all")}</Chip>
-        <Chip selected={filter === "low"} icon="alert" onClick={() => setFilter(filter === "low" ? "all" : "low")}>{tr("کمبود موجودی ({lowCount})", { lowCount: fmt.id(lowCount) })}</Chip>
-        <Chip selected={filter === "archived"} icon="archive" onClick={() => setFilter(filter === "archived" ? "all" : "archived")}>{tr("بایگانی‌شده")}</Chip>
-        <span className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
-        {cats.map((c) => <Chip key={c.id} selected={filter !== "low" && cat === c.id} onClick={() => { if (filter === "low") setFilter("all"); setCat(cat === c.id ? null : c.id); }}>{c.name}</Chip>)}
-      </div>
+    <Screen
+      header={<ListHeader title={t("nav.products")} add={{ label: tr("جدید"), name: tr("افزودن محصول"), href: "/products/new" }} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("نام محصول یا بارکد") }} filter={{ count: active.length, onOpen: () => setSheet(true) }} />}
+      tab="products" fab>
+      <ActiveFilters labels={active} onClear={clearFilters} />
+      <div className="h-3" />
 
       {filter === "low" ? (
         low.length === 0 ? (
@@ -76,7 +77,7 @@ export default function ProductsPage() {
         ) : filter === "archived" ? (
           <Empty icon="archive" text={tr("محصول بایگانی‌شده‌ای ندارید")} />
         ) : (
-          <Empty icon="search" text={tr("محصولی پیدا نشد")} action={<Button variant="secondary" onClick={() => { setText(""); setCat(null); setFilter("all"); }}>{t("c.clearFilters")}</Button>} />
+          <Empty icon="search" text={tr("محصولی پیدا نشد")} action={<Button variant="secondary" onClick={() => { setText(""); setSearchOpen(false); clearFilters(); }}>{t("c.clearFilters")}</Button>} />
         )
       ) : (
         <ul className="mx-4 divide-y divide-line overflow-hidden card">
@@ -103,6 +104,7 @@ export default function ProductsPage() {
           })}
         </ul>
       )}
+      <FilterSheet open={sheet} onClose={() => setSheet(false)} groups={filterGroups} resultCount={resultCount} activeCount={active.length} onClear={clearFilters} />
     </Screen>
   );
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Customer, Order, OrderStatus, PayStatus, Source } from "@/lib/types";
 import { orderTotals, payStatus } from "@/lib/data/orders";
 import { useSession } from "@/lib/session";
-import { Icon } from "./Icon";
+import { diffDays, TODAY } from "@/lib/jalali";
 import { Money, Tag, Sep } from "./ui";
 import type { Key } from "@/lib/i18n";
 
@@ -33,41 +33,40 @@ export function sourceKey(o: Pick<Order, "source" | "quick">): Key {
   return o.quick ? "src.quick" : (`src.${o.source}` as Key);
 }
 
-/** Compact status text with a small icon (never colour alone). Orange only where the money is still owed. */
-export function StatusLine({ order }: { order: Order }) {
-  const { t } = useSession();
+/** The one pill a row may carry: only when something is still outstanding. Orange = money owed, blue = paid and waiting for delivery. */
+export function OutstandingPill({ order }: { order: Order }) {
+  const { tr, t, fmt } = useSession();
   const ps = payStatus(order);
-  const st = { new: { icon: "pause", key: "st.new" as Key }, delivered: { icon: "check", key: "st.delivered" as Key }, cancelled: { icon: "x", key: "st.cancelled" as Key } }[order.status];
-  const pay = ps ? { unpaid: { icon: "alert", key: "pay.unpaid" as Key, warn: true }, partial: { icon: "half", key: "pay.partial" as Key, warn: true }, paid: { icon: "check", key: "pay.paid" as Key, warn: false } }[ps] : null;
-  return (
-    <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs">
-      <span className={`inline-flex items-center gap-1 ${order.status === "cancelled" ? "font-semibold text-danger" : "text-muted"}`}><Icon name={st.icon} size={14} />{t(st.key)}</span>
-      {pay ? <span className={`inline-flex items-center gap-1 ${pay.warn ? "font-semibold text-orange-text" : "text-muted"}`}><Icon name={pay.icon} size={14} />{t(pay.key)}</span> : null}
-      {order.returns.length ? <span className="inline-flex items-center gap-1 text-muted"><Icon name="undo" size={14} />{t("st.returned")}</span> : null}
-    </span>
-  );
+  if (ps === "unpaid") return <Tag tone="warn" icon="alert">{t("pay.unpaid")}</Tag>;
+  if (ps === "partial") return <Tag tone="warn" icon="half">{tr("{n} مانده", { n: fmt.amount(orderTotals(order).remaining) })}</Tag>;
+  if (order.status === "new" && ps === "paid") return <Tag tone="info" icon="truck">{tr("منتظر تحویل")}</Tag>;
+  return null;
 }
 
-/** One compact row inside a shared white surface (hairline dividers come from the parent). */
-export function OrderRow({ order, customer, showDate }: { order: Order; customer?: Customer; showDate?: boolean }) {
-  const { t, fmt } = useSession();
+/** Two lines. Line 1: customer + total. Line 2 (muted): number, source, items, age; the outstanding pill at the end. */
+export function OrderRow({ order, customer, showDate, showAge }: { order: Order; customer?: Customer; showDate?: boolean; showAge?: boolean }) {
+  const { tr, t, fmt } = useSession();
   const tot = orderTotals(order);
   const items = order.lines.reduce((s, l) => s + l.qty, 0);
+  const walkIn = !customer && (order.quick || order.source === "walkin");
+  const age = showAge && order.status !== "cancelled" ? diffDays(TODAY, order.date) : 0;
   return (
-    <Link href={`/orders/${order.number}`} className="flex min-h-16 items-start justify-between gap-3 px-4 py-2.5 hover:bg-soft active:bg-line">
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold leading-snug">{customer?.name ?? t("c.noCustomer")}</span>
-        <span className="flex flex-wrap items-center text-xs leading-snug text-muted">
-          <span>{t("orders.number", { n: fmt.id(order.number) })}</span>
-          <Sep />
-          <span>{t("c.items", { n: fmt.id(items) })}</span>
-          <Sep />
-          <span>{t(sourceKey(order))}</span>
-          {showDate ? <><Sep /><bdi>{fmt.date(order.date)}</bdi></> : null}
-        </span>
-        <StatusLine order={order} />
+    <Link href={`/orders/${order.number}`} className="block min-h-16 px-4 py-2.5 hover:bg-soft active:bg-line">
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="min-w-0 truncate font-semibold leading-snug">{customer?.name ?? (walkIn ? tr("فروش حضوری") : t("c.noCustomer"))}</span>
+        <Money v={tot.total} className="shrink-0 font-semibold" />
       </span>
-      <Money v={tot.total} className="shrink-0 pt-0.5 font-semibold" />
+      <span className="mt-0.5 flex min-h-6 items-center justify-between gap-2 text-xs leading-snug text-muted">
+        <span className="min-w-0 truncate">
+          <bdi dir="ltr">#{fmt.id(order.number)}</bdi>
+          {walkIn ? null : <><Sep /><span>{t(sourceKey(order))}</span></>}
+          <Sep /><span>{t("c.items", { n: fmt.id(items) })}</span>
+          {showDate ? <><Sep /><bdi>{fmt.date(order.date)}</bdi></> : null}
+          {order.returns.length ? <><Sep /><span>{t("st.returned")}</span></> : null}
+          {age > 1 ? <><Sep /><span className="font-semibold text-muted-strong">{tr("{n} روز", { n: fmt.id(age) })}</span></> : null}
+        </span>
+        <span className="shrink-0"><OutstandingPill order={order} /></span>
+      </span>
     </Link>
   );
 }

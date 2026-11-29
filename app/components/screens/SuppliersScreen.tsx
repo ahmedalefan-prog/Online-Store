@@ -2,9 +2,11 @@
 // S21 Suppliers: list with last purchase, add supplier.
 import Link from "next/link";
 import { useState } from "react";
+import { normText, phoneKey } from "@/lib/data/search";
 import { Icon } from "@/components/Icon";
 import { SupplierSheet } from "@/components/SupplierSheet";
-import { DetailHeader, Screen } from "@/components/Shell";
+import { ListHeader } from "@/components/ListBar";
+import { Screen } from "@/components/Shell";
 import { Button, Digits, Empty, Sep, Thumb } from "@/components/ui";
 import { useData } from "@/lib/data/store";
 import { useQ, useSession } from "@/lib/session";
@@ -14,10 +16,17 @@ export function SuppliersScreen() {
   const q = useQ();
   const data = useData();
   const [add, setAdd] = useState(q.get("sheet") === "add");
-  const list = q.get("state") === "empty" ? [] : data.suppliers;
+  const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
+  const [text, setText] = useState(q.get("find") ?? "");
+  const all = q.get("state") === "empty" ? [] : data.suppliers;
+  const n = normText(text);
+  const pk = phoneKey(text);
+  const list = all.filter((s) => !n || normText(s.name).includes(n) || normText(s.focus ?? "").includes(n) || (pk.length >= 3 && phoneKey(s.phone).includes(pk)));
   return (
-    <Screen header={<DetailHeader title={tr("تأمین‌کنندگان")} backHref="/more" extra={<Button size="sm" icon="plus" onClick={() => setAdd(true)}>{tr("تأمین‌کنندهٔ جدید")}</Button>} />}>
-      {list.length === 0 ? (
+    <Screen header={<ListHeader title={tr("تأمین‌کنندگان")} backHref="/more" add={{ label: tr("جدید"), name: tr("تأمین‌کنندهٔ جدید"), onClick: () => setAdd(true) }} search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("نام یا تلفن تأمین‌کننده") }} />}>
+      {list.length === 0 && all.length > 0 ? (
+        <Empty icon="search" text={tr("تأمین‌کننده‌ای پیدا نشد")} action={<Button variant="secondary" onClick={() => { setText(""); setSearchOpen(false); }}>{tr("پاک کردن جستجو")}</Button>} />
+      ) : list.length === 0 ? (
         <Empty icon="truck" text={tr("هنوز تأمین‌کننده‌ای ثبت نشده")} action={<Button icon="plus" onClick={() => setAdd(true)}>{tr("تأمین‌کنندهٔ جدید")}</Button>} />
       ) : (
         <ul className="mx-4 mt-3 divide-y divide-line overflow-hidden card">

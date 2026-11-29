@@ -133,12 +133,25 @@ Persian is the default text. Arabic equivalents go in the i18n file.
 
 ### S04 Orders — P1 — `/orders`
 
-- **Purpose:** find any order; see what is unpaid or not yet delivered.
+- **Purpose:** see what needs action (unpaid or not yet delivered) and find any order.
 - **Entry:** tab 2; Home card; customer detail.
-- **Content:** search box (order number, customer, phone); filter chips in one scrollable row: وضعیت (جدید · تحویل‌شده · لغو‌شده), پرداخت (پرداخت‌نشده · بخشی · کامل), منبع (واتساپ · تلگرام · حضوری · اینستاگرام), تاریخ; list rows grouped by Solar date: number, customer, item count, total, source icon + name, two chips (status, payment). Floating "+" → S05.
-- **Primary action:** سفارش جدید. **Secondary:** tap row → S06; filters.
-- **States:** `normal` (25 orders), `filtered` (`?status=new` shows 3), `empty` ("هنوز سفارشی ثبت نشده" + "ثبت اولین سفارش"), `no-results` ("سفارشی با این فیلتر پیدا نشد" + "پاک کردن فیلترها"). Privacy: no change.
+- **Header:** title, search icon, "فیلتر" button (icon + label, count badge), privacy eye. See "List pattern" below.
+- **Content:** one segmented control with counts: **باز** (default: not delivered, or money still owed; cancelled excluded) · **تحویل‌شده** · **لغوشده**. Rows grouped by Solar date under small muted day headers (no card chrome). Floating "+" → S05.
+- **Row (2 lines):** line 1 customer name (walk-in quick sales: "فروش حضوری") + total at the end; line 2 muted: `#۱۰۵۲ | تلگرام | ۱ کالا`, plus an age hint ("۲ روز") for open orders older than 1 day, and at the end ONE pill only when something is outstanding: "پرداخت‌نشده" (orange), "۶۰۰٬۰۰۰ مانده" for partial (orange), "منتظر تحویل" (blue, paid but not delivered). Complete orders carry no pill.
+- **Filter sheet groups:** وضعیت تحویل (جدید · تحویل‌شده), وضعیت پرداخت (پرداخت‌نشده · بخشی · پرداخت‌شده), منبع (واتساپ · تلگرام · حضوری · اینستاگرام), تاریخ (امروز · ۷ روز اخیر · این ماه).
+- **Primary action:** سفارش جدید. **Secondary:** tap row → S06.
+- **States:** `normal` (باز tab), `?tab=delivered`, `?tab=cancelled`, `?search=open` (field replaces the title; `&find=` pre-fills), `?sheet=filter` (sheet open), `?pay=unpaid&source=whatsapp` (filters active: summary row + badge), `?status=new` (Home card: delivery filter "جدید"), `empty` ("هنوز سفارشی ثبت نشده" + "ثبت اولین سفارش"), `no-results` ("سفارشی با این فیلتر پیدا نشد" + "پاک کردن فیلترها"). Privacy: no change.
 - **Fixtures:** section 4.5.
+
+#### List pattern (Orders, Products, Customers, Suppliers, Expenses, Debts, Categories)
+
+- **No permanent search field, no chip strip.** The header search icon swaps the title row for an inline search field (autofocus, ✕ clears the text, the back arrow closes it and clears the query). Global search (`/search`) is reached from Home and More, not from list headers.
+- **One "فیلتر" button** in the header opens a bottom sheet with all filters grouped (choices apply live; footer: "پاک کردن" + "نمایش n نتیجه"). It shows a count badge when filters are active. With an add button next to it, the filter shows as an icon only (aria-label keeps the full name) so the header fits at 360 px.
+- **Active filters** appear as ONE summary row under the header ("۲ فیلتر فعال: پرداخت‌نشده، واتساپ" + "پاک کردن"). Nothing is shown when no filter is active.
+- **At most one segmented control** per list for the primary split (Orders: باز / تحویل‌شده / لغوشده; Expenses: امروز / این ماه).
+- **Header add button** stays labelled but short ("+ جدید"; aria-label has the full name, e.g. "مشتری جدید").
+- Per screen: Products (search; filter: وضعیت موجودی کمبود/بایگانی‌شده, دسته), Customers (search; filter: دارای بدهی, معوق), Suppliers and Categories (search only), Expenses (search; filter: دسته, روش پرداخت), Debts (search; filter: سررسید امروز, معوق, ۷ روز آینده).
+- Components: `app/components/ListBar.tsx` (`ListHeader`, `FilterSheet`, `ActiveFilters`).
 
 ### S05 New / edit order — P1 — `/orders/new`, `/orders/1048/edit`
 

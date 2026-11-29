@@ -1,6 +1,6 @@
 # UI screenshots
 
-Base: `http://localhost:4100` · 554 captures · 0 with automated issues
+Base: `http://localhost:4310` · 618 captures · 0 with automated issues
 
 ## home — phone / light
 
@@ -49,6 +49,48 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/orders?status=new&lock=off`
 
 <img src="orders-new-filter--phone--light.png" width="320" alt="orders-new-filter">
+
+## orders-delivered — phone / light
+
+`/orders?tab=delivered&lock=off`
+
+<img src="orders-delivered--phone--light.png" width="320" alt="orders-delivered">
+
+## orders-cancelled — phone / light
+
+`/orders?tab=cancelled&lock=off`
+
+<img src="orders-cancelled--phone--light.png" width="320" alt="orders-cancelled">
+
+## orders-search-open — phone / light
+
+`/orders?search=open&lock=off`
+
+<img src="orders-search-open--phone--light.png" width="320" alt="orders-search-open">
+
+## orders-search-text — phone / light
+
+`/orders?search=open&find=الهام&lock=off`
+
+<img src="orders-search-text--phone--light.png" width="320" alt="orders-search-text">
+
+## orders-filter-sheet — phone / light
+
+`/orders?sheet=filter&lock=off`
+
+<img src="orders-filter-sheet--phone--light.png" width="320" alt="orders-filter-sheet">
+
+## orders-filters-active — phone / light
+
+`/orders?pay=unpaid&source=whatsapp&lock=off`
+
+<img src="orders-filters-active--phone--light.png" width="320" alt="orders-filters-active">
+
+## orders-filter-sheet-active — phone / light
+
+`/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off`
+
+<img src="orders-filter-sheet-active--phone--light.png" width="320" alt="orders-filter-sheet-active">
 
 ## orders-empty — phone / light
 
@@ -100,169 +142,169 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-edit — phone / light
 
-`/orders/1048/edit?lock=off`
+`/orders/edit/?n=1048&lock=off`
 
 <img src="order-edit--phone--light.png" width="320" alt="order-edit">
 
 ## order-detail-delivered-partial — phone / light
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--phone--light.png" width="320" alt="order-detail-delivered-partial">
 
 ## order-detail-delivered-partial-privacy-off — phone / light
 
-`/orders/1042?privacy=off&lock=off`
+`/orders/view/?n=1042&privacy=off&lock=off`
 
 <img src="order-detail-delivered-partial-privacy-off--phone--light.png" width="320" alt="order-detail-delivered-partial-privacy-off">
 
 ## order-detail-new-unpaid — phone / light
 
-`/orders/1048?lock=off`
+`/orders/view/?n=1048&lock=off`
 
 <img src="order-detail-new-unpaid--phone--light.png" width="320" alt="order-detail-new-unpaid">
 
 ## order-detail-new-partial — phone / light
 
-`/orders/1047?lock=off`
+`/orders/view/?n=1047&lock=off`
 
 <img src="order-detail-new-partial--phone--light.png" width="320" alt="order-detail-new-partial">
 
 ## order-detail-delivered-paid — phone / light
 
-`/orders/1049?lock=off`
+`/orders/view/?n=1049&lock=off`
 
 <img src="order-detail-delivered-paid--phone--light.png" width="320" alt="order-detail-delivered-paid">
 
 ## order-detail-quick-sale — phone / light
 
-`/orders/1050?lock=off`
+`/orders/view/?n=1050&lock=off`
 
 <img src="order-detail-quick-sale--phone--light.png" width="320" alt="order-detail-quick-sale">
 
 ## order-detail-cancelled — phone / light
 
-`/orders/1040?lock=off`
+`/orders/view/?n=1040&lock=off`
 
 <img src="order-detail-cancelled--phone--light.png" width="320" alt="order-detail-cancelled">
 
 ## order-detail-returned — phone / light
 
-`/orders/1044?state=returned&lock=off`
+`/orders/view/?n=1044&state=returned&lock=off`
 
 <img src="order-detail-returned--phone--light.png" width="320" alt="order-detail-returned">
 
 ## order-detail-not-found — phone / light
 
-`/orders/9999?lock=off`
+`/orders/view/?n=9999&lock=off`
 
 <img src="order-detail-not-found--phone--light.png" width="320" alt="order-detail-not-found">
 
 ## order-payment-sheet — phone / light
 
-`/orders/1042?sheet=payment&lock=off`
+`/orders/view/?n=1042&sheet=payment&lock=off`
 
 <img src="order-payment-sheet--phone--light.png" width="320" alt="order-payment-sheet">
 
 ## order-payment-invalid — phone / light
 
-`/orders/1042?sheet=payment&state=invalid-amount&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=invalid-amount&lock=off`
 
 <img src="order-payment-invalid--phone--light.png" width="320" alt="order-payment-invalid">
 
 ## order-payment-installment — phone / light
 
-`/orders/1042?sheet=payment&state=installment-allocation&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=installment-allocation&lock=off`
 
 <img src="order-payment-installment--phone--light.png" width="320" alt="order-payment-installment">
 
 ## order-payment-void — phone / light
 
-`/orders/1042?sheet=payment&state=void&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=void&lock=off`
 
 <img src="order-payment-void--phone--light.png" width="320" alt="order-payment-void">
 
 ## order-deliver-confirm — phone / light
 
-`/orders/1048?state=deliver-confirm&lock=off`
+`/orders/view/?n=1048&state=deliver-confirm&lock=off`
 
 <img src="order-deliver-confirm--phone--light.png" width="320" alt="order-deliver-confirm">
 
 ## invoice — phone / light
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--phone--light.png" width="320" alt="invoice">
 
 ## invoice-long — phone / light
 
-`/orders/1042/invoice?state=long&lock=off`
+`/orders/invoice/?n=1042&state=long&lock=off`
 
 <img src="invoice-long--phone--light.png" width="320" alt="invoice-long">
 
 ## invoice-share — phone / light
 
-`/orders/1042/invoice?state=share-open&lock=off`
+`/orders/invoice/?n=1042&state=share-open&lock=off`
 
 <img src="invoice-share--phone--light.png" width="320" alt="invoice-share">
 
 ## invoice-arabic-ui — phone / light
 
-`/orders/1042/invoice?lang=ar&lock=off`
+`/orders/invoice/?n=1042&lang=ar&lock=off`
 
 <img src="invoice-arabic-ui--phone--light.png" width="320" alt="invoice-arabic-ui">
 
 ## installments-default — phone / light
 
-`/orders/1043/installments?lock=off`
+`/orders/installments/?n=1043&lock=off`
 
 <img src="installments-default--phone--light.png" width="320" alt="installments-default">
 
 ## installments-mismatch — phone / light
 
-`/orders/1043/installments?state=sum-mismatch&lock=off`
+`/orders/installments/?n=1043&state=sum-mismatch&lock=off`
 
 <img src="installments-mismatch--phone--light.png" width="320" alt="installments-mismatch">
 
 ## installments-existing — phone / light
 
-`/orders/1042/installments?lock=off`
+`/orders/installments/?n=1042&lock=off`
 
 <img src="installments-existing--phone--light.png" width="320" alt="installments-existing">
 
 ## installments-no-balance — phone / light
 
-`/orders/1049/installments?lock=off`
+`/orders/installments/?n=1049&lock=off`
 
 <img src="installments-no-balance--phone--light.png" width="320" alt="installments-no-balance">
 
 ## return-default — phone / light
 
-`/orders/1046/return?lock=off`
+`/orders/return/?n=1046&lock=off`
 
 <img src="return-default--phone--light.png" width="320" alt="return-default">
 
 ## return-exchange — phone / light
 
-`/orders/1046/return?mode=exchange&lock=off`
+`/orders/return/?n=1046&mode=exchange&lock=off`
 
 <img src="return-exchange--phone--light.png" width="320" alt="return-exchange">
 
 ## return-qty-exceeded — phone / light
 
-`/orders/1046/return?state=qty-exceeded&lock=off`
+`/orders/return/?n=1046&state=qty-exceeded&lock=off`
 
 <img src="return-qty-exceeded--phone--light.png" width="320" alt="return-qty-exceeded">
 
 ## return-not-delivered — phone / light
 
-`/orders/1048/return?lock=off`
+`/orders/return/?n=1048&lock=off`
 
 <img src="return-not-delivered--phone--light.png" width="320" alt="return-not-delivered">
 
 ## return-cash-warning — phone / light
 
-`/orders/1046/return?state=cash-warning&lock=off`
+`/orders/return/?n=1046&state=cash-warning&lock=off`
 
 <img src="return-cash-warning--phone--light.png" width="320" alt="return-cash-warning">
 
@@ -356,45 +398,63 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="products-archived--phone--light.png" width="320" alt="products-archived">
 
+## products-filter-sheet — phone / light
+
+`/products?sheet=filter&lock=off`
+
+<img src="products-filter-sheet--phone--light.png" width="320" alt="products-filter-sheet">
+
+## products-filter-active — phone / light
+
+`/products?cat=cat-pants&lock=off`
+
+<img src="products-filter-active--phone--light.png" width="320" alt="products-filter-active">
+
+## products-search-open — phone / light
+
+`/products?search=open&lock=off`
+
+<img src="products-search-open--phone--light.png" width="320" alt="products-search-open">
+
 ## product-detail — phone / light
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--phone--light.png" width="320" alt="product-detail">
 
 ## product-detail-privacy-off — phone / light
 
-`/products/p-001?privacy=off&lock=off`
+`/products/view/?id=p-001&privacy=off&lock=off`
 
 <img src="product-detail-privacy-off--phone--light.png" width="320" alt="product-detail-privacy-off">
 
 ## product-detail-numeric-sizes — phone / light
 
-`/products/p-003?lock=off`
+`/products/view/?id=p-003&lock=off`
 
 <img src="product-detail-numeric-sizes--phone--light.png" width="320" alt="product-detail-numeric-sizes">
 
 ## product-detail-variant-sheet — phone / light
 
-`/products/p-001?state=variant-sheet&lock=off`
+`/products/view/?id=p-001&state=variant-sheet&lock=off`
 
 <img src="product-detail-variant-sheet--phone--light.png" width="320" alt="product-detail-variant-sheet">
 
 ## product-detail-dup-barcode — phone / light
 
-`/products/p-001?state=dup-barcode&lock=off`
+`/products/view/?id=p-001&state=dup-barcode&lock=off`
 
 <img src="product-detail-dup-barcode--phone--light.png" width="320" alt="product-detail-dup-barcode">
 
 ## product-detail-invalid — phone / light
 
-`/products/p-001?state=invalid&lock=off`
+`/products/view/?id=p-001&state=invalid&lock=off`
 
 <img src="product-detail-invalid--phone--light.png" width="320" alt="product-detail-invalid">
 
 ## product-detail-archived — phone / light
 
-`/products/p-001?state=archived&lock=off`
+`/products/view/?id=p-001&state=archived&lock=off`
 
 <img src="product-detail-archived--phone--light.png" width="320" alt="product-detail-archived">
 
@@ -412,43 +472,43 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## customer-debtor — phone / light
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--phone--light.png" width="320" alt="customer-debtor">
 
 ## customer-overdue — phone / light
 
-`/customers/c-002?lock=off`
+`/customers/view/?id=c-002&lock=off`
 
 <img src="customer-overdue--phone--light.png" width="320" alt="customer-overdue">
 
 ## customer-no-debt — phone / light
 
-`/customers/c-004?lock=off`
+`/customers/view/?id=c-004&lock=off`
 
 <img src="customer-no-debt--phone--light.png" width="320" alt="customer-no-debt">
 
 ## customer-no-phone — phone / light
 
-`/customers/c-009?lock=off`
+`/customers/view/?id=c-009&lock=off`
 
 <img src="customer-no-phone--phone--light.png" width="320" alt="customer-no-phone">
 
 ## customer-empty — phone / light
 
-`/customers/c-010?lock=off`
+`/customers/view/?id=c-010&lock=off`
 
 <img src="customer-empty--phone--light.png" width="320" alt="customer-empty">
 
 ## customer-reminder-sheet — phone / light
 
-`/customers/c-001?state=reminder&lock=off`
+`/customers/view/?id=c-001&state=reminder&lock=off`
 
 <img src="customer-reminder-sheet--phone--light.png" width="320" alt="customer-reminder-sheet">
 
 ## customer-no-whatsapp — phone / light
 
-`/customers/c-001?state=no-whatsapp&lock=off`
+`/customers/view/?id=c-001&state=no-whatsapp&lock=off`
 
 <img src="customer-no-whatsapp--phone--light.png" width="320" alt="customer-no-whatsapp">
 
@@ -463,6 +523,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/debts?state=empty&lock=off`
 
 <img src="debts-empty--phone--light.png" width="320" alt="debts-empty">
+
+## debts-filter-sheet — phone / light
+
+`/debts?sheet=filter&lock=off`
+
+<img src="debts-filter-sheet--phone--light.png" width="320" alt="debts-filter-sheet">
 
 ## debts-no-phone-row — phone / light
 
@@ -541,6 +607,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/expenses?sheet=add&lock=off`
 
 <img src="expenses-add-sheet--phone--light.png" width="320" alt="expenses-add-sheet">
+
+## expenses-filter-sheet — phone / light
+
+`/expenses?sheet=filter&lock=off`
+
+<img src="expenses-filter-sheet--phone--light.png" width="320" alt="expenses-filter-sheet">
 
 ## expenses-invalid — phone / light
 
@@ -838,31 +910,31 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-arabic — phone / light
 
-`/orders/1042?lang=ar&privacy=off&lock=off`
+`/orders/view/?n=1042&lang=ar&privacy=off&lock=off`
 
 <img src="order-detail-arabic--phone--light.png" width="320" alt="order-detail-arabic">
 
 ## order-payment-arabic — phone / light
 
-`/orders/1042?sheet=payment&lang=ar&lock=off`
+`/orders/view/?n=1042&sheet=payment&lang=ar&lock=off`
 
 <img src="order-payment-arabic--phone--light.png" width="320" alt="order-payment-arabic">
 
 ## installments-arabic — phone / light
 
-`/orders/1042/installments?lang=ar&lock=off`
+`/orders/installments/?n=1042&lang=ar&lock=off`
 
 <img src="installments-arabic--phone--light.png" width="320" alt="installments-arabic">
 
 ## return-arabic — phone / light
 
-`/orders/1042/return?lang=ar&lock=off`
+`/orders/return/?n=1042&lang=ar&lock=off`
 
 <img src="return-arabic--phone--light.png" width="320" alt="return-arabic">
 
 ## invoice-share-arabic — phone / light
 
-`/orders/1042/invoice?state=share-open&lang=ar&lock=off`
+`/orders/invoice/?n=1042&state=share-open&lang=ar&lock=off`
 
 <img src="invoice-share-arabic--phone--light.png" width="320" alt="invoice-share-arabic">
 
@@ -880,13 +952,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail-arabic — phone / light
 
-`/products/p-001?lang=ar&privacy=off&lock=off`
+`/products/view/?id=p-001&lang=ar&privacy=off&lock=off`
 
 <img src="product-detail-arabic--phone--light.png" width="320" alt="product-detail-arabic">
 
 ## customer-arabic — phone / light
 
-`/customers/c-001?lang=ar&lock=off`
+`/customers/view/?id=c-001&lang=ar&lock=off`
 
 <img src="customer-arabic--phone--light.png" width="320" alt="customer-arabic">
 
@@ -1010,6 +1082,18 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="customers-overdue-filter--phone--light.png" width="320" alt="customers-overdue-filter">
 
+## customers-filter-sheet — phone / light
+
+`/customers?sheet=filter&lock=off`
+
+<img src="customers-filter-sheet--phone--light.png" width="320" alt="customers-filter-sheet">
+
+## customers-search-open — phone / light
+
+`/customers?search=open&lock=off`
+
+<img src="customers-search-open--phone--light.png" width="320" alt="customers-search-open">
+
 ## customers-empty — phone / light
 
 `/customers?state=empty&lock=off`
@@ -1100,6 +1184,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="categories-add-sheet--phone--light.png" width="320" alt="categories-add-sheet">
 
+## categories-search-open — phone / light
+
+`/categories?search=open&lock=off`
+
+<img src="categories-search-open--phone--light.png" width="320" alt="categories-search-open">
+
 ## categories-edit-letters — phone / light
 
 `/categories?edit=cat-manto&lock=off`
@@ -1142,57 +1232,63 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="suppliers-add-sheet--phone--light.png" width="320" alt="suppliers-add-sheet">
 
+## suppliers-search-open — phone / light
+
+`/suppliers?search=open&lock=off`
+
+<img src="suppliers-search-open--phone--light.png" width="320" alt="suppliers-search-open">
+
 ## supplier-detail — phone / light
 
-`/suppliers/s-001?lock=off`
+`/suppliers/view/?id=s-001&lock=off`
 
 <img src="supplier-detail--phone--light.png" width="320" alt="supplier-detail">
 
 ## supplier-detail-privacy-off — phone / light
 
-`/suppliers/s-001?privacy=off&lock=off`
+`/suppliers/view/?id=s-001&privacy=off&lock=off`
 
 <img src="supplier-detail-privacy-off--phone--light.png" width="320" alt="supplier-detail-privacy-off">
 
 ## supplier-detail-no-purchases — phone / light
 
-`/suppliers/s-001?state=empty&lock=off`
+`/suppliers/view/?id=s-001&state=empty&lock=off`
 
 <img src="supplier-detail-no-purchases--phone--light.png" width="320" alt="supplier-detail-no-purchases">
 
 ## supplier-edit-sheet — phone / light
 
-`/suppliers/s-002?sheet=edit&lock=off`
+`/suppliers/view/?id=s-002&sheet=edit&lock=off`
 
 <img src="supplier-edit-sheet--phone--light.png" width="320" alt="supplier-edit-sheet">
 
 ## supplier-not-found — phone / light
 
-`/suppliers/s-012?lock=off`
+`/suppliers/view/?id=s-012&lock=off`
 
 <img src="supplier-not-found--phone--light.png" width="320" alt="supplier-not-found">
 
 ## purchase-detail-locked — phone / light
 
-`/purchases/pu-003?lock=off`
+`/purchases/view/?id=pu-003&lock=off`
 
 <img src="purchase-detail-locked--phone--light.png" width="320" alt="purchase-detail-locked">
 
 ## purchase-detail — phone / light
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--phone--light.png" width="320" alt="purchase-detail">
 
 ## purchase-detail-extra-cost — phone / light
 
-`/purchases/pu-001?privacy=off&lock=off`
+`/purchases/view/?id=pu-001&privacy=off&lock=off`
 
 <img src="purchase-detail-extra-cost--phone--light.png" width="320" alt="purchase-detail-extra-cost">
 
 ## purchase-detail-not-found — phone / light
 
-`/purchases/pu-019?privacy=off&lock=off`
+`/purchases/view/?id=pu-019&privacy=off&lock=off`
 
 <img src="purchase-detail-not-found--phone--light.png" width="320" alt="purchase-detail-not-found">
 
@@ -1288,45 +1384,135 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — phone / light
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--phone--light.png" width="320" alt="stock-history">
 
 ## stock-history-privacy-off — phone / light
 
-`/products/p-001/history?privacy=off&lock=off`
+`/products/history/?id=p-001&privacy=off&lock=off`
 
 <img src="stock-history-privacy-off--phone--light.png" width="320" alt="stock-history-privacy-off">
 
 ## stock-history-variant — phone / light
 
-`/products/p-001/history?variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off`
+`/products/history/?id=p-001&variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off`
 
 <img src="stock-history-variant--phone--light.png" width="320" alt="stock-history-variant">
 
 ## stock-history-empty — phone / light
 
-`/products/p-001/history?state=empty&lock=off`
+`/products/history/?id=p-001&state=empty&lock=off`
 
 <img src="stock-history-empty--phone--light.png" width="320" alt="stock-history-empty">
 
 ## stock-adjust-sheet — phone / light
 
-`/products/p-001/history?sheet=adjust&lock=off`
+`/products/history/?id=p-001&sheet=adjust&lock=off`
 
 <img src="stock-adjust-sheet--phone--light.png" width="320" alt="stock-adjust-sheet">
 
 ## stock-adjust-from-product — phone / light
 
-`/products/p-001?sheet=adjust&lock=off`
+`/products/view/?id=p-001&sheet=adjust&lock=off`
 
 <img src="stock-adjust-from-product--phone--light.png" width="320" alt="stock-adjust-from-product">
 
 ## stock-history-arabic — phone / light
 
-`/products/p-001/history?lang=ar&lock=off`
+`/products/history/?id=p-001&lang=ar&lock=off`
 
 <img src="stock-history-arabic--phone--light.png" width="320" alt="stock-history-arabic">
+
+## x-setup-firstrun-dbempty — phone / light
+
+`/setup?db=empty`
+
+<img src="x-setup-firstrun-dbempty--phone--light.png" width="320" alt="x-setup-firstrun-dbempty">
+
+## x-setup-2-dbempty — phone / light
+
+`/setup?step=2&db=empty`
+
+<img src="x-setup-2-dbempty--phone--light.png" width="320" alt="x-setup-2-dbempty">
+
+## x-setup-5-dbempty — phone / light
+
+`/setup?step=5&db=empty`
+
+<img src="x-setup-5-dbempty--phone--light.png" width="320" alt="x-setup-5-dbempty">
+
+## x-home-dbempty — phone / light
+
+`/?db=empty&lock=off`
+
+<img src="x-home-dbempty--phone--light.png" width="320" alt="x-home-dbempty">
+
+## x-orders-dbempty — phone / light
+
+`/orders?db=empty&lock=off`
+
+<img src="x-orders-dbempty--phone--light.png" width="320" alt="x-orders-dbempty">
+
+## x-products-dbempty — phone / light
+
+`/products?db=empty&lock=off`
+
+<img src="x-products-dbempty--phone--light.png" width="320" alt="x-products-dbempty">
+
+## x-customers-dbempty — phone / light
+
+`/customers?db=empty&lock=off`
+
+<img src="x-customers-dbempty--phone--light.png" width="320" alt="x-customers-dbempty">
+
+## x-debts-dbempty — phone / light
+
+`/debts?db=empty&lock=off`
+
+<img src="x-debts-dbempty--phone--light.png" width="320" alt="x-debts-dbempty">
+
+## x-suppliers-dbempty — phone / light
+
+`/suppliers?db=empty&lock=off`
+
+<img src="x-suppliers-dbempty--phone--light.png" width="320" alt="x-suppliers-dbempty">
+
+## x-expenses-dbempty — phone / light
+
+`/expenses?db=empty&lock=off`
+
+<img src="x-expenses-dbempty--phone--light.png" width="320" alt="x-expenses-dbempty">
+
+## x-reports-dbempty — phone / light
+
+`/reports?db=empty&lock=off`
+
+<img src="x-reports-dbempty--phone--light.png" width="320" alt="x-reports-dbempty">
+
+## x-close-day-dbempty — phone / light
+
+`/close-day?db=empty&lock=off`
+
+<img src="x-close-day-dbempty--phone--light.png" width="320" alt="x-close-day-dbempty">
+
+## x-search-dbempty — phone / light
+
+`/search?q=%D9%85%D8%B1%DB%8C%D9%85&db=empty&lock=off`
+
+<img src="x-search-dbempty--phone--light.png" width="320" alt="x-search-dbempty">
+
+## x-order-detail-installments — phone / light
+
+`/orders/view/?n=1043&lock=off`
+
+<img src="x-order-detail-installments--phone--light.png" width="320" alt="x-order-detail-installments">
+
+## x-orders-scrolled-dummy — phone / light
+
+`/orders?lock=off&privacy=off`
+
+<img src="x-orders-scrolled-dummy--phone--light.png" width="320" alt="x-orders-scrolled-dummy">
 
 ## home — phone / dark
 
@@ -1375,6 +1561,48 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/orders?status=new&lock=off`
 
 <img src="orders-new-filter--phone--dark.png" width="320" alt="orders-new-filter">
+
+## orders-delivered — phone / dark
+
+`/orders?tab=delivered&lock=off`
+
+<img src="orders-delivered--phone--dark.png" width="320" alt="orders-delivered">
+
+## orders-cancelled — phone / dark
+
+`/orders?tab=cancelled&lock=off`
+
+<img src="orders-cancelled--phone--dark.png" width="320" alt="orders-cancelled">
+
+## orders-search-open — phone / dark
+
+`/orders?search=open&lock=off`
+
+<img src="orders-search-open--phone--dark.png" width="320" alt="orders-search-open">
+
+## orders-search-text — phone / dark
+
+`/orders?search=open&find=الهام&lock=off`
+
+<img src="orders-search-text--phone--dark.png" width="320" alt="orders-search-text">
+
+## orders-filter-sheet — phone / dark
+
+`/orders?sheet=filter&lock=off`
+
+<img src="orders-filter-sheet--phone--dark.png" width="320" alt="orders-filter-sheet">
+
+## orders-filters-active — phone / dark
+
+`/orders?pay=unpaid&source=whatsapp&lock=off`
+
+<img src="orders-filters-active--phone--dark.png" width="320" alt="orders-filters-active">
+
+## orders-filter-sheet-active — phone / dark
+
+`/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off`
+
+<img src="orders-filter-sheet-active--phone--dark.png" width="320" alt="orders-filter-sheet-active">
 
 ## orders-empty — phone / dark
 
@@ -1426,169 +1654,169 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-edit — phone / dark
 
-`/orders/1048/edit?lock=off`
+`/orders/edit/?n=1048&lock=off`
 
 <img src="order-edit--phone--dark.png" width="320" alt="order-edit">
 
 ## order-detail-delivered-partial — phone / dark
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--phone--dark.png" width="320" alt="order-detail-delivered-partial">
 
 ## order-detail-delivered-partial-privacy-off — phone / dark
 
-`/orders/1042?privacy=off&lock=off`
+`/orders/view/?n=1042&privacy=off&lock=off`
 
 <img src="order-detail-delivered-partial-privacy-off--phone--dark.png" width="320" alt="order-detail-delivered-partial-privacy-off">
 
 ## order-detail-new-unpaid — phone / dark
 
-`/orders/1048?lock=off`
+`/orders/view/?n=1048&lock=off`
 
 <img src="order-detail-new-unpaid--phone--dark.png" width="320" alt="order-detail-new-unpaid">
 
 ## order-detail-new-partial — phone / dark
 
-`/orders/1047?lock=off`
+`/orders/view/?n=1047&lock=off`
 
 <img src="order-detail-new-partial--phone--dark.png" width="320" alt="order-detail-new-partial">
 
 ## order-detail-delivered-paid — phone / dark
 
-`/orders/1049?lock=off`
+`/orders/view/?n=1049&lock=off`
 
 <img src="order-detail-delivered-paid--phone--dark.png" width="320" alt="order-detail-delivered-paid">
 
 ## order-detail-quick-sale — phone / dark
 
-`/orders/1050?lock=off`
+`/orders/view/?n=1050&lock=off`
 
 <img src="order-detail-quick-sale--phone--dark.png" width="320" alt="order-detail-quick-sale">
 
 ## order-detail-cancelled — phone / dark
 
-`/orders/1040?lock=off`
+`/orders/view/?n=1040&lock=off`
 
 <img src="order-detail-cancelled--phone--dark.png" width="320" alt="order-detail-cancelled">
 
 ## order-detail-returned — phone / dark
 
-`/orders/1044?state=returned&lock=off`
+`/orders/view/?n=1044&state=returned&lock=off`
 
 <img src="order-detail-returned--phone--dark.png" width="320" alt="order-detail-returned">
 
 ## order-detail-not-found — phone / dark
 
-`/orders/9999?lock=off`
+`/orders/view/?n=9999&lock=off`
 
 <img src="order-detail-not-found--phone--dark.png" width="320" alt="order-detail-not-found">
 
 ## order-payment-sheet — phone / dark
 
-`/orders/1042?sheet=payment&lock=off`
+`/orders/view/?n=1042&sheet=payment&lock=off`
 
 <img src="order-payment-sheet--phone--dark.png" width="320" alt="order-payment-sheet">
 
 ## order-payment-invalid — phone / dark
 
-`/orders/1042?sheet=payment&state=invalid-amount&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=invalid-amount&lock=off`
 
 <img src="order-payment-invalid--phone--dark.png" width="320" alt="order-payment-invalid">
 
 ## order-payment-installment — phone / dark
 
-`/orders/1042?sheet=payment&state=installment-allocation&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=installment-allocation&lock=off`
 
 <img src="order-payment-installment--phone--dark.png" width="320" alt="order-payment-installment">
 
 ## order-payment-void — phone / dark
 
-`/orders/1042?sheet=payment&state=void&lock=off`
+`/orders/view/?n=1042&sheet=payment&state=void&lock=off`
 
 <img src="order-payment-void--phone--dark.png" width="320" alt="order-payment-void">
 
 ## order-deliver-confirm — phone / dark
 
-`/orders/1048?state=deliver-confirm&lock=off`
+`/orders/view/?n=1048&state=deliver-confirm&lock=off`
 
 <img src="order-deliver-confirm--phone--dark.png" width="320" alt="order-deliver-confirm">
 
 ## invoice — phone / dark
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--phone--dark.png" width="320" alt="invoice">
 
 ## invoice-long — phone / dark
 
-`/orders/1042/invoice?state=long&lock=off`
+`/orders/invoice/?n=1042&state=long&lock=off`
 
 <img src="invoice-long--phone--dark.png" width="320" alt="invoice-long">
 
 ## invoice-share — phone / dark
 
-`/orders/1042/invoice?state=share-open&lock=off`
+`/orders/invoice/?n=1042&state=share-open&lock=off`
 
 <img src="invoice-share--phone--dark.png" width="320" alt="invoice-share">
 
 ## invoice-arabic-ui — phone / dark
 
-`/orders/1042/invoice?lang=ar&lock=off`
+`/orders/invoice/?n=1042&lang=ar&lock=off`
 
 <img src="invoice-arabic-ui--phone--dark.png" width="320" alt="invoice-arabic-ui">
 
 ## installments-default — phone / dark
 
-`/orders/1043/installments?lock=off`
+`/orders/installments/?n=1043&lock=off`
 
 <img src="installments-default--phone--dark.png" width="320" alt="installments-default">
 
 ## installments-mismatch — phone / dark
 
-`/orders/1043/installments?state=sum-mismatch&lock=off`
+`/orders/installments/?n=1043&state=sum-mismatch&lock=off`
 
 <img src="installments-mismatch--phone--dark.png" width="320" alt="installments-mismatch">
 
 ## installments-existing — phone / dark
 
-`/orders/1042/installments?lock=off`
+`/orders/installments/?n=1042&lock=off`
 
 <img src="installments-existing--phone--dark.png" width="320" alt="installments-existing">
 
 ## installments-no-balance — phone / dark
 
-`/orders/1049/installments?lock=off`
+`/orders/installments/?n=1049&lock=off`
 
 <img src="installments-no-balance--phone--dark.png" width="320" alt="installments-no-balance">
 
 ## return-default — phone / dark
 
-`/orders/1046/return?lock=off`
+`/orders/return/?n=1046&lock=off`
 
 <img src="return-default--phone--dark.png" width="320" alt="return-default">
 
 ## return-exchange — phone / dark
 
-`/orders/1046/return?mode=exchange&lock=off`
+`/orders/return/?n=1046&mode=exchange&lock=off`
 
 <img src="return-exchange--phone--dark.png" width="320" alt="return-exchange">
 
 ## return-qty-exceeded — phone / dark
 
-`/orders/1046/return?state=qty-exceeded&lock=off`
+`/orders/return/?n=1046&state=qty-exceeded&lock=off`
 
 <img src="return-qty-exceeded--phone--dark.png" width="320" alt="return-qty-exceeded">
 
 ## return-not-delivered — phone / dark
 
-`/orders/1048/return?lock=off`
+`/orders/return/?n=1048&lock=off`
 
 <img src="return-not-delivered--phone--dark.png" width="320" alt="return-not-delivered">
 
 ## return-cash-warning — phone / dark
 
-`/orders/1046/return?state=cash-warning&lock=off`
+`/orders/return/?n=1046&state=cash-warning&lock=off`
 
 <img src="return-cash-warning--phone--dark.png" width="320" alt="return-cash-warning">
 
@@ -1682,45 +1910,63 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="products-archived--phone--dark.png" width="320" alt="products-archived">
 
+## products-filter-sheet — phone / dark
+
+`/products?sheet=filter&lock=off`
+
+<img src="products-filter-sheet--phone--dark.png" width="320" alt="products-filter-sheet">
+
+## products-filter-active — phone / dark
+
+`/products?cat=cat-pants&lock=off`
+
+<img src="products-filter-active--phone--dark.png" width="320" alt="products-filter-active">
+
+## products-search-open — phone / dark
+
+`/products?search=open&lock=off`
+
+<img src="products-search-open--phone--dark.png" width="320" alt="products-search-open">
+
 ## product-detail — phone / dark
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--phone--dark.png" width="320" alt="product-detail">
 
 ## product-detail-privacy-off — phone / dark
 
-`/products/p-001?privacy=off&lock=off`
+`/products/view/?id=p-001&privacy=off&lock=off`
 
 <img src="product-detail-privacy-off--phone--dark.png" width="320" alt="product-detail-privacy-off">
 
 ## product-detail-numeric-sizes — phone / dark
 
-`/products/p-003?lock=off`
+`/products/view/?id=p-003&lock=off`
 
 <img src="product-detail-numeric-sizes--phone--dark.png" width="320" alt="product-detail-numeric-sizes">
 
 ## product-detail-variant-sheet — phone / dark
 
-`/products/p-001?state=variant-sheet&lock=off`
+`/products/view/?id=p-001&state=variant-sheet&lock=off`
 
 <img src="product-detail-variant-sheet--phone--dark.png" width="320" alt="product-detail-variant-sheet">
 
 ## product-detail-dup-barcode — phone / dark
 
-`/products/p-001?state=dup-barcode&lock=off`
+`/products/view/?id=p-001&state=dup-barcode&lock=off`
 
 <img src="product-detail-dup-barcode--phone--dark.png" width="320" alt="product-detail-dup-barcode">
 
 ## product-detail-invalid — phone / dark
 
-`/products/p-001?state=invalid&lock=off`
+`/products/view/?id=p-001&state=invalid&lock=off`
 
 <img src="product-detail-invalid--phone--dark.png" width="320" alt="product-detail-invalid">
 
 ## product-detail-archived — phone / dark
 
-`/products/p-001?state=archived&lock=off`
+`/products/view/?id=p-001&state=archived&lock=off`
 
 <img src="product-detail-archived--phone--dark.png" width="320" alt="product-detail-archived">
 
@@ -1738,43 +1984,43 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## customer-debtor — phone / dark
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--phone--dark.png" width="320" alt="customer-debtor">
 
 ## customer-overdue — phone / dark
 
-`/customers/c-002?lock=off`
+`/customers/view/?id=c-002&lock=off`
 
 <img src="customer-overdue--phone--dark.png" width="320" alt="customer-overdue">
 
 ## customer-no-debt — phone / dark
 
-`/customers/c-004?lock=off`
+`/customers/view/?id=c-004&lock=off`
 
 <img src="customer-no-debt--phone--dark.png" width="320" alt="customer-no-debt">
 
 ## customer-no-phone — phone / dark
 
-`/customers/c-009?lock=off`
+`/customers/view/?id=c-009&lock=off`
 
 <img src="customer-no-phone--phone--dark.png" width="320" alt="customer-no-phone">
 
 ## customer-empty — phone / dark
 
-`/customers/c-010?lock=off`
+`/customers/view/?id=c-010&lock=off`
 
 <img src="customer-empty--phone--dark.png" width="320" alt="customer-empty">
 
 ## customer-reminder-sheet — phone / dark
 
-`/customers/c-001?state=reminder&lock=off`
+`/customers/view/?id=c-001&state=reminder&lock=off`
 
 <img src="customer-reminder-sheet--phone--dark.png" width="320" alt="customer-reminder-sheet">
 
 ## customer-no-whatsapp — phone / dark
 
-`/customers/c-001?state=no-whatsapp&lock=off`
+`/customers/view/?id=c-001&state=no-whatsapp&lock=off`
 
 <img src="customer-no-whatsapp--phone--dark.png" width="320" alt="customer-no-whatsapp">
 
@@ -1789,6 +2035,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/debts?state=empty&lock=off`
 
 <img src="debts-empty--phone--dark.png" width="320" alt="debts-empty">
+
+## debts-filter-sheet — phone / dark
+
+`/debts?sheet=filter&lock=off`
+
+<img src="debts-filter-sheet--phone--dark.png" width="320" alt="debts-filter-sheet">
 
 ## debts-no-phone-row — phone / dark
 
@@ -1867,6 +2119,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 `/expenses?sheet=add&lock=off`
 
 <img src="expenses-add-sheet--phone--dark.png" width="320" alt="expenses-add-sheet">
+
+## expenses-filter-sheet — phone / dark
+
+`/expenses?sheet=filter&lock=off`
+
+<img src="expenses-filter-sheet--phone--dark.png" width="320" alt="expenses-filter-sheet">
 
 ## expenses-invalid — phone / dark
 
@@ -2164,31 +2422,31 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-arabic — phone / dark
 
-`/orders/1042?lang=ar&privacy=off&lock=off`
+`/orders/view/?n=1042&lang=ar&privacy=off&lock=off`
 
 <img src="order-detail-arabic--phone--dark.png" width="320" alt="order-detail-arabic">
 
 ## order-payment-arabic — phone / dark
 
-`/orders/1042?sheet=payment&lang=ar&lock=off`
+`/orders/view/?n=1042&sheet=payment&lang=ar&lock=off`
 
 <img src="order-payment-arabic--phone--dark.png" width="320" alt="order-payment-arabic">
 
 ## installments-arabic — phone / dark
 
-`/orders/1042/installments?lang=ar&lock=off`
+`/orders/installments/?n=1042&lang=ar&lock=off`
 
 <img src="installments-arabic--phone--dark.png" width="320" alt="installments-arabic">
 
 ## return-arabic — phone / dark
 
-`/orders/1042/return?lang=ar&lock=off`
+`/orders/return/?n=1042&lang=ar&lock=off`
 
 <img src="return-arabic--phone--dark.png" width="320" alt="return-arabic">
 
 ## invoice-share-arabic — phone / dark
 
-`/orders/1042/invoice?state=share-open&lang=ar&lock=off`
+`/orders/invoice/?n=1042&state=share-open&lang=ar&lock=off`
 
 <img src="invoice-share-arabic--phone--dark.png" width="320" alt="invoice-share-arabic">
 
@@ -2206,13 +2464,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail-arabic — phone / dark
 
-`/products/p-001?lang=ar&privacy=off&lock=off`
+`/products/view/?id=p-001&lang=ar&privacy=off&lock=off`
 
 <img src="product-detail-arabic--phone--dark.png" width="320" alt="product-detail-arabic">
 
 ## customer-arabic — phone / dark
 
-`/customers/c-001?lang=ar&lock=off`
+`/customers/view/?id=c-001&lang=ar&lock=off`
 
 <img src="customer-arabic--phone--dark.png" width="320" alt="customer-arabic">
 
@@ -2336,6 +2594,18 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="customers-overdue-filter--phone--dark.png" width="320" alt="customers-overdue-filter">
 
+## customers-filter-sheet — phone / dark
+
+`/customers?sheet=filter&lock=off`
+
+<img src="customers-filter-sheet--phone--dark.png" width="320" alt="customers-filter-sheet">
+
+## customers-search-open — phone / dark
+
+`/customers?search=open&lock=off`
+
+<img src="customers-search-open--phone--dark.png" width="320" alt="customers-search-open">
+
 ## customers-empty — phone / dark
 
 `/customers?state=empty&lock=off`
@@ -2426,6 +2696,12 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="categories-add-sheet--phone--dark.png" width="320" alt="categories-add-sheet">
 
+## categories-search-open — phone / dark
+
+`/categories?search=open&lock=off`
+
+<img src="categories-search-open--phone--dark.png" width="320" alt="categories-search-open">
+
 ## categories-edit-letters — phone / dark
 
 `/categories?edit=cat-manto&lock=off`
@@ -2468,57 +2744,63 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 <img src="suppliers-add-sheet--phone--dark.png" width="320" alt="suppliers-add-sheet">
 
+## suppliers-search-open — phone / dark
+
+`/suppliers?search=open&lock=off`
+
+<img src="suppliers-search-open--phone--dark.png" width="320" alt="suppliers-search-open">
+
 ## supplier-detail — phone / dark
 
-`/suppliers/s-001?lock=off`
+`/suppliers/view/?id=s-001&lock=off`
 
 <img src="supplier-detail--phone--dark.png" width="320" alt="supplier-detail">
 
 ## supplier-detail-privacy-off — phone / dark
 
-`/suppliers/s-001?privacy=off&lock=off`
+`/suppliers/view/?id=s-001&privacy=off&lock=off`
 
 <img src="supplier-detail-privacy-off--phone--dark.png" width="320" alt="supplier-detail-privacy-off">
 
 ## supplier-detail-no-purchases — phone / dark
 
-`/suppliers/s-001?state=empty&lock=off`
+`/suppliers/view/?id=s-001&state=empty&lock=off`
 
 <img src="supplier-detail-no-purchases--phone--dark.png" width="320" alt="supplier-detail-no-purchases">
 
 ## supplier-edit-sheet — phone / dark
 
-`/suppliers/s-002?sheet=edit&lock=off`
+`/suppliers/view/?id=s-002&sheet=edit&lock=off`
 
 <img src="supplier-edit-sheet--phone--dark.png" width="320" alt="supplier-edit-sheet">
 
 ## supplier-not-found — phone / dark
 
-`/suppliers/s-012?lock=off`
+`/suppliers/view/?id=s-012&lock=off`
 
 <img src="supplier-not-found--phone--dark.png" width="320" alt="supplier-not-found">
 
 ## purchase-detail-locked — phone / dark
 
-`/purchases/pu-003?lock=off`
+`/purchases/view/?id=pu-003&lock=off`
 
 <img src="purchase-detail-locked--phone--dark.png" width="320" alt="purchase-detail-locked">
 
 ## purchase-detail — phone / dark
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--phone--dark.png" width="320" alt="purchase-detail">
 
 ## purchase-detail-extra-cost — phone / dark
 
-`/purchases/pu-001?privacy=off&lock=off`
+`/purchases/view/?id=pu-001&privacy=off&lock=off`
 
 <img src="purchase-detail-extra-cost--phone--dark.png" width="320" alt="purchase-detail-extra-cost">
 
 ## purchase-detail-not-found — phone / dark
 
-`/purchases/pu-019?privacy=off&lock=off`
+`/purchases/view/?id=pu-019&privacy=off&lock=off`
 
 <img src="purchase-detail-not-found--phone--dark.png" width="320" alt="purchase-detail-not-found">
 
@@ -2614,45 +2896,135 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — phone / dark
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--phone--dark.png" width="320" alt="stock-history">
 
 ## stock-history-privacy-off — phone / dark
 
-`/products/p-001/history?privacy=off&lock=off`
+`/products/history/?id=p-001&privacy=off&lock=off`
 
 <img src="stock-history-privacy-off--phone--dark.png" width="320" alt="stock-history-privacy-off">
 
 ## stock-history-variant — phone / dark
 
-`/products/p-001/history?variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off`
+`/products/history/?id=p-001&variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off`
 
 <img src="stock-history-variant--phone--dark.png" width="320" alt="stock-history-variant">
 
 ## stock-history-empty — phone / dark
 
-`/products/p-001/history?state=empty&lock=off`
+`/products/history/?id=p-001&state=empty&lock=off`
 
 <img src="stock-history-empty--phone--dark.png" width="320" alt="stock-history-empty">
 
 ## stock-adjust-sheet — phone / dark
 
-`/products/p-001/history?sheet=adjust&lock=off`
+`/products/history/?id=p-001&sheet=adjust&lock=off`
 
 <img src="stock-adjust-sheet--phone--dark.png" width="320" alt="stock-adjust-sheet">
 
 ## stock-adjust-from-product — phone / dark
 
-`/products/p-001?sheet=adjust&lock=off`
+`/products/view/?id=p-001&sheet=adjust&lock=off`
 
 <img src="stock-adjust-from-product--phone--dark.png" width="320" alt="stock-adjust-from-product">
 
 ## stock-history-arabic — phone / dark
 
-`/products/p-001/history?lang=ar&lock=off`
+`/products/history/?id=p-001&lang=ar&lock=off`
 
 <img src="stock-history-arabic--phone--dark.png" width="320" alt="stock-history-arabic">
+
+## x-setup-firstrun-dbempty — phone / dark
+
+`/setup?db=empty`
+
+<img src="x-setup-firstrun-dbempty--phone--dark.png" width="320" alt="x-setup-firstrun-dbempty">
+
+## x-setup-2-dbempty — phone / dark
+
+`/setup?step=2&db=empty`
+
+<img src="x-setup-2-dbempty--phone--dark.png" width="320" alt="x-setup-2-dbempty">
+
+## x-setup-5-dbempty — phone / dark
+
+`/setup?step=5&db=empty`
+
+<img src="x-setup-5-dbempty--phone--dark.png" width="320" alt="x-setup-5-dbempty">
+
+## x-home-dbempty — phone / dark
+
+`/?db=empty&lock=off`
+
+<img src="x-home-dbempty--phone--dark.png" width="320" alt="x-home-dbempty">
+
+## x-orders-dbempty — phone / dark
+
+`/orders?db=empty&lock=off`
+
+<img src="x-orders-dbempty--phone--dark.png" width="320" alt="x-orders-dbempty">
+
+## x-products-dbempty — phone / dark
+
+`/products?db=empty&lock=off`
+
+<img src="x-products-dbempty--phone--dark.png" width="320" alt="x-products-dbempty">
+
+## x-customers-dbempty — phone / dark
+
+`/customers?db=empty&lock=off`
+
+<img src="x-customers-dbempty--phone--dark.png" width="320" alt="x-customers-dbempty">
+
+## x-debts-dbempty — phone / dark
+
+`/debts?db=empty&lock=off`
+
+<img src="x-debts-dbempty--phone--dark.png" width="320" alt="x-debts-dbempty">
+
+## x-suppliers-dbempty — phone / dark
+
+`/suppliers?db=empty&lock=off`
+
+<img src="x-suppliers-dbempty--phone--dark.png" width="320" alt="x-suppliers-dbempty">
+
+## x-expenses-dbempty — phone / dark
+
+`/expenses?db=empty&lock=off`
+
+<img src="x-expenses-dbempty--phone--dark.png" width="320" alt="x-expenses-dbempty">
+
+## x-reports-dbempty — phone / dark
+
+`/reports?db=empty&lock=off`
+
+<img src="x-reports-dbempty--phone--dark.png" width="320" alt="x-reports-dbempty">
+
+## x-close-day-dbempty — phone / dark
+
+`/close-day?db=empty&lock=off`
+
+<img src="x-close-day-dbempty--phone--dark.png" width="320" alt="x-close-day-dbempty">
+
+## x-search-dbempty — phone / dark
+
+`/search?q=%D9%85%D8%B1%DB%8C%D9%85&db=empty&lock=off`
+
+<img src="x-search-dbempty--phone--dark.png" width="320" alt="x-search-dbempty">
+
+## x-order-detail-installments — phone / dark
+
+`/orders/view/?n=1043&lock=off`
+
+<img src="x-order-detail-installments--phone--dark.png" width="320" alt="x-order-detail-installments">
+
+## x-orders-scrolled-dummy — phone / dark
+
+`/orders?lock=off&privacy=off`
+
+<img src="x-orders-scrolled-dummy--phone--dark.png" width="320" alt="x-orders-scrolled-dummy">
 
 ## home — small / light
 
@@ -2680,13 +3052,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-delivered-partial — small / light
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--small--light.png" width="320" alt="order-detail-delivered-partial">
 
 ## invoice — small / light
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--small--light.png" width="320" alt="invoice">
 
@@ -2710,13 +3082,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail — small / light
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--small--light.png" width="320" alt="product-detail">
 
 ## customer-debtor — small / light
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--small--light.png" width="320" alt="customer-debtor">
 
@@ -2800,7 +3172,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## purchase-detail — small / light
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--small--light.png" width="320" alt="purchase-detail">
 
@@ -2818,7 +3190,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — small / light
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--small--light.png" width="320" alt="stock-history">
 
@@ -2848,13 +3220,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-delivered-partial — small / dark
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--small--dark.png" width="320" alt="order-detail-delivered-partial">
 
 ## invoice — small / dark
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--small--dark.png" width="320" alt="invoice">
 
@@ -2878,13 +3250,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail — small / dark
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--small--dark.png" width="320" alt="product-detail">
 
 ## customer-debtor — small / dark
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--small--dark.png" width="320" alt="customer-debtor">
 
@@ -2968,7 +3340,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## purchase-detail — small / dark
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--small--dark.png" width="320" alt="purchase-detail">
 
@@ -2986,7 +3358,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — small / dark
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--small--dark.png" width="320" alt="stock-history">
 
@@ -3016,13 +3388,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-delivered-partial — large / light
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--large--light.png" width="320" alt="order-detail-delivered-partial">
 
 ## invoice — large / light
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--large--light.png" width="320" alt="invoice">
 
@@ -3046,13 +3418,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail — large / light
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--large--light.png" width="320" alt="product-detail">
 
 ## customer-debtor — large / light
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--large--light.png" width="320" alt="customer-debtor">
 
@@ -3136,7 +3508,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## purchase-detail — large / light
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--large--light.png" width="320" alt="purchase-detail">
 
@@ -3154,7 +3526,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — large / light
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--large--light.png" width="320" alt="stock-history">
 
@@ -3184,13 +3556,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## order-detail-delivered-partial — large / dark
 
-`/orders/1042?lock=off`
+`/orders/view/?n=1042&lock=off`
 
 <img src="order-detail-delivered-partial--large--dark.png" width="320" alt="order-detail-delivered-partial">
 
 ## invoice — large / dark
 
-`/orders/1042/invoice?lock=off`
+`/orders/invoice/?n=1042&lock=off`
 
 <img src="invoice--large--dark.png" width="320" alt="invoice">
 
@@ -3214,13 +3586,13 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## product-detail — large / dark
 
-`/products/p-001?lock=off`
+`/products/view/?id=p-001&lock=off`
 
 <img src="product-detail--large--dark.png" width="320" alt="product-detail">
 
 ## customer-debtor — large / dark
 
-`/customers/c-001?lock=off`
+`/customers/view/?id=c-001&lock=off`
 
 <img src="customer-debtor--large--dark.png" width="320" alt="customer-debtor">
 
@@ -3304,7 +3676,7 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## purchase-detail — large / dark
 
-`/purchases/pu-003?privacy=off&lock=off`
+`/purchases/view/?id=pu-003&privacy=off&lock=off`
 
 <img src="purchase-detail--large--dark.png" width="320" alt="purchase-detail">
 
@@ -3322,6 +3694,288 @@ Base: `http://localhost:4100` · 554 captures · 0 with automated issues
 
 ## stock-history — large / dark
 
-`/products/p-001/history?lock=off`
+`/products/history/?id=p-001&lock=off`
 
 <img src="stock-history--large--dark.png" width="320" alt="stock-history">
+
+
+## Reviewer captures (ui-reviewer, 2026-11-29)
+
+States the `?state=` routes no longer render, reached by interaction; real empty states after first-run setup on `?db=empty`; simulated Android safe-area insets (top 36 px, bottom 28 px); loading (database delayed 4 s) and database error. See `reports/ui-review.md`.
+
+### dberror-home--light
+
+![dberror-home--light](review/dberror-home--light.png)
+
+### dberror-orders--light
+
+![dberror-orders--light](review/dberror-orders--light.png)
+
+### empty-close-day--dark
+
+![empty-close-day--dark](review/empty-close-day--dark.png)
+
+### empty-close-day--light
+
+![empty-close-day--light](review/empty-close-day--light.png)
+
+### empty-customers--dark
+
+![empty-customers--dark](review/empty-customers--dark.png)
+
+### empty-customers--light
+
+![empty-customers--light](review/empty-customers--light.png)
+
+### empty-debts--dark
+
+![empty-debts--dark](review/empty-debts--dark.png)
+
+### empty-debts--light
+
+![empty-debts--light](review/empty-debts--light.png)
+
+### empty-expenses--dark
+
+![empty-expenses--dark](review/empty-expenses--dark.png)
+
+### empty-expenses--light
+
+![empty-expenses--light](review/empty-expenses--light.png)
+
+### empty-home--dark
+
+![empty-home--dark](review/empty-home--dark.png)
+
+### empty-home--light
+
+![empty-home--light](review/empty-home--light.png)
+
+### empty-more--dark
+
+![empty-more--dark](review/empty-more--dark.png)
+
+### empty-more--light
+
+![empty-more--light](review/empty-more--light.png)
+
+### empty-orders--dark
+
+![empty-orders--dark](review/empty-orders--dark.png)
+
+### empty-orders--light
+
+![empty-orders--light](review/empty-orders--light.png)
+
+### empty-products--dark
+
+![empty-products--dark](review/empty-products--dark.png)
+
+### empty-products--light
+
+![empty-products--light](review/empty-products--light.png)
+
+### empty-reports--dark
+
+![empty-reports--dark](review/empty-reports--dark.png)
+
+### empty-reports--light
+
+![empty-reports--light](review/empty-reports--light.png)
+
+### empty-search--dark
+
+![empty-search--dark](review/empty-search--dark.png)
+
+### empty-search--light
+
+![empty-search--light](review/empty-search--light.png)
+
+### empty-suppliers--dark
+
+![empty-suppliers--dark](review/empty-suppliers--dark.png)
+
+### empty-suppliers--light
+
+![empty-suppliers--light](review/empty-suppliers--light.png)
+
+### home-scrolled-bottom--light
+
+![home-scrolled-bottom--light](review/home-scrolled-bottom--light.png)
+
+### inset-home--dark
+
+![inset-home--dark](review/inset-home--dark.png)
+
+### inset-home--light
+
+![inset-home--light](review/inset-home--light.png)
+
+### inset-lock--dark
+
+![inset-lock--dark](review/inset-lock--dark.png)
+
+### inset-lock--light
+
+![inset-lock--light](review/inset-lock--light.png)
+
+### inset-order-detail--dark
+
+![inset-order-detail--dark](review/inset-order-detail--dark.png)
+
+### inset-order-detail--light
+
+![inset-order-detail--light](review/inset-order-detail--light.png)
+
+### inset-order-new--dark
+
+![inset-order-new--dark](review/inset-order-new--dark.png)
+
+### inset-order-new--light
+
+![inset-order-new--light](review/inset-order-new--light.png)
+
+### inset-orders--dark
+
+![inset-orders--dark](review/inset-orders--dark.png)
+
+### inset-orders--light
+
+![inset-orders--light](review/inset-orders--light.png)
+
+### inset-payment-sheet--dark
+
+![inset-payment-sheet--dark](review/inset-payment-sheet--dark.png)
+
+### inset-payment-sheet--light
+
+![inset-payment-sheet--light](review/inset-payment-sheet--light.png)
+
+### inset-quick-sale--dark
+
+![inset-quick-sale--dark](review/inset-quick-sale--dark.png)
+
+### inset-quick-sale--light
+
+![inset-quick-sale--light](review/inset-quick-sale--light.png)
+
+### inset-settings--dark
+
+![inset-settings--dark](review/inset-settings--dark.png)
+
+### inset-settings--light
+
+![inset-settings--light](review/inset-settings--light.png)
+
+### inset-setup--dark
+
+![inset-setup--dark](review/inset-setup--dark.png)
+
+### inset-setup--light
+
+![inset-setup--light](review/inset-setup--light.png)
+
+### loading-home--light
+
+![loading-home--light](review/loading-home--light.png)
+
+### loading-order-detail--light
+
+![loading-order-detail--light](review/loading-order-detail--light.png)
+
+### loading-orders--light
+
+![loading-orders--light](review/loading-orders--light.png)
+
+### loading-products--light
+
+![loading-products--light](review/loading-products--light.png)
+
+### order-1042-scroll-1--light
+
+![order-1042-scroll-1--light](review/order-1042-scroll-1--light.png)
+
+### order-1042-scroll-2--light
+
+![order-1042-scroll-2--light](review/order-1042-scroll-2--light.png)
+
+### order-deliver-confirm-real--light
+
+![order-deliver-confirm-real--light](review/order-deliver-confirm-real--light.png)
+
+### order-payment-empty-real--light
+
+![order-payment-empty-real--light](review/order-payment-empty-real--light.png)
+
+### order-payment-invalid-real--light
+
+![order-payment-invalid-real--light](review/order-payment-invalid-real--light.png)
+
+### orders-scrolled--light
+
+![orders-scrolled--light](review/orders-scrolled--light.png)
+
+### pin-entry-real--light
+
+![pin-entry-real--light](review/pin-entry-real--light.png)
+
+### pin-wrong-real--light
+
+![pin-wrong-real--light](review/pin-wrong-real--light.png)
+
+### quick-sale-cart-real--light
+
+![quick-sale-cart-real--light](review/quick-sale-cart-real--light.png)
+
+### quick-sale-cart-scrolled--light
+
+![quick-sale-cart-scrolled--light](review/quick-sale-cart-scrolled--light.png)
+
+### return-real--light
+
+![return-real--light](review/return-real--light.png)
+
+### settings-backup-click-300ms--light
+
+![settings-backup-click-300ms--light](review/settings-backup-click-300ms--light.png)
+
+### settings-backup-click-after--light
+
+![settings-backup-click-after--light](review/settings-backup-click-after--light.png)
+
+### settings-scroll-1--light
+
+![settings-scroll-1--light](review/settings-scroll-1--light.png)
+
+### settings-scroll-2--light
+
+![settings-scroll-2--light](review/settings-scroll-2--light.png)
+
+### settings-scroll-3--light
+
+![settings-scroll-3--light](review/settings-scroll-3--light.png)
+
+### setup-3-pin-typed--dark
+
+![setup-3-pin-typed--dark](review/setup-3-pin-typed--dark.png)
+
+### setup-3-pin-typed--light
+
+![setup-3-pin-typed--light](review/setup-3-pin-typed--light.png)
+
+### setup-4-real--dark
+
+![setup-4-real--dark](review/setup-4-real--dark.png)
+
+### setup-4-real--light
+
+![setup-4-real--light](review/setup-4-real--light.png)
+
+### setup-5-real--dark
+
+![setup-5-real--dark](review/setup-5-real--dark.png)
+
+### setup-5-real--light
+
+![setup-5-real--light](review/setup-5-real--light.png)
+

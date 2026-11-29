@@ -64,6 +64,62 @@
     "issues": []
   },
   {
+    "page": "orders-delivered",
+    "path": "/orders?tab=delivered&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-delivered--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-cancelled",
+    "path": "/orders?tab=cancelled&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-cancelled--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-search-open",
+    "path": "/orders?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-search-open--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-search-text",
+    "path": "/orders?search=open&find=الهام&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-search-text--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filter-sheet",
+    "path": "/orders?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-filter-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filters-active",
+    "path": "/orders?pay=unpaid&source=whatsapp&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-filters-active--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filter-sheet-active",
+    "path": "/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-filter-sheet-active--phone--light.png",
+    "issues": []
+  },
+  {
     "page": "orders-empty",
     "path": "/orders?state=empty&lock=off",
     "viewport": "phone",
@@ -129,7 +185,7 @@
   },
   {
     "page": "order-edit",
-    "path": "/orders/1048/edit?lock=off",
+    "path": "/orders/edit/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-edit--phone--light.png",
@@ -137,7 +193,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-delivered-partial--phone--light.png",
@@ -145,7 +201,7 @@
   },
   {
     "page": "order-detail-delivered-partial-privacy-off",
-    "path": "/orders/1042?privacy=off&lock=off",
+    "path": "/orders/view/?n=1042&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-delivered-partial-privacy-off--phone--light.png",
@@ -153,7 +209,7 @@
   },
   {
     "page": "order-detail-new-unpaid",
-    "path": "/orders/1048?lock=off",
+    "path": "/orders/view/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-new-unpaid--phone--light.png",
@@ -161,7 +217,7 @@
   },
   {
     "page": "order-detail-new-partial",
-    "path": "/orders/1047?lock=off",
+    "path": "/orders/view/?n=1047&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-new-partial--phone--light.png",
@@ -169,7 +225,7 @@
   },
   {
     "page": "order-detail-delivered-paid",
-    "path": "/orders/1049?lock=off",
+    "path": "/orders/view/?n=1049&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-delivered-paid--phone--light.png",
@@ -177,7 +233,7 @@
   },
   {
     "page": "order-detail-quick-sale",
-    "path": "/orders/1050?lock=off",
+    "path": "/orders/view/?n=1050&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-quick-sale--phone--light.png",
@@ -185,7 +241,7 @@
   },
   {
     "page": "order-detail-cancelled",
-    "path": "/orders/1040?lock=off",
+    "path": "/orders/view/?n=1040&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-cancelled--phone--light.png",
@@ -193,7 +249,7 @@
   },
   {
     "page": "order-detail-returned",
-    "path": "/orders/1044?state=returned&lock=off",
+    "path": "/orders/view/?n=1044&state=returned&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-returned--phone--light.png",
@@ -201,7 +257,7 @@
   },
   {
     "page": "order-detail-not-found",
-    "path": "/orders/9999?lock=off",
+    "path": "/orders/view/?n=9999&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-not-found--phone--light.png",
@@ -209,7 +265,7 @@
   },
   {
     "page": "order-payment-sheet",
-    "path": "/orders/1042?sheet=payment&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-payment-sheet--phone--light.png",
@@ -217,7 +273,7 @@
   },
   {
     "page": "order-payment-invalid",
-    "path": "/orders/1042?sheet=payment&state=invalid-amount&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=invalid-amount&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-payment-invalid--phone--light.png",
@@ -225,7 +281,7 @@
   },
   {
     "page": "order-payment-installment",
-    "path": "/orders/1042?sheet=payment&state=installment-allocation&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=installment-allocation&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-payment-installment--phone--light.png",
@@ -233,7 +289,7 @@
   },
   {
     "page": "order-payment-void",
-    "path": "/orders/1042?sheet=payment&state=void&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=void&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-payment-void--phone--light.png",
@@ -241,7 +297,7 @@
   },
   {
     "page": "order-deliver-confirm",
-    "path": "/orders/1048?state=deliver-confirm&lock=off",
+    "path": "/orders/view/?n=1048&state=deliver-confirm&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-deliver-confirm--phone--light.png",
@@ -249,7 +305,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "invoice--phone--light.png",
@@ -257,7 +313,7 @@
   },
   {
     "page": "invoice-long",
-    "path": "/orders/1042/invoice?state=long&lock=off",
+    "path": "/orders/invoice/?n=1042&state=long&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "invoice-long--phone--light.png",
@@ -265,7 +321,7 @@
   },
   {
     "page": "invoice-share",
-    "path": "/orders/1042/invoice?state=share-open&lock=off",
+    "path": "/orders/invoice/?n=1042&state=share-open&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "invoice-share--phone--light.png",
@@ -273,7 +329,7 @@
   },
   {
     "page": "invoice-arabic-ui",
-    "path": "/orders/1042/invoice?lang=ar&lock=off",
+    "path": "/orders/invoice/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "invoice-arabic-ui--phone--light.png",
@@ -281,7 +337,7 @@
   },
   {
     "page": "installments-default",
-    "path": "/orders/1043/installments?lock=off",
+    "path": "/orders/installments/?n=1043&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "installments-default--phone--light.png",
@@ -289,7 +345,7 @@
   },
   {
     "page": "installments-mismatch",
-    "path": "/orders/1043/installments?state=sum-mismatch&lock=off",
+    "path": "/orders/installments/?n=1043&state=sum-mismatch&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "installments-mismatch--phone--light.png",
@@ -297,7 +353,7 @@
   },
   {
     "page": "installments-existing",
-    "path": "/orders/1042/installments?lock=off",
+    "path": "/orders/installments/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "installments-existing--phone--light.png",
@@ -305,7 +361,7 @@
   },
   {
     "page": "installments-no-balance",
-    "path": "/orders/1049/installments?lock=off",
+    "path": "/orders/installments/?n=1049&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "installments-no-balance--phone--light.png",
@@ -313,7 +369,7 @@
   },
   {
     "page": "return-default",
-    "path": "/orders/1046/return?lock=off",
+    "path": "/orders/return/?n=1046&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-default--phone--light.png",
@@ -321,7 +377,7 @@
   },
   {
     "page": "return-exchange",
-    "path": "/orders/1046/return?mode=exchange&lock=off",
+    "path": "/orders/return/?n=1046&mode=exchange&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-exchange--phone--light.png",
@@ -329,7 +385,7 @@
   },
   {
     "page": "return-qty-exceeded",
-    "path": "/orders/1046/return?state=qty-exceeded&lock=off",
+    "path": "/orders/return/?n=1046&state=qty-exceeded&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-qty-exceeded--phone--light.png",
@@ -337,7 +393,7 @@
   },
   {
     "page": "return-not-delivered",
-    "path": "/orders/1048/return?lock=off",
+    "path": "/orders/return/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-not-delivered--phone--light.png",
@@ -345,7 +401,7 @@
   },
   {
     "page": "return-cash-warning",
-    "path": "/orders/1046/return?state=cash-warning&lock=off",
+    "path": "/orders/return/?n=1046&state=cash-warning&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-cash-warning--phone--light.png",
@@ -472,8 +528,32 @@
     "issues": []
   },
   {
+    "page": "products-filter-sheet",
+    "path": "/products?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-filter-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-filter-active",
+    "path": "/products?cat=cat-pants&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-filter-active--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-search-open",
+    "path": "/products?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-search-open--phone--light.png",
+    "issues": []
+  },
+  {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail--phone--light.png",
@@ -481,7 +561,7 @@
   },
   {
     "page": "product-detail-privacy-off",
-    "path": "/products/p-001?privacy=off&lock=off",
+    "path": "/products/view/?id=p-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-privacy-off--phone--light.png",
@@ -489,7 +569,7 @@
   },
   {
     "page": "product-detail-numeric-sizes",
-    "path": "/products/p-003?lock=off",
+    "path": "/products/view/?id=p-003&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-numeric-sizes--phone--light.png",
@@ -497,7 +577,7 @@
   },
   {
     "page": "product-detail-variant-sheet",
-    "path": "/products/p-001?state=variant-sheet&lock=off",
+    "path": "/products/view/?id=p-001&state=variant-sheet&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-variant-sheet--phone--light.png",
@@ -505,7 +585,7 @@
   },
   {
     "page": "product-detail-dup-barcode",
-    "path": "/products/p-001?state=dup-barcode&lock=off",
+    "path": "/products/view/?id=p-001&state=dup-barcode&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-dup-barcode--phone--light.png",
@@ -513,7 +593,7 @@
   },
   {
     "page": "product-detail-invalid",
-    "path": "/products/p-001?state=invalid&lock=off",
+    "path": "/products/view/?id=p-001&state=invalid&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-invalid--phone--light.png",
@@ -521,7 +601,7 @@
   },
   {
     "page": "product-detail-archived",
-    "path": "/products/p-001?state=archived&lock=off",
+    "path": "/products/view/?id=p-001&state=archived&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-archived--phone--light.png",
@@ -545,7 +625,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-debtor--phone--light.png",
@@ -553,7 +633,7 @@
   },
   {
     "page": "customer-overdue",
-    "path": "/customers/c-002?lock=off",
+    "path": "/customers/view/?id=c-002&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-overdue--phone--light.png",
@@ -561,7 +641,7 @@
   },
   {
     "page": "customer-no-debt",
-    "path": "/customers/c-004?lock=off",
+    "path": "/customers/view/?id=c-004&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-no-debt--phone--light.png",
@@ -569,7 +649,7 @@
   },
   {
     "page": "customer-no-phone",
-    "path": "/customers/c-009?lock=off",
+    "path": "/customers/view/?id=c-009&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-no-phone--phone--light.png",
@@ -577,7 +657,7 @@
   },
   {
     "page": "customer-empty",
-    "path": "/customers/c-010?lock=off",
+    "path": "/customers/view/?id=c-010&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-empty--phone--light.png",
@@ -585,7 +665,7 @@
   },
   {
     "page": "customer-reminder-sheet",
-    "path": "/customers/c-001?state=reminder&lock=off",
+    "path": "/customers/view/?id=c-001&state=reminder&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-reminder-sheet--phone--light.png",
@@ -593,7 +673,7 @@
   },
   {
     "page": "customer-no-whatsapp",
-    "path": "/customers/c-001?state=no-whatsapp&lock=off",
+    "path": "/customers/view/?id=c-001&state=no-whatsapp&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-no-whatsapp--phone--light.png",
@@ -613,6 +693,14 @@
     "viewport": "phone",
     "scheme": "light",
     "file": "debts-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts-filter-sheet",
+    "path": "/debts?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "debts-filter-sheet--phone--light.png",
     "issues": []
   },
   {
@@ -717,6 +805,14 @@
     "viewport": "phone",
     "scheme": "light",
     "file": "expenses-add-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-filter-sheet",
+    "path": "/expenses?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses-filter-sheet--phone--light.png",
     "issues": []
   },
   {
@@ -1113,7 +1209,7 @@
   },
   {
     "page": "order-detail-arabic",
-    "path": "/orders/1042?lang=ar&privacy=off&lock=off",
+    "path": "/orders/view/?n=1042&lang=ar&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-detail-arabic--phone--light.png",
@@ -1121,7 +1217,7 @@
   },
   {
     "page": "order-payment-arabic",
-    "path": "/orders/1042?sheet=payment&lang=ar&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "order-payment-arabic--phone--light.png",
@@ -1129,7 +1225,7 @@
   },
   {
     "page": "installments-arabic",
-    "path": "/orders/1042/installments?lang=ar&lock=off",
+    "path": "/orders/installments/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "installments-arabic--phone--light.png",
@@ -1137,7 +1233,7 @@
   },
   {
     "page": "return-arabic",
-    "path": "/orders/1042/return?lang=ar&lock=off",
+    "path": "/orders/return/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "return-arabic--phone--light.png",
@@ -1145,7 +1241,7 @@
   },
   {
     "page": "invoice-share-arabic",
-    "path": "/orders/1042/invoice?state=share-open&lang=ar&lock=off",
+    "path": "/orders/invoice/?n=1042&state=share-open&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "invoice-share-arabic--phone--light.png",
@@ -1169,7 +1265,7 @@
   },
   {
     "page": "product-detail-arabic",
-    "path": "/products/p-001?lang=ar&privacy=off&lock=off",
+    "path": "/products/view/?id=p-001&lang=ar&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "product-detail-arabic--phone--light.png",
@@ -1177,7 +1273,7 @@
   },
   {
     "page": "customer-arabic",
-    "path": "/customers/c-001?lang=ar&lock=off",
+    "path": "/customers/view/?id=c-001&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "customer-arabic--phone--light.png",
@@ -1344,6 +1440,22 @@
     "issues": []
   },
   {
+    "page": "customers-filter-sheet",
+    "path": "/customers?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customers-filter-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customers-search-open",
+    "path": "/customers?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customers-search-open--phone--light.png",
+    "issues": []
+  },
+  {
     "page": "customers-empty",
     "path": "/customers?state=empty&lock=off",
     "viewport": "phone",
@@ -1464,6 +1576,14 @@
     "issues": []
   },
   {
+    "page": "categories-search-open",
+    "path": "/categories?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "categories-search-open--phone--light.png",
+    "issues": []
+  },
+  {
     "page": "categories-edit-letters",
     "path": "/categories?edit=cat-manto&lock=off",
     "viewport": "phone",
@@ -1520,8 +1640,16 @@
     "issues": []
   },
   {
+    "page": "suppliers-search-open",
+    "path": "/suppliers?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "suppliers-search-open--phone--light.png",
+    "issues": []
+  },
+  {
     "page": "supplier-detail",
-    "path": "/suppliers/s-001?lock=off",
+    "path": "/suppliers/view/?id=s-001&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "supplier-detail--phone--light.png",
@@ -1529,7 +1657,7 @@
   },
   {
     "page": "supplier-detail-privacy-off",
-    "path": "/suppliers/s-001?privacy=off&lock=off",
+    "path": "/suppliers/view/?id=s-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "supplier-detail-privacy-off--phone--light.png",
@@ -1537,7 +1665,7 @@
   },
   {
     "page": "supplier-detail-no-purchases",
-    "path": "/suppliers/s-001?state=empty&lock=off",
+    "path": "/suppliers/view/?id=s-001&state=empty&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "supplier-detail-no-purchases--phone--light.png",
@@ -1545,7 +1673,7 @@
   },
   {
     "page": "supplier-edit-sheet",
-    "path": "/suppliers/s-002?sheet=edit&lock=off",
+    "path": "/suppliers/view/?id=s-002&sheet=edit&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "supplier-edit-sheet--phone--light.png",
@@ -1553,7 +1681,7 @@
   },
   {
     "page": "supplier-not-found",
-    "path": "/suppliers/s-012?lock=off",
+    "path": "/suppliers/view/?id=s-012&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "supplier-not-found--phone--light.png",
@@ -1561,7 +1689,7 @@
   },
   {
     "page": "purchase-detail-locked",
-    "path": "/purchases/pu-003?lock=off",
+    "path": "/purchases/view/?id=pu-003&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "purchase-detail-locked--phone--light.png",
@@ -1569,7 +1697,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "purchase-detail--phone--light.png",
@@ -1577,7 +1705,7 @@
   },
   {
     "page": "purchase-detail-extra-cost",
-    "path": "/purchases/pu-001?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "purchase-detail-extra-cost--phone--light.png",
@@ -1585,7 +1713,7 @@
   },
   {
     "page": "purchase-detail-not-found",
-    "path": "/purchases/pu-019?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-019&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "purchase-detail-not-found--phone--light.png",
@@ -1713,7 +1841,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-history--phone--light.png",
@@ -1721,7 +1849,7 @@
   },
   {
     "page": "stock-history-privacy-off",
-    "path": "/products/p-001/history?privacy=off&lock=off",
+    "path": "/products/history/?id=p-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-history-privacy-off--phone--light.png",
@@ -1729,7 +1857,7 @@
   },
   {
     "page": "stock-history-variant",
-    "path": "/products/p-001/history?variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off",
+    "path": "/products/history/?id=p-001&variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-history-variant--phone--light.png",
@@ -1737,7 +1865,7 @@
   },
   {
     "page": "stock-history-empty",
-    "path": "/products/p-001/history?state=empty&lock=off",
+    "path": "/products/history/?id=p-001&state=empty&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-history-empty--phone--light.png",
@@ -1745,7 +1873,7 @@
   },
   {
     "page": "stock-adjust-sheet",
-    "path": "/products/p-001/history?sheet=adjust&lock=off",
+    "path": "/products/history/?id=p-001&sheet=adjust&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-adjust-sheet--phone--light.png",
@@ -1753,7 +1881,7 @@
   },
   {
     "page": "stock-adjust-from-product",
-    "path": "/products/p-001?sheet=adjust&lock=off",
+    "path": "/products/view/?id=p-001&sheet=adjust&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-adjust-from-product--phone--light.png",
@@ -1761,10 +1889,138 @@
   },
   {
     "page": "stock-history-arabic",
-    "path": "/products/p-001/history?lang=ar&lock=off",
+    "path": "/products/history/?id=p-001&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "light",
     "file": "stock-history-arabic--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-firstrun-dbempty",
+    "path": "/setup?db=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-setup-firstrun-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-2-dbempty",
+    "path": "/setup?step=2&db=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-setup-2-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-5-dbempty",
+    "path": "/setup?step=5&db=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-setup-5-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-home-dbempty",
+    "path": "/?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-home-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-orders-dbempty",
+    "path": "/orders?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-orders-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-products-dbempty",
+    "path": "/products?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-products-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-customers-dbempty",
+    "path": "/customers?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-customers-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-debts-dbempty",
+    "path": "/debts?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-debts-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-suppliers-dbempty",
+    "path": "/suppliers?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-suppliers-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-expenses-dbempty",
+    "path": "/expenses?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-expenses-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-reports-dbempty",
+    "path": "/reports?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-reports-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-close-day-dbempty",
+    "path": "/close-day?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-close-day-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-search-dbempty",
+    "path": "/search?q=%D9%85%D8%B1%DB%8C%D9%85&db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-search-dbempty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-backup-route",
+    "path": "/backup?lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-backup-route--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-order-detail-installments",
+    "path": "/orders/view/?n=1043&lock=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-order-detail-installments--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "x-orders-scrolled-dummy",
+    "path": "/orders?lock=off&privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "x-orders-scrolled-dummy--phone--light.png",
     "issues": []
   },
   {
@@ -1829,6 +2085,62 @@
     "viewport": "phone",
     "scheme": "dark",
     "file": "orders-new-filter--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-delivered",
+    "path": "/orders?tab=delivered&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-delivered--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-cancelled",
+    "path": "/orders?tab=cancelled&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-cancelled--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-search-open",
+    "path": "/orders?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-search-open--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-search-text",
+    "path": "/orders?search=open&find=الهام&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-search-text--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filter-sheet",
+    "path": "/orders?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-filter-sheet--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filters-active",
+    "path": "/orders?pay=unpaid&source=whatsapp&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-filters-active--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "orders-filter-sheet-active",
+    "path": "/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "orders-filter-sheet-active--phone--dark.png",
     "issues": []
   },
   {
@@ -1897,7 +2209,7 @@
   },
   {
     "page": "order-edit",
-    "path": "/orders/1048/edit?lock=off",
+    "path": "/orders/edit/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-edit--phone--dark.png",
@@ -1905,7 +2217,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-delivered-partial--phone--dark.png",
@@ -1913,7 +2225,7 @@
   },
   {
     "page": "order-detail-delivered-partial-privacy-off",
-    "path": "/orders/1042?privacy=off&lock=off",
+    "path": "/orders/view/?n=1042&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-delivered-partial-privacy-off--phone--dark.png",
@@ -1921,7 +2233,7 @@
   },
   {
     "page": "order-detail-new-unpaid",
-    "path": "/orders/1048?lock=off",
+    "path": "/orders/view/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-new-unpaid--phone--dark.png",
@@ -1929,7 +2241,7 @@
   },
   {
     "page": "order-detail-new-partial",
-    "path": "/orders/1047?lock=off",
+    "path": "/orders/view/?n=1047&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-new-partial--phone--dark.png",
@@ -1937,7 +2249,7 @@
   },
   {
     "page": "order-detail-delivered-paid",
-    "path": "/orders/1049?lock=off",
+    "path": "/orders/view/?n=1049&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-delivered-paid--phone--dark.png",
@@ -1945,7 +2257,7 @@
   },
   {
     "page": "order-detail-quick-sale",
-    "path": "/orders/1050?lock=off",
+    "path": "/orders/view/?n=1050&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-quick-sale--phone--dark.png",
@@ -1953,7 +2265,7 @@
   },
   {
     "page": "order-detail-cancelled",
-    "path": "/orders/1040?lock=off",
+    "path": "/orders/view/?n=1040&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-cancelled--phone--dark.png",
@@ -1961,7 +2273,7 @@
   },
   {
     "page": "order-detail-returned",
-    "path": "/orders/1044?state=returned&lock=off",
+    "path": "/orders/view/?n=1044&state=returned&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-returned--phone--dark.png",
@@ -1969,7 +2281,7 @@
   },
   {
     "page": "order-detail-not-found",
-    "path": "/orders/9999?lock=off",
+    "path": "/orders/view/?n=9999&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-not-found--phone--dark.png",
@@ -1977,7 +2289,7 @@
   },
   {
     "page": "order-payment-sheet",
-    "path": "/orders/1042?sheet=payment&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-payment-sheet--phone--dark.png",
@@ -1985,7 +2297,7 @@
   },
   {
     "page": "order-payment-invalid",
-    "path": "/orders/1042?sheet=payment&state=invalid-amount&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=invalid-amount&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-payment-invalid--phone--dark.png",
@@ -1993,7 +2305,7 @@
   },
   {
     "page": "order-payment-installment",
-    "path": "/orders/1042?sheet=payment&state=installment-allocation&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=installment-allocation&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-payment-installment--phone--dark.png",
@@ -2001,7 +2313,7 @@
   },
   {
     "page": "order-payment-void",
-    "path": "/orders/1042?sheet=payment&state=void&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&state=void&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-payment-void--phone--dark.png",
@@ -2009,7 +2321,7 @@
   },
   {
     "page": "order-deliver-confirm",
-    "path": "/orders/1048?state=deliver-confirm&lock=off",
+    "path": "/orders/view/?n=1048&state=deliver-confirm&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-deliver-confirm--phone--dark.png",
@@ -2017,7 +2329,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "invoice--phone--dark.png",
@@ -2025,7 +2337,7 @@
   },
   {
     "page": "invoice-long",
-    "path": "/orders/1042/invoice?state=long&lock=off",
+    "path": "/orders/invoice/?n=1042&state=long&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "invoice-long--phone--dark.png",
@@ -2033,7 +2345,7 @@
   },
   {
     "page": "invoice-share",
-    "path": "/orders/1042/invoice?state=share-open&lock=off",
+    "path": "/orders/invoice/?n=1042&state=share-open&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "invoice-share--phone--dark.png",
@@ -2041,7 +2353,7 @@
   },
   {
     "page": "invoice-arabic-ui",
-    "path": "/orders/1042/invoice?lang=ar&lock=off",
+    "path": "/orders/invoice/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "invoice-arabic-ui--phone--dark.png",
@@ -2049,7 +2361,7 @@
   },
   {
     "page": "installments-default",
-    "path": "/orders/1043/installments?lock=off",
+    "path": "/orders/installments/?n=1043&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "installments-default--phone--dark.png",
@@ -2057,7 +2369,7 @@
   },
   {
     "page": "installments-mismatch",
-    "path": "/orders/1043/installments?state=sum-mismatch&lock=off",
+    "path": "/orders/installments/?n=1043&state=sum-mismatch&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "installments-mismatch--phone--dark.png",
@@ -2065,7 +2377,7 @@
   },
   {
     "page": "installments-existing",
-    "path": "/orders/1042/installments?lock=off",
+    "path": "/orders/installments/?n=1042&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "installments-existing--phone--dark.png",
@@ -2073,7 +2385,7 @@
   },
   {
     "page": "installments-no-balance",
-    "path": "/orders/1049/installments?lock=off",
+    "path": "/orders/installments/?n=1049&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "installments-no-balance--phone--dark.png",
@@ -2081,7 +2393,7 @@
   },
   {
     "page": "return-default",
-    "path": "/orders/1046/return?lock=off",
+    "path": "/orders/return/?n=1046&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-default--phone--dark.png",
@@ -2089,7 +2401,7 @@
   },
   {
     "page": "return-exchange",
-    "path": "/orders/1046/return?mode=exchange&lock=off",
+    "path": "/orders/return/?n=1046&mode=exchange&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-exchange--phone--dark.png",
@@ -2097,7 +2409,7 @@
   },
   {
     "page": "return-qty-exceeded",
-    "path": "/orders/1046/return?state=qty-exceeded&lock=off",
+    "path": "/orders/return/?n=1046&state=qty-exceeded&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-qty-exceeded--phone--dark.png",
@@ -2105,7 +2417,7 @@
   },
   {
     "page": "return-not-delivered",
-    "path": "/orders/1048/return?lock=off",
+    "path": "/orders/return/?n=1048&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-not-delivered--phone--dark.png",
@@ -2113,7 +2425,7 @@
   },
   {
     "page": "return-cash-warning",
-    "path": "/orders/1046/return?state=cash-warning&lock=off",
+    "path": "/orders/return/?n=1046&state=cash-warning&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-cash-warning--phone--dark.png",
@@ -2240,8 +2552,32 @@
     "issues": []
   },
   {
+    "page": "products-filter-sheet",
+    "path": "/products?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "products-filter-sheet--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "products-filter-active",
+    "path": "/products?cat=cat-pants&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "products-filter-active--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "products-search-open",
+    "path": "/products?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "products-search-open--phone--dark.png",
+    "issues": []
+  },
+  {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail--phone--dark.png",
@@ -2249,7 +2585,7 @@
   },
   {
     "page": "product-detail-privacy-off",
-    "path": "/products/p-001?privacy=off&lock=off",
+    "path": "/products/view/?id=p-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-privacy-off--phone--dark.png",
@@ -2257,7 +2593,7 @@
   },
   {
     "page": "product-detail-numeric-sizes",
-    "path": "/products/p-003?lock=off",
+    "path": "/products/view/?id=p-003&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-numeric-sizes--phone--dark.png",
@@ -2265,7 +2601,7 @@
   },
   {
     "page": "product-detail-variant-sheet",
-    "path": "/products/p-001?state=variant-sheet&lock=off",
+    "path": "/products/view/?id=p-001&state=variant-sheet&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-variant-sheet--phone--dark.png",
@@ -2273,7 +2609,7 @@
   },
   {
     "page": "product-detail-dup-barcode",
-    "path": "/products/p-001?state=dup-barcode&lock=off",
+    "path": "/products/view/?id=p-001&state=dup-barcode&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-dup-barcode--phone--dark.png",
@@ -2281,7 +2617,7 @@
   },
   {
     "page": "product-detail-invalid",
-    "path": "/products/p-001?state=invalid&lock=off",
+    "path": "/products/view/?id=p-001&state=invalid&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-invalid--phone--dark.png",
@@ -2289,7 +2625,7 @@
   },
   {
     "page": "product-detail-archived",
-    "path": "/products/p-001?state=archived&lock=off",
+    "path": "/products/view/?id=p-001&state=archived&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-archived--phone--dark.png",
@@ -2313,7 +2649,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-debtor--phone--dark.png",
@@ -2321,7 +2657,7 @@
   },
   {
     "page": "customer-overdue",
-    "path": "/customers/c-002?lock=off",
+    "path": "/customers/view/?id=c-002&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-overdue--phone--dark.png",
@@ -2329,7 +2665,7 @@
   },
   {
     "page": "customer-no-debt",
-    "path": "/customers/c-004?lock=off",
+    "path": "/customers/view/?id=c-004&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-no-debt--phone--dark.png",
@@ -2337,7 +2673,7 @@
   },
   {
     "page": "customer-no-phone",
-    "path": "/customers/c-009?lock=off",
+    "path": "/customers/view/?id=c-009&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-no-phone--phone--dark.png",
@@ -2345,7 +2681,7 @@
   },
   {
     "page": "customer-empty",
-    "path": "/customers/c-010?lock=off",
+    "path": "/customers/view/?id=c-010&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-empty--phone--dark.png",
@@ -2353,7 +2689,7 @@
   },
   {
     "page": "customer-reminder-sheet",
-    "path": "/customers/c-001?state=reminder&lock=off",
+    "path": "/customers/view/?id=c-001&state=reminder&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-reminder-sheet--phone--dark.png",
@@ -2361,7 +2697,7 @@
   },
   {
     "page": "customer-no-whatsapp",
-    "path": "/customers/c-001?state=no-whatsapp&lock=off",
+    "path": "/customers/view/?id=c-001&state=no-whatsapp&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-no-whatsapp--phone--dark.png",
@@ -2381,6 +2717,14 @@
     "viewport": "phone",
     "scheme": "dark",
     "file": "debts-empty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "debts-filter-sheet",
+    "path": "/debts?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "debts-filter-sheet--phone--dark.png",
     "issues": []
   },
   {
@@ -2485,6 +2829,14 @@
     "viewport": "phone",
     "scheme": "dark",
     "file": "expenses-add-sheet--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-filter-sheet",
+    "path": "/expenses?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "expenses-filter-sheet--phone--dark.png",
     "issues": []
   },
   {
@@ -2881,7 +3233,7 @@
   },
   {
     "page": "order-detail-arabic",
-    "path": "/orders/1042?lang=ar&privacy=off&lock=off",
+    "path": "/orders/view/?n=1042&lang=ar&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-detail-arabic--phone--dark.png",
@@ -2889,7 +3241,7 @@
   },
   {
     "page": "order-payment-arabic",
-    "path": "/orders/1042?sheet=payment&lang=ar&lock=off",
+    "path": "/orders/view/?n=1042&sheet=payment&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "order-payment-arabic--phone--dark.png",
@@ -2897,7 +3249,7 @@
   },
   {
     "page": "installments-arabic",
-    "path": "/orders/1042/installments?lang=ar&lock=off",
+    "path": "/orders/installments/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "installments-arabic--phone--dark.png",
@@ -2905,7 +3257,7 @@
   },
   {
     "page": "return-arabic",
-    "path": "/orders/1042/return?lang=ar&lock=off",
+    "path": "/orders/return/?n=1042&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "return-arabic--phone--dark.png",
@@ -2913,7 +3265,7 @@
   },
   {
     "page": "invoice-share-arabic",
-    "path": "/orders/1042/invoice?state=share-open&lang=ar&lock=off",
+    "path": "/orders/invoice/?n=1042&state=share-open&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "invoice-share-arabic--phone--dark.png",
@@ -2937,7 +3289,7 @@
   },
   {
     "page": "product-detail-arabic",
-    "path": "/products/p-001?lang=ar&privacy=off&lock=off",
+    "path": "/products/view/?id=p-001&lang=ar&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "product-detail-arabic--phone--dark.png",
@@ -2945,7 +3297,7 @@
   },
   {
     "page": "customer-arabic",
-    "path": "/customers/c-001?lang=ar&lock=off",
+    "path": "/customers/view/?id=c-001&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "customer-arabic--phone--dark.png",
@@ -3112,6 +3464,22 @@
     "issues": []
   },
   {
+    "page": "customers-filter-sheet",
+    "path": "/customers?sheet=filter&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "customers-filter-sheet--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "customers-search-open",
+    "path": "/customers?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "customers-search-open--phone--dark.png",
+    "issues": []
+  },
+  {
     "page": "customers-empty",
     "path": "/customers?state=empty&lock=off",
     "viewport": "phone",
@@ -3232,6 +3600,14 @@
     "issues": []
   },
   {
+    "page": "categories-search-open",
+    "path": "/categories?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "categories-search-open--phone--dark.png",
+    "issues": []
+  },
+  {
     "page": "categories-edit-letters",
     "path": "/categories?edit=cat-manto&lock=off",
     "viewport": "phone",
@@ -3288,8 +3664,16 @@
     "issues": []
   },
   {
+    "page": "suppliers-search-open",
+    "path": "/suppliers?search=open&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "suppliers-search-open--phone--dark.png",
+    "issues": []
+  },
+  {
     "page": "supplier-detail",
-    "path": "/suppliers/s-001?lock=off",
+    "path": "/suppliers/view/?id=s-001&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "supplier-detail--phone--dark.png",
@@ -3297,7 +3681,7 @@
   },
   {
     "page": "supplier-detail-privacy-off",
-    "path": "/suppliers/s-001?privacy=off&lock=off",
+    "path": "/suppliers/view/?id=s-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "supplier-detail-privacy-off--phone--dark.png",
@@ -3305,7 +3689,7 @@
   },
   {
     "page": "supplier-detail-no-purchases",
-    "path": "/suppliers/s-001?state=empty&lock=off",
+    "path": "/suppliers/view/?id=s-001&state=empty&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "supplier-detail-no-purchases--phone--dark.png",
@@ -3313,7 +3697,7 @@
   },
   {
     "page": "supplier-edit-sheet",
-    "path": "/suppliers/s-002?sheet=edit&lock=off",
+    "path": "/suppliers/view/?id=s-002&sheet=edit&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "supplier-edit-sheet--phone--dark.png",
@@ -3321,7 +3705,7 @@
   },
   {
     "page": "supplier-not-found",
-    "path": "/suppliers/s-012?lock=off",
+    "path": "/suppliers/view/?id=s-012&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "supplier-not-found--phone--dark.png",
@@ -3329,7 +3713,7 @@
   },
   {
     "page": "purchase-detail-locked",
-    "path": "/purchases/pu-003?lock=off",
+    "path": "/purchases/view/?id=pu-003&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "purchase-detail-locked--phone--dark.png",
@@ -3337,7 +3721,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "purchase-detail--phone--dark.png",
@@ -3345,7 +3729,7 @@
   },
   {
     "page": "purchase-detail-extra-cost",
-    "path": "/purchases/pu-001?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "purchase-detail-extra-cost--phone--dark.png",
@@ -3353,7 +3737,7 @@
   },
   {
     "page": "purchase-detail-not-found",
-    "path": "/purchases/pu-019?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-019&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "purchase-detail-not-found--phone--dark.png",
@@ -3481,7 +3865,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-history--phone--dark.png",
@@ -3489,7 +3873,7 @@
   },
   {
     "page": "stock-history-privacy-off",
-    "path": "/products/p-001/history?privacy=off&lock=off",
+    "path": "/products/history/?id=p-001&privacy=off&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-history-privacy-off--phone--dark.png",
@@ -3497,7 +3881,7 @@
   },
   {
     "page": "stock-history-variant",
-    "path": "/products/p-001/history?variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off",
+    "path": "/products/history/?id=p-001&variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-history-variant--phone--dark.png",
@@ -3505,7 +3889,7 @@
   },
   {
     "page": "stock-history-empty",
-    "path": "/products/p-001/history?state=empty&lock=off",
+    "path": "/products/history/?id=p-001&state=empty&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-history-empty--phone--dark.png",
@@ -3513,7 +3897,7 @@
   },
   {
     "page": "stock-adjust-sheet",
-    "path": "/products/p-001/history?sheet=adjust&lock=off",
+    "path": "/products/history/?id=p-001&sheet=adjust&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-adjust-sheet--phone--dark.png",
@@ -3521,7 +3905,7 @@
   },
   {
     "page": "stock-adjust-from-product",
-    "path": "/products/p-001?sheet=adjust&lock=off",
+    "path": "/products/view/?id=p-001&sheet=adjust&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-adjust-from-product--phone--dark.png",
@@ -3529,10 +3913,138 @@
   },
   {
     "page": "stock-history-arabic",
-    "path": "/products/p-001/history?lang=ar&lock=off",
+    "path": "/products/history/?id=p-001&lang=ar&lock=off",
     "viewport": "phone",
     "scheme": "dark",
     "file": "stock-history-arabic--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-firstrun-dbempty",
+    "path": "/setup?db=empty",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-setup-firstrun-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-2-dbempty",
+    "path": "/setup?step=2&db=empty",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-setup-2-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-setup-5-dbempty",
+    "path": "/setup?step=5&db=empty",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-setup-5-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-home-dbempty",
+    "path": "/?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-home-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-orders-dbempty",
+    "path": "/orders?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-orders-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-products-dbempty",
+    "path": "/products?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-products-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-customers-dbempty",
+    "path": "/customers?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-customers-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-debts-dbempty",
+    "path": "/debts?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-debts-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-suppliers-dbempty",
+    "path": "/suppliers?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-suppliers-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-expenses-dbempty",
+    "path": "/expenses?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-expenses-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-reports-dbempty",
+    "path": "/reports?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-reports-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-close-day-dbempty",
+    "path": "/close-day?db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-close-day-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-search-dbempty",
+    "path": "/search?q=%D9%85%D8%B1%DB%8C%D9%85&db=empty&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-search-dbempty--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-backup-route",
+    "path": "/backup?lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-backup-route--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-order-detail-installments",
+    "path": "/orders/view/?n=1043&lock=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-order-detail-installments--phone--dark.png",
+    "issues": []
+  },
+  {
+    "page": "x-orders-scrolled-dummy",
+    "path": "/orders?lock=off&privacy=off",
+    "viewport": "phone",
+    "scheme": "dark",
+    "file": "x-orders-scrolled-dummy--phone--dark.png",
     "issues": []
   },
   {
@@ -3569,7 +4081,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "order-detail-delivered-partial--small--light.png",
@@ -3577,7 +4089,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "invoice--small--light.png",
@@ -3609,7 +4121,7 @@
   },
   {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "product-detail--small--light.png",
@@ -3617,7 +4129,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "customer-debtor--small--light.png",
@@ -3729,7 +4241,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "purchase-detail--small--light.png",
@@ -3753,7 +4265,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "small",
     "scheme": "light",
     "file": "stock-history--small--light.png",
@@ -3793,7 +4305,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "order-detail-delivered-partial--small--dark.png",
@@ -3801,7 +4313,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "invoice--small--dark.png",
@@ -3833,7 +4345,7 @@
   },
   {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "product-detail--small--dark.png",
@@ -3841,7 +4353,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "customer-debtor--small--dark.png",
@@ -3953,7 +4465,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "purchase-detail--small--dark.png",
@@ -3977,7 +4489,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "small",
     "scheme": "dark",
     "file": "stock-history--small--dark.png",
@@ -4017,7 +4529,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "order-detail-delivered-partial--large--light.png",
@@ -4025,7 +4537,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "invoice--large--light.png",
@@ -4057,7 +4569,7 @@
   },
   {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "product-detail--large--light.png",
@@ -4065,7 +4577,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "customer-debtor--large--light.png",
@@ -4177,7 +4689,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "purchase-detail--large--light.png",
@@ -4201,7 +4713,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "large",
     "scheme": "light",
     "file": "stock-history--large--light.png",
@@ -4241,7 +4753,7 @@
   },
   {
     "page": "order-detail-delivered-partial",
-    "path": "/orders/1042?lock=off",
+    "path": "/orders/view/?n=1042&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "order-detail-delivered-partial--large--dark.png",
@@ -4249,7 +4761,7 @@
   },
   {
     "page": "invoice",
-    "path": "/orders/1042/invoice?lock=off",
+    "path": "/orders/invoice/?n=1042&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "invoice--large--dark.png",
@@ -4281,7 +4793,7 @@
   },
   {
     "page": "product-detail",
-    "path": "/products/p-001?lock=off",
+    "path": "/products/view/?id=p-001&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "product-detail--large--dark.png",
@@ -4289,7 +4801,7 @@
   },
   {
     "page": "customer-debtor",
-    "path": "/customers/c-001?lock=off",
+    "path": "/customers/view/?id=c-001&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "customer-debtor--large--dark.png",
@@ -4401,7 +4913,7 @@
   },
   {
     "page": "purchase-detail",
-    "path": "/purchases/pu-003?privacy=off&lock=off",
+    "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "purchase-detail--large--dark.png",
@@ -4425,7 +4937,7 @@
   },
   {
     "page": "stock-history",
-    "path": "/products/p-001/history?lock=off",
+    "path": "/products/history/?id=p-001&lock=off",
     "viewport": "large",
     "scheme": "dark",
     "file": "stock-history--large--dark.png",

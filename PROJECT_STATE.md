@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 6 (constraints) — expected final round.
+Phase 1 — Discovery complete (6 rounds). Writing product documents.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -52,12 +52,21 @@ Phase 1 — Discovery, round 6 (constraints) — expected final round.
 - Invoice: shop name, logo, phone, address; invoice in Persian; Persian digits on invoices and labels, Latin digits under the barcode only.
 - Defaults stated and not corrected: keep all history (no deletion); search by product name, barcode, customer name or phone.
 
+**Round 6 (2026-11-29):**
+- The owner uses the app both inside Iran (in the shop) and from outside Iran. In Iran a VPN is usually on.
+- **Data lives on the phone only, with a cloud backup** (option ج). This replaces the template's default of Supabase as the main database: local-first storage on the device. Architecture must confirm in Phase 3 with an ADR.
+- Offline: quick sale and order entry work with no internet (follows naturally from on-device data).
+- Backup: weekly or monthly (owner's choice in settings), plus manual export. Phone is Android.
+- Android app: implied by Bluetooth printing and on-device data (default (أ) not contested).
+- Label printer: owner will buy the one the team recommends; budget is not a constraint. Label 40×30 mm (default, not contested).
+
 ## Risks noted during discovery
 - Barcode/label printing implies a printer (and maybe a scanner): model, connection (Bluetooth/USB/Wi-Fi) and label size to settle; phone camera can scan barcodes.
 - Bluetooth label printing from a web app: Web Bluetooth is unsupported on iOS and uneven on Android; if chosen, it likely requires the Android (Capacitor) app. Settle in Phase 3; PDF label sheet is the fallback.
 - "Send PDF by WhatsApp" means the phone's share sheet, not automatic sending (say so in the brief).
 - Persian digits/RTL text in the PDF invoice and on labels: the PDF generator needs embedded Persian fonts; many cheap Bluetooth label printers accept only bitmaps (render the label as an image). Settle in Phase 3.
-- Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.
+- Iran: US cloud services may be geo-blocked or unreliable from Iran; Telegram is filtered. Mitigated by the round-6 choice: data on the phone, cloud only for backups (backup target must work with the VPN the owner uses; decide in Phase 3).
+- Single phone holds all data: phone loss between backups loses data since the last backup. Weekly/monthly backups were chosen; show 'last backup' on the home screen and remind when overdue.
 
 ## Approvals
 | Gate | Date | Link |

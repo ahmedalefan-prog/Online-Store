@@ -84,6 +84,8 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npm run lint
+      - name: Unit tests
+        run: npm test --if-present
       - run: npm run build
       - name: Dependency audit
         run: npm audit --omit=dev --audit-level=high

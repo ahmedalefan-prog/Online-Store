@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 4 (screens and daily journeys).
+Phase 1 — Discovery, round 5 (data).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -35,8 +35,17 @@ Phase 1 — Discovery, round 4 (screens and daily journeys).
 - Never: in-app online payments; customer-facing shop; multiple branches.
 - Removed from the proposed "never" list, status unclear (ask in round 4): official accounting / tax filing; automatic import from WhatsApp/Telegram.
 
+**Round 4 (2026-11-29) — all proposed defaults accepted:**
+- Home: today's sales and profit (profit hidden in privacy mode), new orders waiting, low stock, debts due today. "Close the day": sales by payment method (cash/card/transfer), expenses, profit, and a cash count against recorded cash.
+- WhatsApp order flow: New order → customer → items by size/colour → delivery fee → save (stock reserved) → full or partial payment → share PDF invoice via WhatsApp → "Delivered".
+- In-store "quick sale": scan barcode with the phone camera → cart, discount, payment method, save; customer name required only for credit sales.
+- Labels: small Bluetooth label printer printing directly from the phone (barcode, price, size, colour).
+- Official accounting/tax filing and automatic WhatsApp/Telegram import: **later** (not v1, not never).
+
 ## Risks noted during discovery
 - Barcode/label printing implies a printer (and maybe a scanner): model, connection (Bluetooth/USB/Wi-Fi) and label size to settle; phone camera can scan barcodes.
+- Bluetooth label printing from a web app: Web Bluetooth is unsupported on iOS and uneven on Android; if chosen, it likely requires the Android (Capacitor) app. Settle in Phase 3; PDF label sheet is the fallback.
+- "Send PDF by WhatsApp" means the phone's share sheet, not automatic sending (say so in the brief).
 - Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.
 
 ## Approvals

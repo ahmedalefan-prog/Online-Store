@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 3 — Architecture (design frozen 2026-11-29).
+Phase 4 — Contracts and visual direction (architecture approved 2026-11-29). Changes #1 and #2 being documented.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -73,8 +73,8 @@ Phase 3 — Architecture (design frozen 2026-11-29).
 | Gate | Date | Link |
 |---|---|---|
 | Concept & prototype (design freeze) | 2026-11-29 | PR #1 https://github.com/ahmedalefan-prog/Online-Store/pull/1 (prototype v5) |
-| Architecture & parts | | |
-| Visual direction | | |
+| Architecture & parts | 2026-11-29 | PR #2 https://github.com/ahmedalefan-prog/Online-Store/pull/2 |
+| Visual direction | 2026-11-29 | Direction D + glass, seen applied to all real screens in prototype v3–v5 and approved at the design freeze |
 | Release | | |
 
 ## Decisions (settled — do not reopen without the user)
@@ -95,6 +95,12 @@ Phase 3 — Architecture (design frozen 2026-11-29).
 | 2026-11-29 | **Design freeze** on prototype v5 (all screens, direction D + glass on chrome, list pattern). Scope/screen/flow changes from now on go through `/change` | Owner: "موافق" | PR #1 |
 | 2026-11-29 | A delivered-but-unpaid order appears in both "باز" and "تحویل‌شده" tabs | Owner: acceptable | v5 review |
 | 2026-11-29 | Label printer: **Xprinter XP-365B, USB + Bluetooth version** (desktop, mains). Power is always available in the shop. Bench test on arrival before printer code is final | Owner: power always on | `hardware/label-printer.md` |
+| 2026-11-29 | **Architecture approved** (local-first SQLite, zip backup, PDF invoice, SPP/TSPL labels, biometric lock, sideloaded signed APK) | Owner: "نعم" | PR #2, ADR-001…010 |
+| 2026-11-29 | Privacy PIN is exactly 4 digits | Owner | replaces "4–6" in SEC-01 |
+| 2026-11-29 | App-open lock uses the phone's own biometrics / screen lock; it is a Settings option (on/off) | Owner | SEC-10 |
+| 2026-11-29 | Backup reminder default **monthly**; backups are never forced, only reminded | Owner | FR-65 |
+| 2026-11-29 | `/change` #1: add a data-only quick backup (no photos) next to the full backup; optional, no forced schedule | Owner request | approved in the same message |
+| 2026-11-29 | `/change` #2: "restore from backup" button on the first screen of first-run setup (S01) | Owner request | approved in the same message |
 | 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
 
 ## Protected contracts
@@ -113,16 +119,13 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
-- Phase 3 gate: owner's approval of the architecture (PR #2).
-- Proposed `/change`: data-only quick backup (~10 MB, no photos) in addition to the full backup.
-- PIN length: requirements say 4–6 digits, prototype accepts exactly 4.
-- App-open lock: prototype lets the owner switch it off (on by default) — acceptable?
-- Restore at first run (S01) is not in the frozen prototype; adding it = `/change`.
-- Default backup reminder weekly (from prototype; owner never stated).
+-
 
 ## Change and bug log
 | # | Date | Type | Summary | PR | Fix rounds |
 |---|---|---|---|---|---|
+| 1 | 2026-11-29 | change | Data-only quick backup (optional) | — | — |
+| 2 | 2026-11-29 | change | Restore button on first-run setup | — | — |
 
 ## Last session
 2026-11-29 — Discovery (6 rounds), documents, screen specs, prototype, concept. Next: user feedback on the concept and the APK, revise, then design freeze.

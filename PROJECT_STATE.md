@@ -54,18 +54,19 @@ Phase 3 — Architecture (design frozen 2026-11-29).
 
 **Round 6 (2026-11-29):**
 - The owner uses the app both inside Iran (in the shop) and from outside Iran. In Iran a VPN is usually on.
-- **Data lives on the phone only, with a cloud backup** (option ج). This replaces the template's default of Supabase as the main database: local-first storage on the device. Architecture must confirm in Phase 3 with an ADR.
+- **Data lives on the phone only, with a backup file** (option ج; later refined: no cloud service, file shared via share sheet). This replaces the template's default of Supabase as the main database: local-first storage on the device. Architecture must confirm in Phase 3 with an ADR.
 - Offline: quick sale and order entry work with no internet (follows naturally from on-device data).
 - Backup: weekly or monthly (owner's choice in settings), plus manual export. Phone is Android.
 - Android app: implied by Bluetooth printing and on-device data (default (أ) not contested).
 - Label printer: owner will buy the one the team recommends; budget is not a constraint. Label 40×30 mm (default, not contested).
 
 ## Risks noted during discovery
+- Android developer verification: required globally on certified devices in 2027 (Brazil, Indonesia, Singapore, Thailand from 2026-09-30). Register the owner as a verified developer before 2027 for sideloaded APK updates.
 - Barcode/label printing implies a printer (and maybe a scanner): model, connection (Bluetooth/USB/Wi-Fi) and label size to settle; phone camera can scan barcodes.
 - Bluetooth label printing from a web app: Web Bluetooth is unsupported on iOS and uneven on Android; if chosen, it likely requires the Android (Capacitor) app. Settle in Phase 3; PDF label sheet is the fallback.
 - "Send PDF by WhatsApp" means the phone's share sheet, not automatic sending (say so in the brief).
 - Persian digits/RTL text in the PDF invoice and on labels: the PDF generator needs embedded Persian fonts; many cheap Bluetooth label printers accept only bitmaps (render the label as an image). Settle in Phase 3.
-- Iran: US cloud services may be geo-blocked or unreliable from Iran; Telegram is filtered. Mitigated by the round-6 choice: data on the phone, cloud only for backups (backup target must work with the VPN the owner uses; decide in Phase 3).
+- Iran: US cloud services may be geo-blocked; resolved by design — no server or cloud dependency at all.
 - Single phone holds all data: phone loss between backups loses data since the last backup. Weekly/monthly backups were chosen; show 'last backup' on the home screen and remind when overdue.
 
 ## Approvals
@@ -104,7 +105,7 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
-- Phase 3 architecture written (docs/architecture.md, ADR-001…010), PR open; waiting for the owner's approval. Requirements analyst aligning FR-61/65/66/68/69, NFR-03/10/18, SEC-05/06/07, F8, A16 and data-model backup fields with the settled backup decisions (no encryption, share-sheet file).
+- Phase 3 architecture written (docs/architecture.md, ADR-001…010), PR #2; product docs aligned with settled backup/security decisions (SEC-10 added). Architect follow-ups after approval: ADR-008 (auto-lock has no 0, "only on restart", FLAG_SECURE), §10 coverage table (SEC-10, FR-65/69), backup file name per ADR-004.
 - Phase 5 notes from architecture: detail routes → query params; average cost per variant in whole Toman (prototype bug); per-screen queries instead of loading all tables.
 - v5 (2026-11-29): owner said orders were chaotic and the search/filter-chip bar on every page should be collapsible → list pattern (collapsed search, one filter sheet, segmented Orders tabs باز/تحویل‌شده/لغوشده, two-line rows, pills only when outstanding). Open question: a delivered-but-unpaid order appears in both باز and تحویل‌شده.
 - Label printer recommendation written (`hardware/label-printer.md`): Xprinter XP-365B USB+Bluetooth (TSPL, bitmap printing), alternative XP-P323B (battery). Waiting on: do power cuts happen often in the shop? Bench test before writing printer code.
@@ -112,17 +113,12 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
-- Owner expects the prototype to behave like the real app (no placeholders, real scanning). Prototype scope widened to all screens; Bluetooth printing stays simulated until a printer model is chosen (Phase 3).
-- Expected cash in close-the-day under privacy mode: owner did not answer; stays visible (default) unless he says otherwise.
-- Owner wants to see visual design proposals before the freeze (moved earlier than Phase 4 for this project).
-To confirm at the design freeze (analyst assumptions that change behaviour; the prototype uses the assumption until then):
-- A1: order status (new → delivered / cancelled) separate from payment status (unpaid / partial / paid), replacing the single "new → paid → delivered".
-- A2: a WhatsApp order counts as a sale when delivered; quick sale when saved.
-- A13: supplier purchases recorded as paid at receipt; no supplier credit in v1.
-- A14: close-the-day cash model with opening cash and "cash taken out".
-- A15: privacy mode scope and behaviour (on at start, PIN to turn off; expenses and debts stay visible).
-- A16: encrypted backups with a backup password that cannot be recovered.
-- Phone loss exposure: app-open lock beyond privacy mode? Forgotten PIN reset via phone screen lock?
+- Phase 3 gate: owner's approval of the architecture (PR #2).
+- Proposed `/change`: data-only quick backup (~10 MB, no photos) in addition to the full backup.
+- PIN length: requirements say 4–6 digits, prototype accepts exactly 4.
+- App-open lock: prototype lets the owner switch it off (on by default) — acceptable?
+- Restore at first run (S01) is not in the frozen prototype; adding it = `/change`.
+- Default backup reminder weekly (from prototype; owner never stated).
 
 ## Change and bug log
 | # | Date | Type | Summary | PR | Fix rounds |

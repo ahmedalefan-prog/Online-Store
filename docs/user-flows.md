@@ -1,6 +1,6 @@
 # User flows — Online Store
 
-All data is on the phone, so every flow works with no internet unless it says otherwise (NFR-03). Only cloud backup/restore needs the network. Sharing (WhatsApp/Telegram) hands the file to the other app; if there is no network, that app queues the message, and this app's work is already saved.
+All data is on the phone, so every flow works with no internet (NFR-03), including backup and restore. The app itself never uses the network. Sharing (WhatsApp/Telegram/Drive…) hands the file to the other app; if there is no network, that app queues it, and this app's work is already saved.
 
 Screen IDs refer to `sitemap.md`. Requirement IDs refer to `requirements.md`.
 
@@ -221,58 +221,94 @@ flowchart TD
 ---
 
 ## F8 — Backup and restore
-Scheduled backup:
-1. At the chosen interval (weekly or monthly), when the phone has internet, the app uploads an encrypted backup (A16). It retries every 6 hours if it fails.
-2. Home shows "Last backup: <date>". When overdue, a banner with **Back up now** appears.
+Settled 2026-11-29: a backup is one **unencrypted file with no password**, which the owner sends wherever he wants through the phone's share sheet. No cloud service, no upload by the app, no automatic backup. Works offline.
 
-Manual backup / export:
-1. S30 → **Back up now** (cloud) or **Export to file** (encrypted file through the share sheet, e.g. to Drive, Telegram Saved Messages, a computer).
+Reminder (no automatic backup):
+1. The owner picks the reminder interval, weekly or monthly, in S01 or S31 (FR-65).
+2. Home always shows "Last backup: <date>". When the last backup is older than the interval, a banner with **Create backup file** appears on Home (FR-67).
 
-Restore (new phone, or after reinstall):
-1. First run (S01) offers **Restore from backup**; or S30 → Restore.
-2. Chooses the cloud backup or a file; enters the backup password.
-3. The app shows the backup date and counts (products, orders, customers) and warns that current data will be replaced.
-4. Confirms. Data is restored; the app restarts on Home.
+Backup:
+1. Home banner or S31 → **Create backup file and send**.
+2. The app checks free space, then builds one `.zip` with all data and photos (not the PIN or other device-only items), showing progress with the size.
+3. The share sheet opens with the file. The screen says the file is not encrypted.
+4. The owner picks an app (WhatsApp, Telegram, Drive, phone files, email…) and sends or saves it there.
+5. When an app was chosen: last backup = today, banner gone; the temporary file is deleted from app storage (FR-69). The app cannot know whether the destination really received it.
+
+Restore (new phone, after reinstall, or to go back to an older state):
+1. On a fresh install, finish first-run setup (S01) with a PIN; then S31 → **Restore from file**. On a phone in use: S31 → **Restore from file**.
+2. The phone's file picker opens; the owner picks the backup file (for example from Downloads, or saved from a chat).
+3. The app checks the file (format, version, integrity; SEC-09). No password is asked.
+4. The app shows the backup date and counts (products, orders, customers) and warns that current data will be replaced and that this cannot be undone.
+5. The owner confirms with **Replace and restore**. Data is restored all-or-nothing; the current privacy PIN stays; the app opens Home.
 
 Errors / offline paths:
-- E1 No internet / VPN off / service unreachable → "backup failed: no connection to the backup service", kept as overdue; offer **Export to file**.
-- E2 Wrong backup password → "wrong password"; after 5 failures wait 60 s.
-- E3 Backup file damaged or from a newer app version → refuse with the reason; current data untouched.
-- E4 Restore interrupted → current data untouched (restore is all-or-nothing).
-- E5 Not enough phone storage → show the space needed.
+- E1 Not enough phone storage to build or unpack the file → "not enough free space", with the space needed; nothing changes, still overdue.
+- E2 Share sheet closed without choosing an app → "file not sent; backup not recorded"; last backup date unchanged, banner stays.
+- E3 Backup file damaged, not a backup of this app, or from a newer app version → refuse with the reason (newer: "update the app first"); current data untouched.
+- E4 Restore interrupted (app killed, battery dies) → current data untouched (restore is all-or-nothing); unfinished photo copying resumes at the next start.
+- E5 No internet → no effect on the app; the chosen app (WhatsApp, Telegram…) sends the file when the network returns, or the owner saves it to phone files.
+- E6 Restore cancelled at the confirmation step → nothing changes.
 
 ```mermaid
 flowchart TD
-  A[Backup due or Back up now] --> B{Internet + service reachable?}
-  B -- yes --> C[Upload encrypted backup] --> D[Last backup updated]
-  B -- no --> E[Mark failed, retry in 6 h, banner on Home]
-  E --> F[Offer Export to file]
-  R[Restore] --> R1[Choose cloud or file] --> R2[Backup password]
-  R2 --> R3{Valid?}
-  R3 -- no --> R4[Show reason, data untouched]
-  R3 -- yes --> R5[Show date + counts, confirm replace] --> R6[Restore all-or-nothing] --> R7[Home]
+  T[Interval passed since last backup] --> T1[Home banner: Create backup file]
+  T1 --> A
+  A[Create backup file and send] --> B{Enough free space?}
+  B -- no --> B1[Show space needed, stays overdue]
+  B -- yes --> C[Build unencrypted .zip: data + photos, no PIN]
+  C --> D[Share sheet, note: file is not encrypted]
+  D --> E{App chosen?}
+  E -- no --> E1[File not sent, last backup unchanged]
+  E -- yes --> F[Owner sends/saves in WhatsApp, Telegram, Drive, Files]
+  F --> G[Last backup = today, temp file deleted]
+  R[S31: Restore from file] --> R1[Phone file picker] --> R2{Valid backup of this app, not newer?}
+  R2 -- no --> R3[Show reason, data untouched]
+  R2 -- yes --> R4[Show date + counts, warn: replaces all data]
+  R4 --> R5{Confirm?}
+  R5 -- no --> R6[Nothing changes]
+  R5 -- yes --> R7[Restore all-or-nothing, PIN kept] --> R8[Home]
 ```
 
 ---
 
-## F9 — Privacy mode toggle
-1. Privacy mode is **on** when the app starts (A15). Cost, purchase prices, profit and stock value show as "••••".
+## F9 — App-open lock and privacy mode toggle
+App-open lock (SEC-10, on by default, can be turned off in S31):
+1. At cold start, and when the app returns from the background after the auto-lock time, the phone's own prompt (fingerprint or screen lock) appears before any data is shown.
+2. Success → the app opens with privacy on. Cancel → the app stays locked and shows no data, with a button to try again.
+
+Privacy mode:
+1. Privacy mode is **on** when the app starts (A15 as amended). Cost, purchase prices, profit and stock value show as "••••".
 2. To see them, owner taps the eye icon in the header → PIN prompt (S32) → correct PIN → privacy off.
 3. To hide again: one tap on the eye icon (no PIN).
-4. Privacy turns on by itself when the app has been in the background for 5 minutes, or when the phone locks.
+4. Privacy turns on by itself after the app has been in the background for the auto-lock time the owner chose in S01/S31 (1, 5, 15, 30, 60 or any 1–1,440 minutes; default 5), or when the phone locks. With "only on app restart", it turns on only at the next cold start (FR-63).
 5. While privacy is on, screens S23/S24 ask for the PIN, and every export and PDF omits cost and profit.
 
 Errors / edge paths:
 - E1 Wrong PIN → "wrong PIN"; after 5 wrong attempts, wait 30 s; doubling up to 15 minutes.
-- E2 Forgotten PIN → reset after confirming the phone's screen lock (open decision in the brief).
+- E2 Forgotten PIN → "Forgot PIN?" → the phone's screen-lock prompt → set a new PIN (SEC-04, settled 2026-11-29). If the phone has no screen lock, reset is not possible; the only path is reinstall + restore from a backup file.
+- E3 Phone has no screen lock and app-open lock is on → the app uses the privacy PIN at open instead, and S31 shows a one-line warning that the phone itself is not locked.
 
 ```mermaid
 flowchart TD
-  A[App start: privacy ON] --> B[Tap eye]
+  S[Cold start, or back from background after auto-lock time] --> L{App-open lock on?}
+  L -- yes --> L1[Phone fingerprint / screen lock prompt]
+  L1 -- cancel --> L2[Stay locked, no data shown] --> L1
+  L1 -- ok --> A
+  L -- no --> A[Privacy ON]
+  A --> B[Tap eye]
   B --> C[PIN prompt]
   C --> D{Correct?}
   D -- no --> E[Count failure, back-off after 5] --> C
+  D -- forgot --> P[Phone screen-lock check] --> P1[Set new PIN] --> F
   D -- yes --> F[Privacy OFF: cost/profit visible]
-  F --> G{Tap eye, or 5 min in background, or phone locked}
+  F --> G{Tap eye, or auto-lock time in background, or phone locked}
   G --> A
 ```
+
+---
+
+## Revision 2026-11-29
+Aligned with the settled decisions in `PROJECT_STATE.md`.
+- Intro: no network needed for any flow, backup included.
+- F8 rewritten: unencrypted file via the share sheet, no password, no cloud, reminder only; restore from a picked file via S31; new error paths E1–E6; new Mermaid.
+- F9: app-open lock added (SEC-10); configurable auto-lock time replaces the fixed 5 minutes; forgotten-PIN reset settled (E2); no-screen-lock path (E3); Mermaid updated.

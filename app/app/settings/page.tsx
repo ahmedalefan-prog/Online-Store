@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Notice, NumberField, Panel, Row, Section, Segmented, Stepper, TextField, Divided } from "@/components/ui";
+import { Button, Chip, Notice, NumberField, Panel, Row, Section, Segmented, Stepper, TextField, Divided, Sep } from "@/components/ui";
 import { useActions, useData } from "@/lib/data/store";
 import { PRINTERS, SHOP } from "@/lib/fixtures/shop";
 import { toLatinDigits } from "@/lib/format";
@@ -72,7 +72,7 @@ export default function SettingsPage() {
 
       <Section title={t("set.digits")}>
         <Segmented label={t("set.digits")} value={digitsMode} onChange={(m) => { setDigitsMode(m); saved(); }} options={[{ value: "local", label: t("set.digitsLocal") }, { value: "latin", label: t("set.digitsLatin") }]} />
-        <p className="mt-2 text-sm text-muted">{fmt.money(1_250_000)} · {fmt.date(TODAY)}</p>
+        <p className="mt-2 text-sm text-muted">{fmt.money(1_250_000)}<Sep />{fmt.date(TODAY)}</p>
       </Section>
 
       <Section title={t("set.privacy")}>
@@ -87,7 +87,7 @@ export default function SettingsPage() {
 
       <Section title={t("set.printer")}>
         <Panel className="space-y-2 p-4">
-          <p className="flex items-center gap-2 font-bold"><Icon name="printer" className="text-muted" />{settings.printer ? `${settings.printer} · متصل` : "چاپگری جفت نشده است"}</p>
+          <p className="flex items-center gap-2 font-bold"><Icon name="printer" className="text-muted" />{settings.printer ? `${settings.printer}، متصل` : "چاپگری جفت نشده است"}</p>
           <Button variant="secondary" onClick={() => setPairing(true)}>{t("set.pair")}</Button>
         </Panel>
       </Section>

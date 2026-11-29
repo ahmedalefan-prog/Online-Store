@@ -6,7 +6,7 @@ import { useSession } from "@/lib/session";
 import type { OrderLine } from "@/lib/types";
 import { Icon } from "./Icon";
 import { DiscountEditor } from "./Pickers";
-import { IconButton, Money, Notice, Stepper, Switch, Thumb } from "./ui";
+import { IconButton, Money, Notice, Stepper, Switch, Thumb, Sep } from "./ui";
 
 export const lineTotal = (l: OrderLine) => l.qty * l.unitPrice - l.discount;
 
@@ -29,7 +29,7 @@ export function CartLines({ lines, onChange, allowNegative, onAllowNegative, fla
                 <Thumb name={f.product.name} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-bold">{f.product.name}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi> · {f.variant.color} · <Money v={l.unitPrice} /></p>
+                  <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}<Sep /><Money v={l.unitPrice} /></p>
                 </div>
                 <IconButton icon="trash" label={`حذف ${f.product.name}`} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
               </div>

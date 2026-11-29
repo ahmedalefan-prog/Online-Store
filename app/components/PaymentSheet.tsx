@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { DateField } from "@/components/DateField";
 import { Sheet } from "@/components/Sheet";
-import { Button, Chip, KV, Money, Notice, NumberField, TextField } from "@/components/ui";
+import { Button, Chip, KV, Money, Notice, NumberField, TextField, Sep } from "@/components/ui";
 import { allocate, orderTotals } from "@/lib/data/orders";
 import { useActions } from "@/lib/data/store";
 import { TODAY } from "@/lib/jalali";
@@ -52,17 +52,17 @@ export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }:
       )}>
       {result ? (
         <div className="space-y-3 pt-2">
-          <Notice icon="check">پرداخت ثبت شد · باقی‌مانده <Money v={result.remaining} /></Notice>
+          <Notice icon="check">پرداخت ثبت شد<Sep />باقی‌مانده <Money v={result.remaining} /></Notice>
           {result.notes.map((n) => (
             <p key={n.n} className="text-sm">
-              {n.full ? `به قسط ${fmt.id(n.n)} اختصاص یافت` : `قسط ${fmt.id(n.n)} به‌طور بخشی پرداخت شد`} · <Money v={n.amount} />
+              {n.full ? `به قسط ${fmt.id(n.n)} اختصاص یافت` : `قسط ${fmt.id(n.n)} به‌طور بخشی پرداخت شد`}<Sep /><Money v={n.amount} />
             </p>
           ))}
         </div>
       ) : (
         <div className="space-y-4 pt-2">
           <KV k="باقی‌مانده" v={<Money v={tot.remaining} />} strong />
-          {nextInst ? <p className="text-sm text-muted">قسط {fmt.id(nextInst.n)} از {fmt.id(nextInst.of)} · <bdi>{fmt.date(nextInst.due)}</bdi> · <Money v={nextInst.amount - nextInst.paid} /></p> : null}
+          {nextInst ? <p className="text-sm text-muted">قسط {fmt.id(nextInst.n)} از {fmt.id(nextInst.of)}<Sep /><bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} /></p> : null}
           <NumberField label="مبلغ پرداخت" value={amount} onChange={setAmount} unit error={error} />
           <div role="radiogroup" aria-label="روش پرداخت" className="flex flex-wrap gap-2">
             {(["cash", "card", "transfer"] as Method[]).map((m) => <Chip key={m} selected={method === m} onClick={() => setMethod(m)}>{t(`m.${m}` as Key)}</Chip>)}

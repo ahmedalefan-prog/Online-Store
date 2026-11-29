@@ -3,7 +3,7 @@ import { useState } from "react";
 import { DateField } from "@/components/DateField";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Tag, TextField } from "@/components/ui";
+import { Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Tag, TextField, Sep } from "@/components/ui";
 import { useActions, useData } from "@/lib/data/store";
 import { EXPENSE_CATEGORIES } from "@/lib/fixtures/expenses";
 import { monthOf, TODAY } from "@/lib/jalali";
@@ -52,7 +52,7 @@ export function ExpensesScreen() {
       {closed ? <div className="px-4 pt-3"><Notice>ثبت جدید به فردا اضافه می‌شود؛ حساب امروز بسته شده است.</Notice></div> : null}
       <Section>
         <Panel className="p-4">
-          <p className="text-sm font-bold text-muted">{period === "month" ? `${fmt.monthName(month)} ${fmt.digits(1405)}` : `امروز · ${fmt.date(TODAY)}`}</p>
+          <p className="text-sm font-bold text-muted">{period === "month" ? `${fmt.monthName(month)} ${fmt.digits(1405)}` : `امروز، ${fmt.date(TODAY)}`}</p>
           <p className="text-3xl font-bold"><Money v={total} /></p>
         </Panel>
         <div className="mt-2 flex gap-2" role="group" aria-label="دورهٔ گزارش">
@@ -69,13 +69,13 @@ export function ExpensesScreen() {
         <Empty icon="wallet" text="هنوز هزینه‌ای ثبت نشده" action={<Button onClick={() => setOpen(true)}>افزودن هزینه</Button>} />
       ) : (
         dates.map((d) => (
-          <Section key={d} title={`${fmt.date(d)} · ${fmt.weekday(d)}`}>
+          <Section key={d} title={`${fmt.date(d)}، ${fmt.weekday(d)}`}>
             <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
               {shown.filter((e) => e.date === d).map((e) => (
                 <li key={e.id} className="flex items-center gap-3 px-3 py-2">
                   <div className={`min-w-0 flex-1 ${e.void ? "line-through text-muted" : ""}`}>
-                    <p className="font-bold">{e.category} · <Money v={e.amount} /></p>
-                    <p className="text-sm text-muted">{e.note} · {t(`m.${e.method}` as Key)}</p>
+                    <p className="font-bold">{e.category}<Sep /><Money v={e.amount} /></p>
+                    <p className="text-sm text-muted">{e.note}<Sep />{t(`m.${e.method}` as Key)}</p>
                   </div>
                   {e.void ? <Tag tone="danger" icon="x">{`باطل: ${e.void}`}</Tag> : <Button size="sm" variant="ghost" onClick={() => setVoidId(e.id)}>{`ابطال ${e.category}`}</Button>}
                 </li>

@@ -21,6 +21,7 @@ description: Arabic and Persian right-to-left UI rules for Next.js + Tailwind ap
 
 - **One locale config for the whole app:** `APP_LOCALE` in `format.ts` sets UI language (`ar`/`fa`), digits (`latn` 0-9, `arab` ٠-٩, `arabext` Persian ۰-۹), calendar (`gregory`, `persian` = Solar Hijri, `islamic-umalqura`), time zone, and money unit. Set it per project from the product brief (it ships with Iraq defaults); if the user can switch language, store the choice and pass the config to the helpers.
 - Defaults by audience: device dashboards → `latn` for sensor readings; Persian business apps → `arabext` + `persian` calendar + `Asia/Tehran`; Arabic business apps → `arab` or `latn` as the brief says.
+- **Never use the middle dot "·" as a separator** next to Persian or Arabic-Indic digits: it is the same shape as the zero (۰ / ٠), so "۴ · سفارش" reads as "۴۰ سفارش". Use a muted vertical bar element in UI and the Arabic comma "،" in plain text. (Found by the orchestrator in the online-store prototype; no automated check caught it.)
 - Never mix digit systems on one screen. **Exception:** the human-readable line under a barcode stays Latin (scanners and suppliers expect it).
 - **Money:** `formatMoney(amount)` with amounts stored as integers in the base unit (e.g. whole Toman); a display-only factor converts to Rial (×10). Never store floats for money.
 - **User input:** run `toLatinDigits()` on every numeric field before parsing — users type Persian, Arabic-Indic or Latin digits, often with separators.

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { OrderRow } from "@/components/OrderBits";
 import { Icon } from "@/components/Icon";
 import { Screen, TabHeader } from "@/components/Shell";
-import { Button, Empty, Money, Notice, Panel, Section, Tag } from "@/components/ui";
+import { Button, Empty, Money, Notice, Panel, Section, Tag, Sep } from "@/components/ui";
 import { dueRows } from "@/lib/data/orders";
 import { lowVariants } from "@/lib/data/products";
 import { useActions, useData } from "@/lib/data/store";
@@ -54,7 +54,7 @@ export default function HomePage() {
             </div>
           </div>
           <p className="mt-3 text-sm text-muted">
-            {t("home.sub", { sales: fmt.id(empty ? 0 : HOME.salesCount), orders: fmt.id(empty ? 0 : HOME.registeredToday) })} · <bdi>{fmt.dateLong(TODAY)}</bdi>
+            {t("home.sub", { sales: fmt.id(empty ? 0 : HOME.salesCount), orders: fmt.id(empty ? 0 : HOME.registeredToday) })}<Sep /><bdi>{fmt.dateLong(TODAY)}</bdi>
           </p>
         </Panel>
       </Section>

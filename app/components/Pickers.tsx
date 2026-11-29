@@ -7,7 +7,7 @@ import { useSession } from "@/lib/session";
 import type { Customer, Product, Variant } from "@/lib/types";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
-import { Button, Digits, Money, NumberField, Notice, Segmented, TextField, Thumb } from "./ui";
+import { Button, Digits, Money, NumberField, Notice, Segmented, TextField, Thumb, Sep } from "./ui";
 
 function SearchBox({ value, onChange, placeholder, label }: { value: string; onChange: (v: string) => void; placeholder: string; label: string }) {
   return (
@@ -52,7 +52,7 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
                       const av = available(v);
                       return (
                         <td key={c}>
-                          <button type="button" onClick={() => { onPick(product, v); close(); }} aria-label={`${s} ${c}${hideStock ? "" : ` · موجود ${av}`}`}
+                          <button type="button" onClick={() => { onPick(product, v); close(); }} aria-label={`${s} ${c}${hideStock ? "" : `، موجود ${av}`}`}
                             className={`flex min-h-11 w-full min-w-14 flex-col items-center justify-center rounded-lg border px-1 ${av <= 0 ? "border-dashed border-muted bg-surface text-muted" : isLow(v) ? "border-warn bg-warn-soft text-warn" : "border-line bg-panel"} hover:bg-soft active:bg-line`}>
                             {hideStock ? <Icon name="plus" size={16} /> : <span className="font-bold"><bdi>{fmt.id(Math.max(av, 0))}</bdi></span>}
                             {!hideStock && av <= 0 ? <span className="text-[10px] leading-none">ناموجود</span> : null}
@@ -134,7 +134,7 @@ export function CustomerPicker({ open, onClose, onPick, initialNew }: { open: bo
               <li key={c.id}>
                 <button type="button" onClick={() => { onPick(c); close(); }} className="flex min-h-14 w-full items-center gap-3 py-2 text-start hover:bg-soft">
                   <span className="flex size-10 items-center justify-center rounded-full bg-soft text-muted"><Icon name="user" size={20} /></span>
-                  <span className="min-w-0 flex-1"><span className="block font-bold">{c.name}</span><span className="text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : "بدون شماره"} · {c.city}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block font-bold">{c.name}</span><span className="text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : "بدون شماره"}<Sep />{c.city}</span></span>
                 </button>
               </li>
             ))}

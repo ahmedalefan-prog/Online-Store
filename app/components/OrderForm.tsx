@@ -6,7 +6,7 @@ import { CustomerPicker, DiscountEditor, VariantPicker } from "@/components/Pick
 import { Scanner } from "@/components/Scanner";
 import { Sheet } from "@/components/Sheet";
 import { Screen, WorkHeader } from "@/components/Shell";
-import { Button, Chip, Money, Notice, NumberField, Panel, Section, TextField, KV } from "@/components/ui";
+import { Button, Chip, Money, Notice, NumberField, Panel, Section, TextField, KV, Sep } from "@/components/ui";
 import { customerDebt, orderTotals } from "@/lib/data/orders";
 import { findByBarcode, findVariant, unitPriceOf } from "@/lib/data/products";
 import { useActions, useData } from "@/lib/data/store";
@@ -138,7 +138,7 @@ export function OrderForm({ editing }: { editing?: Order }) {
           {customer ? (
             <span className="min-w-0 flex-1">
               <span className="block font-bold">{customer.name}</span>
-              <span className="block text-sm text-muted">{customer.phone ? <bdi dir="ltr">{fmt.digits(customer.phone)}</bdi> : "بدون شماره"}{customerDebt(data.orders, customer.id) > 0 ? <> · بدهی فعلی: <Money v={customerDebt(data.orders, customer.id)} /></> : null}</span>
+              <span className="block text-sm text-muted">{customer.phone ? <bdi dir="ltr">{fmt.digits(customer.phone)}</bdi> : "بدون شماره"}{customerDebt(data.orders, customer.id) > 0 ? <><Sep />بدهی فعلی: <Money v={customerDebt(data.orders, customer.id)} /></> : null}</span>
             </span>
           ) : <span className="flex-1 font-bold text-accent">انتخاب مشتری</span>}
           <Icon name="chevron" size={18} className="text-muted" />

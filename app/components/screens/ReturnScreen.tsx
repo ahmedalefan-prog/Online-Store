@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { VariantPicker } from "@/components/Pickers";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Empty, KV, Money, Notice, Panel, Section, Segmented, Stepper, Switch, TextField, Thumb } from "@/components/ui";
+import { Button, Chip, Empty, KV, Money, Notice, Panel, Section, Segmented, Stepper, Switch, TextField, Thumb, Sep } from "@/components/ui";
 import { findVariant } from "@/lib/data/products";
 import { useActions, useData } from "@/lib/data/store";
 import { DAY } from "@/lib/fixtures/shop";
@@ -100,8 +100,8 @@ function Form({ order }: { order: Order }) {
                   <Thumb name={f?.product.name ?? "؟"} />
                   <div className="min-w-0 flex-1">
                     <p className="font-bold">{f?.product.name}</p>
-                    <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi> · {f?.variant.color}</p>
-                    <p className="text-sm">قابل برگشت: <bdi>{fmt.id(max[i])}</bdi> · بازپرداخت هر عدد <Money v={unitRefund(l)} /></p>
+                    <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}</p>
+                    <p className="text-sm">قابل برگشت: <bdi>{fmt.id(max[i])}</bdi><Sep />بازپرداخت هر عدد <Money v={unitRefund(l)} /></p>
                   </div>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
@@ -132,7 +132,7 @@ function Form({ order }: { order: Order }) {
                 return (
                   <li key={l.variantId} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
                     <Thumb name={f?.product.name ?? "؟"} />
-                    <div className="min-w-0 flex-1"><p className="font-bold">{f?.product.name}</p><p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi> · {f?.variant.color} · <Money v={l.unitPrice} /></p></div>
+                    <div className="min-w-0 flex-1"><p className="font-bold">{f?.product.name}</p><p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}<Sep /><Money v={l.unitPrice} /></p></div>
                     <Stepper label="تعداد جایگزین" value={l.qty} min={1} onChange={(v) => setRepl(repl.map((x, k) => (k === i ? { ...x, qty: v } : x)))} />
                     <button type="button" aria-label="حذف کالای جایگزین" onClick={() => setRepl(repl.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
                   </li>

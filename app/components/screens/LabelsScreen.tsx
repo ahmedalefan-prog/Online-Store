@@ -5,7 +5,7 @@ import { Icon } from "@/components/Icon";
 import { VariantPicker } from "@/components/Pickers";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Notice, Panel, Section, Stepper } from "@/components/ui";
+import { Button, Notice, Panel, Section, Stepper, Sep } from "@/components/ui";
 import { findVariant } from "@/lib/data/products";
 import { useData } from "@/lib/data/store";
 import { vid } from "@/lib/fixtures/products";
@@ -99,7 +99,7 @@ export function LabelsScreen() {
           <div className="mx-auto w-64 rounded-md border-2 border-ink bg-white p-3 text-center" style={{ aspectRatio: "4 / 3" }}>
             <p className="text-[11px] font-bold">{settings.shopName}</p>
             <p className="truncate text-[13px] font-bold">{cv.product.name}</p>
-            <p className="text-[11px]">سایز <bdi>{f.id(cv.variant.size)}</bdi> · {cv.variant.color}</p>
+            <p className="text-[11px]">سایز <bdi>{f.id(cv.variant.size)}</bdi><Sep />{cv.variant.color}</p>
             <p className="my-0.5 text-base font-bold"><bdi>{f.money(cv.variant.priceOverride ?? cv.product.price)}</bdi></p>
             <Barcode code={cv.variant.barcode} height={34} />
             <p className="text-[10px] tracking-widest" dir="ltr">{cv.variant.barcode}</p>
@@ -116,7 +116,7 @@ export function LabelsScreen() {
                 <li key={it.variantId} className={`flex items-center gap-2 px-3 py-2 ${i === sel ? "bg-accent-soft" : ""}`}>
                   <button type="button" onClick={() => setSel(i)} aria-pressed={i === sel} className="min-h-11 min-w-0 flex-1 text-start">
                     <span className="block truncate font-bold">{v?.product.name}</span>
-                    <span className="text-sm text-muted"><bdi>{fmt.id(v?.variant.size ?? "")}</bdi> · {v?.variant.color}</span>
+                    <span className="text-sm text-muted"><bdi>{fmt.id(v?.variant.size ?? "")}</bdi><Sep />{v?.variant.color}</span>
                   </button>
                   <Stepper label={`تعداد برچسب ${v?.product.name ?? ""}`} value={it.copies} min={1} max={99} onChange={(c) => setItems(items.map((x, k) => (k === i ? { ...x, copies: c } : x)))} />
                   <button type="button" aria-label={`حذف ${v?.product.name ?? ""}`} onClick={() => setItems(items.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
@@ -130,7 +130,7 @@ export function LabelsScreen() {
       <Section title="چاپگر">
         <Panel className="flex items-center gap-3 p-4">
           <Icon name="printer" className="text-muted" />
-          <span className="min-w-0 flex-1 font-bold">{noPrinter ? "چاپگر: متصل نیست" : <>چاپگر: <bdi dir="ltr">{settings.printer}</bdi> · متصل</>}</span>
+          <span className="min-w-0 flex-1 font-bold">{noPrinter ? "چاپگر: متصل نیست" : <>چاپگر: <bdi dir="ltr">{settings.printer}</bdi><Sep />متصل</>}</span>
           {noPrinter ? <Button size="sm" href="/settings">جفت‌کردن چاپگر</Button> : null}
         </Panel>
         {noPrinter ? <p className="mt-2 text-sm text-muted">چاپگری جفت نشده است.</p> : <p className="mt-2 text-sm text-muted">چاپ بلوتوث در نمونهٔ آزمایشی شبیه‌سازی شده است.</p>}
@@ -143,7 +143,7 @@ export function LabelsScreen() {
           <div className="grid grid-cols-3 gap-2 rounded-lg border border-line bg-surface p-2">
             {items.slice(0, 2).flatMap((it) => Array.from({ length: 3 }, (_, k) => ({ it, k }))).map(({ it, k }) => {
               const v = findVariant(data.products, it.variantId);
-              return <div key={`${it.variantId}-${k}`} className="rounded border border-ink bg-white p-1 text-center text-[9px] leading-tight"><p className="truncate font-bold">{v?.product.name}</p><p><bdi>{f.id(v?.variant.size ?? "")}</bdi> · {v?.variant.color}</p><p className="font-bold">{f.money(v?.product.price ?? 0)}</p></div>;
+              return <div key={`${it.variantId}-${k}`} className="rounded border border-ink bg-white p-1 text-center text-[9px] leading-tight"><p className="truncate font-bold">{v?.product.name}</p><p><bdi>{f.id(v?.variant.size ?? "")}</bdi><Sep />{v?.variant.color}</p><p className="font-bold">{f.money(v?.product.price ?? 0)}</p></div>;
             })}
           </div>
         </div>

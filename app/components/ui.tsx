@@ -264,3 +264,8 @@ export function Thumb({ name, size = 48 }: { name: string; size?: number }) {
     </span>
   );
 }
+
+/** Separator between inline facts. A vertical bar cannot be mistaken for the Persian zero the way a middle dot can. */
+export function Sep() {
+  return <span aria-hidden="true" className="mx-1.5 text-line">|</span>;
+}

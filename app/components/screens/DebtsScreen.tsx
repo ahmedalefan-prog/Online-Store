@@ -5,7 +5,7 @@ import { DueTag } from "@/components/DueBits";
 import { PaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet, type ReminderRow } from "@/components/ReminderSheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Empty, Money, Notice, Panel, Section } from "@/components/ui";
+import { Button, Empty, Money, Notice, Panel, Section, Sep } from "@/components/ui";
 import { dueRows, type DueRow } from "@/lib/data/orders";
 import { useData } from "@/lib/data/store";
 import { useQ, useSession } from "@/lib/session";
@@ -38,7 +38,7 @@ export function DebtsScreen() {
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Link href={`/customers/${r.customerId}`} className="inline-flex min-h-11 items-center font-bold text-accent underline">{c?.name}</Link>
-                    <p className="text-sm text-muted">سفارش <bdi>{fmt.id(r.orderNumber)}</bdi> · قسط <bdi>{fmt.id(r.n)}</bdi> از <bdi>{fmt.id(r.of)}</bdi> · <bdi>{fmt.date(r.due)}</bdi></p>
+                    <p className="text-sm text-muted">سفارش <bdi>{fmt.id(r.orderNumber)}</bdi><Sep />قسط <bdi>{fmt.id(r.n)}</bdi> از <bdi>{fmt.id(r.of)}</bdi><Sep /><bdi>{fmt.date(r.due)}</bdi></p>
                   </div>
                   <div className="text-end"><p className="font-bold"><Money v={r.amount - r.paid} /></p><DueTag days={r.days} /></div>
                 </div>
@@ -66,7 +66,7 @@ export function DebtsScreen() {
             <Panel className="p-4">
               <p className="text-sm font-bold text-muted">سررسید امروز و معوق</p>
               <p className="text-2xl font-bold"><Money v={sum} /></p>
-              <p className="text-sm text-muted">{fmt.id(owing.length)} قسط{soon.length ? <> · {fmt.id(soon.length)} قسط تا ۷ روز آینده</> : null}</p>
+              <p className="text-sm text-muted">{fmt.id(owing.length)} قسط{soon.length ? <><Sep />{fmt.id(soon.length)} قسط تا ۷ روز آینده</> : null}</p>
             </Panel>
           </Section>
           {group("سررسید امروز", today)}

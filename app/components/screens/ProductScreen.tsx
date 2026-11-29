@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Digits, Empty, Field, KV, Money, Notice, NumberField, Panel, Section, TextField } from "@/components/ui";
+import { Button, Chip, Digits, Empty, Field, KV, Money, Notice, NumberField, Panel, Section, TextField, Sep } from "@/components/ui";
 import { available, isLow, isOut } from "@/lib/data/products";
 import { useActions, useCategories, useData } from "@/lib/data/store";
 import { vid } from "@/lib/fixtures/products";
@@ -93,7 +93,7 @@ function Editor({ source }: { source: Product | null }) {
 
   const dup = sheetV ? data.products.flatMap((p) => p.variants.map((v) => ({ p, v }))).find((x) => x.v.barcode === sheetV.barcode && x.v.id !== sheetV.id) : undefined;
   const dupDemo = state === "dup-barcode" && sheetV && !dup ? data.products.find((p) => p.id === "p-003") : undefined;
-  const barcodeError = dup ? `این بارکد برای «${dup.p.name} · ${fmt.id(dup.v.size)} ${dup.v.color}» ثبت شده است` : dupDemo ? "این بارکد برای «شلوار جین مام‌استایل · ۴۰ آبی روشن» ثبت شده است" : "";
+  const barcodeError = dup ? `این بارکد برای «${dup.p.name}، ${fmt.id(dup.v.size)} ${dup.v.color}» ثبت شده است` : dupDemo ? "این بارکد برای «شلوار جین مام‌استایل، ۴۰ آبی روشن» ثبت شده است" : "";
 
   const showSave = creating || dirty;
   const bar = archived ? undefined : showSave ? (
@@ -126,7 +126,7 @@ function Editor({ source }: { source: Product | null }) {
             </select>
           )}
         </Field>
-        {cat ? <p className="text-sm text-muted">سیستم سایز: {cat.system === "letters" ? "حروفی" : cat.system === "numbers" ? "عددی" : "فری‌سایز"} · {cat.sizes.map((s) => fmt.id(s)).join("، ")}</p> : null}
+        {cat ? <p className="text-sm text-muted">سیستم سایز: {cat.system === "letters" ? "حروفی" : cat.system === "numbers" ? "عددی" : "فری‌سایز"}<Sep />{cat.sizes.map((s) => fmt.id(s)).join("، ")}</p> : null}
         <NumberField label="قیمت فروش" value={draft.price || null} onChange={(v) => change({ price: v ?? 0 })} unit error={priceError} disabled={archived} />
         {!privacy && !creating ? (
           <Panel className="p-3"><KV k="میانگین بهای تمام‌شده" v={<Money v={draft.avgCost} />} /><KV k="حاشیهٔ سود" v={<span><bdi>{fmt.id(Math.round(((draft.price - draft.avgCost) / draft.price) * 100))}٪</bdi></span>} /></Panel>
@@ -197,7 +197,7 @@ function Editor({ source }: { source: Product | null }) {
         </>
       ) : null}
 
-      <Sheet open={!!sheetV} onClose={() => setSheetVid(null)} title={sheetV ? `${fmt.id(sheetV.size)} · ${sheetV.color}` : ""}>
+      <Sheet open={!!sheetV} onClose={() => setSheetVid(null)} title={sheetV ? `${fmt.id(sheetV.size)}، ${sheetV.color}` : ""}>
         {sheetV ? (
           <div className="space-y-3 pt-2">
             <Field label="بارکد" error={barcodeError}>{(p) => <input {...p} dir="ltr" inputMode="numeric" value={dupDemo && !dup ? "2000000030052" : sheetV.barcode} disabled={archived} onChange={(e) => patchVariant(sheetV.id, { barcode: e.target.value.replace(/\D/g, "") })} className={`${p.className} text-start`} />}</Field>

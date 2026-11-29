@@ -8,7 +8,7 @@ import { PaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet, type ReminderRow } from "@/components/ReminderSheet";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Digits, Empty, Money, Panel, Section, TextField } from "@/components/ui";
+import { Button, Digits, Empty, Money, Panel, Section, TextField, Sep } from "@/components/ui";
 import { customerView, orderTotals, payStatus } from "@/lib/data/orders";
 import { useActions, useData } from "@/lib/data/store";
 import { diffDays, TODAY } from "@/lib/jalali";
@@ -82,8 +82,8 @@ export function CustomerScreen({ id }: { id: string }) {
               <li key={`${i.orderNumber}-${i.n}`} className="space-y-2 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-bold">قسط <bdi>{fmt.id(i.n)}</bdi> از <bdi>{fmt.id(i.of)}</bdi> · سفارش <bdi>{fmt.id(i.orderNumber)}</bdi></p>
-                    <p className="text-sm text-muted"><bdi>{fmt.date(i.due)}</bdi> · <Money v={i.amount} />{i.paid > 0 ? <> · پرداخت‌شده <Money v={i.paid} /></> : null}</p>
+                    <p className="font-bold">قسط <bdi>{fmt.id(i.n)}</bdi> از <bdi>{fmt.id(i.of)}</bdi><Sep />سفارش <bdi>{fmt.id(i.orderNumber)}</bdi></p>
+                    <p className="text-sm text-muted"><bdi>{fmt.date(i.due)}</bdi><Sep /><Money v={i.amount} />{i.paid > 0 ? <><Sep />پرداخت‌شده <Money v={i.paid} /></> : null}</p>
                   </div>
                   <DueTag days={diffDays(i.due, TODAY)} />
                 </div>
@@ -108,7 +108,7 @@ export function CustomerScreen({ id }: { id: string }) {
               <li key={o.number}>
                 <Link href={`/orders/${o.number}`} className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-soft">
                   <span className="min-w-0 flex-1">
-                    <span className="block font-bold">{t("orders.number", { n: fmt.id(o.number) })} · <Money v={orderTotals(o).total} /></span>
+                    <span className="block font-bold">{t("orders.number", { n: fmt.id(o.number) })}<Sep /><Money v={orderTotals(o).total} /></span>
                     <span className="mt-1 flex flex-wrap gap-1 text-sm text-muted"><bdi>{fmt.date(o.date)}</bdi><StatusTag status={o.status} /><PayTag status={payStatus(o)} /></span>
                   </span>
                   <Icon name="chevron" size={18} className="text-muted" />
@@ -123,7 +123,7 @@ export function CustomerScreen({ id }: { id: string }) {
         <Section title="پرداخت‌ها">
           <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
             {v.payments.slice(0, 6).map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(p.date)}</bdi> · {t(`m.${p.method}` as Key)}</span><span className="font-bold"><Money v={p.amount} /></span></li>
+              <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}</span><span className="font-bold"><Money v={p.amount} /></span></li>
             ))}
           </ul>
         </Section>

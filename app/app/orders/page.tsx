@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { OrderRow } from "@/components/OrderBits";
 import { Screen, TabHeader } from "@/components/Shell";
-import { Button, Chip, Empty } from "@/components/ui";
+import { Button, Chip, Empty, Sep } from "@/components/ui";
 import { payStatus } from "@/lib/data/orders";
 import { useData } from "@/lib/data/store";
 import { toLatinDigits } from "@/lib/format";
@@ -85,7 +85,7 @@ export default function OrdersPage() {
           {groups.map(([date, rows]) => (
             <section key={date} aria-label={fmt.date(date)}>
               <h2 className="mb-1 text-sm font-bold text-muted">
-                {date === TODAY ? `${t("c.today")} · ` : ""}<bdi>{fmt.date(date)}</bdi> · {fmt.weekday(date)}
+                {date === TODAY ? `${t("c.today")}، ` : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
               </h2>
               <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
                 {rows.map((o) => <OrderRow key={o.number} order={o} customer={data.customers.find((c) => c.id === o.customerId)} />)}

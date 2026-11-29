@@ -6,7 +6,7 @@ import { PinSheet } from "@/components/PinSheet";
 import { VariantPicker } from "@/components/Pickers";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen, WorkHeader } from "@/components/Shell";
-import { Button, Chip, KV, Money, NumberField, Panel, Section, Stepper, Tag, TextField, Thumb } from "@/components/ui";
+import { Button, Chip, KV, Money, NumberField, Panel, Section, Stepper, Tag, TextField, Thumb, Sep } from "@/components/ui";
 import { findVariant, totalStock } from "@/lib/data/products";
 import { useActions, useData, useSuppliers } from "@/lib/data/store";
 import { vid } from "@/lib/fixtures/products";
@@ -112,7 +112,7 @@ function Form() {
                     <Thumb name={f.product.name} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-bold">{f.product.name}</p>
-                      <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi> · {f.variant.color}</p>
+                      <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}</p>
                     </div>
                     <button type="button" aria-label={`حذف ${f.product.name}`} onClick={() => setLines(lines.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
                   </div>

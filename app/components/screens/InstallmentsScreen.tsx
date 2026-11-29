@@ -103,7 +103,7 @@ function Editor({ order, back, fmtId }: { order: Order; back: string; fmtId: str
           {rows.map((r, i) => (
             <li key={r.n} className="flex items-end gap-3 rounded-xl border border-line bg-panel p-3">
               <span className="flex size-9 shrink-0 items-center justify-center self-center rounded-full bg-soft font-bold"><bdi>{fmt.id(r.n)}</bdi></span>
-              <div className="min-w-0 flex-1"><NumberField label={`قسط ${fmt.id(r.n)} · ${fmt.date(r.due)}`} value={r.amount} unit onChange={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, amount: v ?? 0 } : x)))} /></div>
+              <div className="min-w-0 flex-1"><NumberField label={`قسط ${fmt.id(r.n)}، ${fmt.date(r.due)}`} value={r.amount} unit onChange={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, amount: v ?? 0 } : x)))} /></div>
             </li>
           ))}
         </ul>

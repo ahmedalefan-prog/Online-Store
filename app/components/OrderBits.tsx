@@ -4,7 +4,7 @@ import type { Customer, Order, OrderStatus, PayStatus, Source } from "@/lib/type
 import { orderTotals, payStatus } from "@/lib/data/orders";
 import { useSession } from "@/lib/session";
 import { Icon } from "./Icon";
-import { Money, Tag } from "./ui";
+import { Money, Tag, Sep } from "./ui";
 import type { Key } from "@/lib/i18n";
 
 export const SOURCE_ICON: Record<Source, string> = { whatsapp: "chat", telegram: "share", instagram: "image", walkin: "user", other: "info" };
@@ -47,11 +47,11 @@ export function OrderRow({ order, customer, showDate }: { order: Order; customer
         </span>
         <span className="mt-0.5 flex items-center gap-1 text-xs text-muted">
           <bdi>{fmt.id(order.number)}</bdi>
-          <span aria-hidden="true">·</span>
+          <Sep />
           <span>{t("c.items", { n: fmt.id(items) })}</span>
-          <span aria-hidden="true">·</span>
+          <Sep />
           <span>{t(sourceKey(order))}</span>
-          {showDate ? <><span aria-hidden="true">·</span><bdi>{fmt.date(order.date)}</bdi></> : null}
+          {showDate ? <><Sep /><bdi>{fmt.date(order.date)}</bdi></> : null}
         </span>
         <span className="mt-1 flex flex-wrap gap-1"><StatusTag status={order.status} /><PayTag status={payStatus(order)} />{order.returns.length ? <Tag icon="undo" tone="neutral">{t("st.returned")}</Tag> : null}</span>
       </span>

@@ -7,7 +7,7 @@ import { PaymentSheet, VoidPaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet } from "@/components/ReminderSheet";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Empty, KV, Money, Notice, Panel, Section, Tag, Thumb } from "@/components/ui";
+import { Button, Empty, KV, Money, Notice, Panel, Section, Tag, Thumb, Sep } from "@/components/ui";
 import { orderTotals, payStatus } from "@/lib/data/orders";
 import { findVariant } from "@/lib/data/products";
 import { useActions, useData } from "@/lib/data/store";
@@ -57,7 +57,7 @@ export function OrderDetail({ number }: { number: number }) {
   const dueRow = nextInst ? { orderNumber: order.number, n: nextInst.n, amount: nextInst.amount - nextInst.paid, due: nextInst.due, overdue: diffDays(nextInst.due, TODAY) < 0 } : null;
 
   return (
-    <Screen header={<DetailHeader title={t("orders.number", { n: fmt.id(order.number) })} backHref="/orders" sub={<bdi>{fmt.date(order.date)} · {fmt.weekday(order.date)}</bdi>} />} bar={bar} barHeight="6.5rem">
+    <Screen header={<DetailHeader title={t("orders.number", { n: fmt.id(order.number) })} backHref="/orders" sub={<bdi>{fmt.date(order.date)}<Sep />{fmt.weekday(order.date)}</bdi>} />} bar={bar} barHeight="6.5rem">
       <Section>
         <div className="flex flex-wrap items-center gap-2">
           <StatusTag status={order.status} /><PayTag status={ps} />
@@ -86,7 +86,7 @@ export function OrderDetail({ number }: { number: number }) {
             </div>
             {order.installments.length > 0 && nextInst ? (
               <p className="mt-2 flex items-start gap-1 text-sm text-muted"><Icon name="calendar" size={18} className="mt-0.5" />
-                {fmt.id(order.installments.length)} قسط · قسط بعدی <bdi>{fmt.date(nextInst.due)}</bdi> · <Money v={nextInst.amount - nextInst.paid} />
+                {fmt.id(order.installments.length)} قسط<Sep />قسط بعدی <bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} />
               </p>
             ) : null}
           </Panel>
@@ -118,10 +118,10 @@ export function OrderDetail({ number }: { number: number }) {
                 <Thumb name={f?.product.name ?? "؟"} />
                 <div className="min-w-0 flex-1">
                   <p className="font-bold">{f?.product.name}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi> · {f?.variant.color}</p>
-                  <p className="text-sm"><bdi>{fmt.id(l.qty)}</bdi> × <Money v={l.unitPrice} />{l.discount > 0 ? <> · تخفیف <Money v={l.discount} /></> : null}</p>
+                  <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}</p>
+                  <p className="text-sm"><bdi>{fmt.id(l.qty)}</bdi> × <Money v={l.unitPrice} />{l.discount > 0 ? <><Sep />تخفیف <Money v={l.discount} /></> : null}</p>
                   {l.returnedQty ? <p className="text-sm font-bold text-warn"><bdi>{fmt.id(l.returnedQty)}</bdi> مرجوع شد</p> : null}
-                  {!privacy && f ? <p className="text-xs text-muted">بهای تمام‌شده: <Money v={f.product.avgCost * l.qty} /> · حاشیه: <Money v={l.qty * l.unitPrice - l.discount - f.product.avgCost * l.qty} /></p> : null}
+                  {!privacy && f ? <p className="text-xs text-muted">بهای تمام‌شده: <Money v={f.product.avgCost * l.qty} /><Sep />حاشیه: <Money v={l.qty * l.unitPrice - l.discount - f.product.avgCost * l.qty} /></p> : null}
                 </div>
                 <span className="font-bold"><Money v={l.qty * l.unitPrice - l.discount} /></span>
               </li>
@@ -137,7 +137,7 @@ export function OrderDetail({ number }: { number: number }) {
               <li key={p.id} className="flex items-center gap-3 px-3 py-2">
                 <div className={`min-w-0 flex-1 ${p.void ? "line-through text-muted" : ""}`}>
                   <p className="font-bold"><Money v={p.amount} />{p.refund ? " (بازپرداخت)" : ""}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.date(p.date)}</bdi> · {t(`m.${p.method}` as Key)}{p.ref ? <> · پیگیری <bdi dir="ltr">{fmt.digits(p.ref)}</bdi></> : null}{p.note ? ` · ${p.note}` : ""}</p>
+                  <p className="text-sm text-muted"><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}{p.ref ? <><Sep />پیگیری <bdi dir="ltr">{fmt.digits(p.ref)}</bdi></> : null}{p.note ? `<Sep />${p.note}` : ""}</p>
                   {p.void ? <p className="text-sm font-medium text-danger no-underline">باطل شد: {p.void.reason}</p> : null}
                 </div>
                 {!p.void && !p.refund && !cancelled ? <Button size="sm" variant="ghost" onClick={() => setVoidId(p.id)}>{`ابطال ${fmt.dayMonth(p.date)}`}</Button> : null}
@@ -167,10 +167,10 @@ export function OrderDetail({ number }: { number: number }) {
       <Section title="یادداشت و سابقه">
         {order.notes ? <p className="mb-2 rounded-lg bg-panel p-3 text-sm">{order.notes}</p> : null}
         <ol className="space-y-1 text-sm text-muted">
-          <li className="flex items-center gap-2"><Icon name="check" size={16} />ثبت · <bdi>{fmt.date(order.date)}</bdi></li>
-          {order.deliveredAt ? <li className="flex items-center gap-2"><Icon name="check" size={16} />تحویل · <bdi>{fmt.date(order.deliveredAt)}</bdi></li> : null}
-          {order.returns.map((r, i) => <li key={i} className="flex items-center gap-2"><Icon name="undo" size={16} />مرجوعی · <bdi>{fmt.date(r.date)}</bdi></li>)}
-          {cancelled ? <li className="flex items-center gap-2"><Icon name="x" size={16} />لغو · {order.cancelReason}</li> : null}
+          <li className="flex items-center gap-2"><Icon name="check" size={16} />ثبت<Sep /><bdi>{fmt.date(order.date)}</bdi></li>
+          {order.deliveredAt ? <li className="flex items-center gap-2"><Icon name="check" size={16} />تحویل<Sep /><bdi>{fmt.date(order.deliveredAt)}</bdi></li> : null}
+          {order.returns.map((r, i) => <li key={i} className="flex items-center gap-2"><Icon name="undo" size={16} />مرجوعی<Sep /><bdi>{fmt.date(r.date)}</bdi></li>)}
+          {cancelled ? <li className="flex items-center gap-2"><Icon name="x" size={16} />لغو<Sep />{order.cancelReason}</li> : null}
         </ol>
       </Section>
 

@@ -58,7 +58,7 @@ function PinBody({ req, onClose }: { req: PinRequest; onClose: () => void }) {
         ))}
       </div>
       <p className={`min-h-6 text-center text-sm font-semibold ${wrong || locked ? "text-danger" : "text-muted"}`} role="status">
-        {locked ? `${fmt.id(lock)} ثانیه صبر کنید` : wrong ? `رمز اشتباه است · ${fmt.id(left)} تلاش باقی مانده` : " "}
+        {locked ? `${fmt.id(lock)} ثانیه صبر کنید` : wrong ? `رمز اشتباه است، ${fmt.id(left)} تلاش باقی مانده` : " "}
       </p>
       <div className="mx-auto grid max-w-64 grid-cols-3 gap-2" dir="ltr">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (

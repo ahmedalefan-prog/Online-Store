@@ -98,12 +98,14 @@ Phase 3 — Architecture (design frozen 2026-11-29).
 
 ## Protected contracts
 Changing these needs an ADR and the user's approval, never as part of a bug fix:
-- `docs/protocol.md` + `docs/schemas/` (device ↔ cloud messages)
-- `supabase/migrations/` already applied (schema: add new migrations, never edit old ones)
+- `app/lib/db/migrations/` (append-only; never edit an applied migration)
+- Backup file format (ADR-004) — old backups must stay restorable
 - `hardware/pinout.md` after parts are ordered
 - Screens and flows after the design freeze
 
 ## In progress
+- Phase 3 architecture written (docs/architecture.md, ADR-001…010), PR open; waiting for the owner's approval. Requirements analyst aligning FR-61/65/66/68/69, NFR-03/10/18, SEC-05/06/07, F8, A16 and data-model backup fields with the settled backup decisions (no encryption, share-sheet file).
+- Phase 5 notes from architecture: detail routes → query params; average cost per variant in whole Toman (prototype bug); per-screen queries instead of loading all tables.
 - v5 (2026-11-29): owner said orders were chaotic and the search/filter-chip bar on every page should be collapsible → list pattern (collapsed search, one filter sheet, segmented Orders tabs باز/تحویل‌شده/لغوشده, two-line rows, pills only when outstanding). Open question: a delivered-but-unpaid order appears in both باز and تحویل‌شده.
 - Label printer recommendation written (`hardware/label-printer.md`): Xprinter XP-365B USB+Bluetooth (TSPL, bitmap printing), alternative XP-P323B (battery). Waiting on: do power cuts happen often in the shop? Bench test before writing printer code.
 - Fix loops so far: 1 (middle-dot separator read as Persian zero, found by orchestrator review).

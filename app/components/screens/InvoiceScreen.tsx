@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { isNative } from "@/lib/native/platform";
+import { elementsToPng, shareFiles } from "@/lib/native/share";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
@@ -19,6 +21,7 @@ export function InvoiceScreen({ number }: { number: number }) {
   const state = q.get("state");
   const data = useData();
   const [share, setShare] = useState(state === "share-open");
+  const [sharing, setSharing] = useState(false);
   const order = data.orders.find((o) => o.number === number);
   if (!order) return <Screen header={<DetailHeader title={tr("فاکتور")} backHref="/orders" />}><Empty text={tr("این سفارش پیدا نشد")} action={<Button href="/orders">{tr("بازگشت به سفارش‌ها")}</Button>} /></Screen>;
 
@@ -42,17 +45,36 @@ export function InvoiceScreen({ number }: { number: number }) {
   const th = "px-1 py-1.5 text-start font-semibold";
   const td = "px-1 py-1.5 align-top";
 
+  async function shareInvoice() {
+    if (!isNative()) { setShare(true); return; }
+    setSharing(true);
+    try {
+      const pagesEls = Array.from(document.querySelectorAll<HTMLElement>("[data-invoice-page]"));
+      let ok: boolean;
+      try {
+        const png = await elementsToPng(pagesEls);
+        ok = await shareFiles(png.map((c, i) => ({ name: `invoice-${order!.number}${png.length > 1 ? `-${i + 1}` : ""}.png`, content: c, mime: "image/png", base64: true })), tr("فاکتور {n}", { n: fmt.id(order!.number) }));
+      } catch {
+        // Image rendering failed: share the invoice as an HTML file instead.
+        const html = `<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><body>${pagesEls.map((e) => e.outerHTML).join("")}</body></html>`;
+        ok = await shareFiles([{ name: `invoice-${order!.number}.html`, content: html, mime: "text/html" }]);
+      }
+      if (ok) toast(tr("فاکتور آماده شد؛ ارسال با خود شماست"));
+    } finally {
+      setSharing(false);
+    }
+  }
   const channel = (name: string) => { setShare(false); toast(tr("فاکتور برای «{name}» آماده شد؛ برنامه چیزی را خودکار نمی‌فرستد", { name: tr(name) })); };
 
   return (
     <Screen
       header={<DetailHeader title={tr("فاکتور {n}", { n: fmt.id(order.number) })} backHref={`/orders/${order.number}`} />}
-      bar={<div className="grid grid-cols-[1fr_auto] gap-2"><Button size="lg" icon="share" onClick={() => setShare(true)}>{tr("ارسال فاکتور {n}", { n: fmt.id(order.number) })}</Button><Button size="lg" variant="secondary" icon="file" onClick={() => toast(tr("PDF فاکتور ذخیره شد"))}>{tr("ذخیره PDF")}</Button></div>}
+      bar={<div className="grid grid-cols-[1fr_auto] gap-2"><Button size="lg" icon="share" loading={sharing} onClick={() => void shareInvoice()}>{tr("ارسال فاکتور {n}", { n: fmt.id(order.number) })}</Button><Button size="lg" variant="secondary" icon="file" onClick={() => (isNative() ? void shareInvoice() : toast(tr("PDF فاکتور ذخیره شد")))}>{tr("ذخیره PDF")}</Button></div>}
       barHeight="6.5rem"
     >
       <div className="space-y-4 bg-line px-3 py-4">
         {pages.map((rows, pi) => (
-          <article key={pi} className="mx-auto w-full rounded-sm border border-line bg-white p-4 text-[12px] leading-6 shadow-sm" aria-label={`صفحهٔ ${f.id(pi + 1)} از ${f.id(pages.length)}`}>
+          <article key={pi} data-invoice-page className="mx-auto w-full rounded-sm border border-line bg-white p-4 text-[12px] leading-6 shadow-sm" aria-label={`صفحهٔ ${f.id(pi + 1)} از ${f.id(pages.length)}`}>
             {pi === 0 ? (
               <header className="mb-3 flex items-start gap-3 border-b border-line pb-3">
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-soft text-base font-semibold text-muted" aria-hidden="true">ی</span>

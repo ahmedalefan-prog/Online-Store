@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Visual direction D (docs/visual-direction-options.md, section D): airy light surfaces, big centred figures,
+/* Visual direction D (docs/visual-direction-options.md, section D), softened in v4 after owner feedback (glare): warm off-white page #edece8, cards #f8f7f4, ink #1c1c1e, desaturated large fills. Airy light surfaces, big centred figures,
    colour with a job. Orange = needs action, green = money in or paid, blue = orders and neutral info,
    red = critical only, ink = everything else. Glass is for chrome only (header, tab bar, create button,
    sheets, sticky action bars, demo banner); content cards that carry numbers stay solid. */
@@ -9,44 +9,44 @@
 
   /* Nothing from the library defaults ships: only the tokens below exist. */
   --color-*: initial;
-  --color-white: #ffffff;
+  --color-white: #fbfaf7;
   --color-black: #000000;
-  --color-surface: #f4f4f5;      /* page */
-  --color-panel: #ffffff;        /* card / input surface */
-  --color-ink: #0f0f0f;
-  --color-muted: #65686c;        /* 5.5:1 on white */
-  --color-muted-strong: #484b50; /* labels that sit on glass */
-  --color-line: #e4e5e8;
-  --color-soft: #eeeef0;         /* hover and neutral fills */
+  --color-surface: #edece8;      /* page: warm off-white, never pure white */
+  --color-panel: #f8f7f4;        /* card / input surface: one step lighter than the page */
+  --color-ink: #1c1c1e;          /* 14.4:1 on the page */
+  --color-muted: #5e6064;        /* 5.3:1 on the page, 5.9:1 on a card */
+  --color-muted-strong: #43464a; /* labels that sit on glass: 8:1 */
+  --color-line: #d6d5d0;
+  --color-soft: #e4e3de;         /* hover and neutral fills */
   --color-edge: transparent;     /* card outline: none in light, 1 px line in dark */
 
-  --color-accent: #0f0f0f;       /* primary button, active tab, selected chip: ink */
-  --color-accent-ink: #ffffff;
-  --color-accent-hover: #2a2a2d;
-  --color-accent-press: #3d3d41;
-  --color-accent-soft: #e9e9ec;
-  --color-on-fill: #ffffff;      /* icon on a solid colour badge */
+  --color-accent: #1c1c1e;       /* primary button, active tab, selected chip: ink */
+  --color-accent-ink: #f8f7f4;
+  --color-accent-hover: #34343a;
+  --color-accent-press: #4a4a50;
+  --color-accent-soft: #e0dfda;
+  --color-on-fill: #faf9f6;      /* icon on a solid colour badge */
 
-  --color-orange: #e5501a;
-  --color-orange-strip: #ff7141;
-  --color-orange-text: #b8420f;  /* 5.5:1 on white */
-  --color-orange-soft: #ffeee7;
-  --color-green: #0b8a62;
-  --color-green-strip: #21ce99;
-  --color-green-text: #0b7d5a;
-  --color-green-line: #12a87a;
-  --color-green-soft: #e3f8f1;
-  --color-green-area: rgb(33 206 153 / 0.14);
-  --color-blue: #3b5fe8;
-  --color-blue-text: #2f54d6;
-  --color-blue-soft: #e8edff;
-  --color-danger: #b42318;
-  --color-danger-soft: #fdeceb;
+  --color-orange: #d4572b;        /* icon discs: calmer than the old #e5501a */
+  --color-orange-strip: #f08a63;
+  --color-orange-text: #ad3e0e;  /* 5.1:1 on the page */
+  --color-orange-soft: #f8e4d9;
+  --color-green: #14805c;
+  --color-green-strip: #46bf9b;
+  --color-green-text: #08694b;
+  --color-green-line: #1c9672;
+  --color-green-soft: #d9eee4;
+  --color-green-area: rgb(28 150 114 / 0.12);
+  --color-blue: #4560d4;
+  --color-blue-text: #2c4fc9;
+  --color-blue-soft: #e0e5f6;
+  --color-danger: #a82116;
+  --color-danger-soft: #f6dfda;
   /* Legacy names kept so older screens inherit the meaning: warn is the orange "needs action" family. */
-  --color-warn: #b8420f;
-  --color-warn-soft: #ffeee7;
-  --color-ok: #0b7d5a;
-  --color-ok-soft: #e3f8f1;
+  --color-warn: #ad3e0e;
+  --color-warn-soft: #f8e4d9;
+  --color-ok: #08694b;
+  --color-ok-soft: #d9eee4;
 
   /* Type scale (5 steps) and weights (400 body, 600 labels, 500 big figures only). */
   --text-*: initial;
@@ -75,8 +75,8 @@
   --radius-full: 55px;
 
   --shadow-*: initial;
-  --shadow-card: 0 2px 14px rgb(15 15 15 / 0.08);
-  --shadow-float: 0 4px 14px rgb(15 15 15 / 0.18);
+  --shadow-card: 0 1px 2px rgb(60 50 30 / 0.06), 0 2px 12px rgb(60 50 30 / 0.07);
+  --shadow-float: 0 4px 14px rgb(40 34 20 / 0.2);
 }
 
 /* Dark tokens (docs section D): no shadows, 1 px borders; icons on solid fills turn ink. */
@@ -127,11 +127,11 @@
   html {
     color-scheme: light; /* explicit, so the WebView never auto-darkens; dark is our own token set below */
     -webkit-tap-highlight-color: transparent;
-    --glass-bg: rgb(255 255 255 / 0.68);
-    --glass-bg-strong: rgb(255 255 255 / 0.86);
-    --glass-border: rgb(255 255 255 / 0.55);
-    --glass-solid: #ffffff;
-    --glass-edge: 0 0 0 0.5px rgb(15 15 15 / 0.1);
+    --glass-bg: rgb(248 247 244 / 0.72);
+    --glass-bg-strong: rgb(248 247 244 / 0.9);
+    --glass-border: rgb(255 255 255 / 0.4);
+    --glass-solid: #f8f7f4;
+    --glass-edge: 0 0 0 0.5px rgb(40 34 20 / 0.12);
     --scrim: rgb(0 0 0 / 0.38);
     --inset-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
     --inset-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));

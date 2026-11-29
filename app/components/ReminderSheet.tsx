@@ -2,6 +2,8 @@
 import { Sheet } from "@/components/Sheet";
 import { Button, Notice } from "@/components/ui";
 import { useActions } from "@/lib/data/store";
+import { isNative } from "@/lib/native/platform";
+import { shareText } from "@/lib/native/share";
 import { useSession } from "@/lib/session";
 import type { Customer } from "@/lib/types";
 
@@ -16,7 +18,15 @@ export function ReminderSheet({ customer, row, onClose, noWhatsapp }: { customer
   return (
     <Sheet open onClose={onClose} title={tr("یادآوری واتساپ")}
       footer={
-        <Button full size="lg" icon="chat" onClick={() => {
+        <Button full size="lg" icon="chat" onClick={async () => {
+          if (isNative()) {
+            // Real Android share sheet: the owner picks WhatsApp (or anything else) and presses send.
+            if (!(await shareText(text, tr("یادآوری واتساپ")))) { onClose(); return; }
+            actions.markReminder(customer.id);
+            toast(tr("پیام آماده شد؛ ارسال با خود شماست"));
+            onClose();
+            return;
+          }
           actions.markReminder(customer.id);
           toast(noWhatsapp ? tr("متن کپی شد؛ از منوی اشتراک‌گذاری بفرستید") : tr("پیام آماده شد؛ ارسال با خود شماست"));
           onClose();

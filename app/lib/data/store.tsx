@@ -4,12 +4,13 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import { CUSTOMERS, SUPPLIERS } from "../fixtures/customers";
 import { EXPENSES } from "../fixtures/expenses";
+import { PURCHASES } from "../fixtures/purchases";
 import { NEXT_ORDER_NUMBER, ORDERS } from "../fixtures/orders";
 import { CATEGORIES, PRODUCTS } from "../fixtures/products";
 import { DAY, SHOP } from "../fixtures/shop";
 import { TODAY } from "../jalali";
 import type {
-  Category, ClosedDay, Customer, Expense, Installment, Method, Order, OrderLine, Payment, Product, PurchaseLine, ReturnRecord, Source, Variant,
+  AdjustReason, Category, ClosedDay, Customer, Expense, Installment, Method, Movement, Order, OrderLine, Payment, Product, Purchase, PurchaseLine, ReturnRecord, Source, Supplier, Variant,
 } from "../types";
 import { allocate, orderTotals } from "./orders";
 
@@ -34,6 +35,12 @@ type State = {
   lastBackup: string;
   dayClosedAt: string | null;
   lastPurchase: PurchaseLine[];
+  categories: Category[];
+  suppliers: Supplier[];
+  purchases: Purchase[];
+  /** Stock adjustments entered by the owner (the other movements are derived from orders and purchases). */
+  adjustments: Movement[];
+  nextPurchase: number;
 };
 
 const initial = (): State => ({
@@ -46,6 +53,11 @@ const initial = (): State => ({
   lastBackup: SHOP.lastBackup,
   dayClosedAt: null,
   lastPurchase: [],
+  categories: CATEGORIES.map((c) => ({ ...c, sizes: [...c.sizes] })),
+  suppliers: SUPPLIERS.map((x) => ({ ...x })),
+  purchases: PURCHASES.map((x) => ({ ...x })),
+  adjustments: [],
+  nextPurchase: 5,
 });
 
 function mapVariants(products: Product[], fn: (v: Variant) => Variant | null): Product[] {
@@ -226,8 +238,10 @@ const actions = {
       archiveProduct(id: string, archived: boolean) {
         setS((st) => ({ ...st, products: st.products.map((p) => (p.id === id ? { ...p, archived } : p)) }));
       },
-      receivePurchase(lines: PurchaseLine[], extra: number) {
+      receivePurchase(lines: PurchaseLine[], extra: number, meta?: { supplierId: string; method: Method; extraNote?: string }): string {
+        let purchaseId = "";
         setS((st) => {
+          purchaseId = `pu-${String(st.nextPurchase).padStart(3, "0")}`;
           const totalBase = lines.reduce((a, l) => a + l.qty * l.unitCost, 0) || 1;
           const byProduct = new Map<string, { qty: number; cost: number }>();
           for (const l of lines) {
@@ -243,8 +257,28 @@ const actions = {
             const avg = Math.round((Math.max(0, before) * p.avgCost + add.cost) / (Math.max(0, before) + add.qty) / 10_000) * 10_000;
             return { ...p, avgCost: avg };
           });
-          return { ...st, products, lastPurchase: lines };
+          const purchase: Purchase | null = meta ? { id: purchaseId, supplierId: meta.supplierId, date: TODAY, lines, extra, extraNote: meta.extraNote, method: meta.method } : null;
+          return { ...st, products, lastPurchase: lines, nextPurchase: st.nextPurchase + 1, purchases: purchase ? [purchase, ...st.purchases] : st.purchases };
         });
+        return purchaseId;
+      },
+      saveCategory(c: Category) {
+        setS((st) => ({ ...st, categories: st.categories.some((x) => x.id === c.id) ? st.categories.map((x) => (x.id === c.id ? c : x)) : [...st.categories, c] }));
+      },
+      saveSupplier(sup: Supplier) {
+        setS((st) => ({ ...st, suppliers: st.suppliers.some((x) => x.id === sup.id) ? st.suppliers.map((x) => (x.id === sup.id ? sup : x)) : [sup, ...st.suppliers] }));
+      },
+      /** Counted quantity or +/- change with a required reason. `delta` is the change of on-hand stock. */
+      adjustStock(variantId: string, delta: number, reason: AdjustReason, note?: string) {
+        setS((st) => ({
+          ...st,
+          products: adjust(st.products, [{ variantId, onHand: delta }]),
+          adjustments: [{ id: `adj-${st.adjustments.length + 1}`, date: TODAY, variantId, type: "adjust", qty: delta, refType: "adjustment", refId: st.adjustments.length + 1, reason: note ? `${reason}|${note}` : reason }, ...st.adjustments],
+        }));
+      },
+      /** Excel import (mock): adds the valid rows as products with their variants. */
+      importProducts(items: Product[]) {
+        setS((st) => ({ ...st, products: [...items, ...st.products] }));
       },
       addExpense(e: Omit<Expense, "id">) {
         setS((st) => ({ ...st, expenses: [{ ...e, id: `e-${st.expenses.length + 1}-${e.amount}` }, ...st.expenses] }));
@@ -265,7 +299,9 @@ export type Actions = typeof actions;
 export function DataProvider({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
+/** Plain copy of everything in the store, for the backup file. */
+export const snapshotData = (): State => JSON.parse(JSON.stringify(state)) as State;
 export const useData = () => useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 export const useActions = () => actions;
-export const useCategories = (): Category[] => CATEGORIES;
-export const useSuppliers = () => SUPPLIERS;
+export const useCategories = (): Category[] => useData().categories;
+export const useSuppliers = (): Supplier[] => useData().suppliers;

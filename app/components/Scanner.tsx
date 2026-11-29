@@ -4,11 +4,25 @@ import { SCAN_CHIPS } from "@/lib/fixtures/shop";
 import { Icon } from "./Icon";
 import { Button, Chip } from "./ui";
 import { useSession } from "@/lib/session";
+import { useNativeScan } from "./ScanButton";
 
-/** Mock scanner: the camera is never opened. Chips "scan" fixture barcodes. */
+/** Android app: opens the real camera (lib/native/scanner.ts). Web: mock scanner, the camera is never opened and chips "scan" fixture barcodes. */
 export function Scanner({ onScan, onManual, denied, onAllow, compact }: { onScan: (code: string) => void; onManual: () => void; denied?: boolean; onAllow?: () => void; compact?: boolean }) {
   const { tr } = useSession();
   const [torch, setTorch] = useState(false);
+  const { native, scan, deniedSheet } = useNativeScan(onScan);
+  if (native) {
+    return (
+      <div className="space-y-2">
+        <div className="flex flex-col items-center gap-3 rounded-xl bg-[#1b1b1d] p-4 text-white">
+          <Icon name="barcode" size={32} />
+          <Button full size={compact ? "md" : "lg"} icon="camera" onClick={() => void scan()}>{tr("اسکن با دوربین")}</Button>
+          <button type="button" onClick={onManual} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-white/15 px-4 text-sm font-semibold text-white active:bg-white/30"><Icon name="search" size={18} />{tr("جستجوی دستی")}</button>
+        </div>
+        {deniedSheet}
+      </div>
+    );
+  }
   if (denied) {
     return (
       <div className="space-y-3 card p-4">

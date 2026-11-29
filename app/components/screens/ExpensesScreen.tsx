@@ -48,7 +48,7 @@ export function ExpensesScreen() {
   }
 
   return (
-    <Screen header={<DetailHeader title={t("more.expenses")} backHref="/more" />} bar={<Button full size="lg" icon="plus" onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} barHeight="6.5rem">
+    <Screen header={<DetailHeader title={t("more.expenses")} backHref="/more" extra={<Button size="sm" icon="plus" onClick={() => setOpen(true)}>{tr("هزینهٔ جدید")}</Button>} />} bar={<Button full size="lg" icon="plus" onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} barHeight="6.5rem">
       {closed ? <div className="px-4 pt-3"><Notice>{tr("ثبت جدید به فردا اضافه می‌شود؛ حساب امروز بسته شده است.")}</Notice></div> : null}
       <Section>
         <Panel className="px-4 py-4">

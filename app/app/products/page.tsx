@@ -30,7 +30,7 @@ export default function ProductsPage() {
   }, [data.products, filter, cat, text, state]);
 
   return (
-    <Screen header={<TabHeader title={t("nav.products")} />} tab="products" fab>
+    <Screen header={<TabHeader title={t("nav.products")} extra={<Button size="sm" icon="plus" href="/products/new">{tr("افزودن محصول")}</Button>} />} tab="products" fab>
       <div className="px-4 pt-3">
         <label htmlFor="prod-search" className="sr-only">{t("c.search")}</label>
         <div className="relative">

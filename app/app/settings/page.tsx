@@ -4,12 +4,14 @@ import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
 import { Button, Chip, Notice, NumberField, Panel, Row, Section, Segmented, Switch, TextField, Divided, Sep } from "@/components/ui";
-import { useActions, useData } from "@/lib/data/store";
+import { snapshotData, useActions, useData } from "@/lib/data/store";
 import { PRINTERS, SHOP } from "@/lib/fixtures/shop";
 import { diffDays, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
 import { PinSheet } from "@/components/PinSheet";
 import { NewPinFields, pinPairOk } from "@/components/NewPin";
+import { isNative } from "@/lib/native/platform";
+import { shareFile } from "@/lib/native/share";
 import { backupFileName, RestoreSheet, ShareBackupSheet } from "@/components/BackupSheets";
 
 type Phase = "idle" | "running" | "share" | "ok" | "failed" | "cancelled";
@@ -37,8 +39,19 @@ export default function SettingsPage() {
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
-  function runBackup() {
+  async function runBackup() {
     setPhase("running");
+    if (isNative()) {
+      // Real backup: JSON file of the in-memory store, handed to the Android share sheet.
+      try {
+        const json = JSON.stringify({ app: "boutique-yas", version: 1, createdAt: new Date().toISOString(), data: snapshotData() });
+        const ok = await shareFile(backupFileName(TODAY).replace(/\.backup$/, ".json"), json, "application/json", false, tr("ارسال فایل پشتیبان"));
+        if (ok) shared(tr("برنامهٔ انتخابی")); else setPhase("cancelled");
+      } catch {
+        setPhase("failed");
+      }
+      return;
+    }
     timer.current = setTimeout(() => setPhase(state === "backup-failed" ? "failed" : "share"), 1500);
   }
   function shared(target: string) {

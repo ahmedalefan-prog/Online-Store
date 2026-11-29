@@ -1,13 +1,14 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
-import { PinSheet } from "@/components/PinSheet";
+import { PrivacyGate } from "@/components/PrivacyGate";
 import { VariantPicker } from "@/components/Pickers";
+import { ScanButton } from "@/components/ScanButton";
 import { Sheet } from "@/components/Sheet";
-import { DetailHeader, Screen, WorkHeader } from "@/components/Shell";
+import { SupplierSheet } from "@/components/SupplierSheet";
+import { DetailHeader, Screen } from "@/components/Shell";
 import { Button, Chip, KV, Money, NumberField, Panel, Section, Stepper, Tag, TextField, Thumb, Sep } from "@/components/ui";
-import { findVariant, totalStock } from "@/lib/data/products";
+import { findByBarcode, findVariant, totalStock } from "@/lib/data/products";
 import { useActions, useData, useSuppliers } from "@/lib/data/store";
 import { vid } from "@/lib/fixtures/products";
 import { lowVariants } from "@/lib/data/products";
@@ -18,22 +19,12 @@ import type { Method, PurchaseLine } from "@/lib/types";
 type Line = { variantId: string; qty: number; cost: number | null };
 
 export function PurchaseScreen() {
-  const { tr, privacy } = useSession();
-  const [unlocked, setUnlocked] = useState(false);
-  const router = useRouter();
-  if (privacy && !unlocked) {
-    return (
-      <Screen header={<WorkHeader title={tr("دریافت کالا / خرید")} closeHref="/more" />}>
-        <div className="flex flex-col items-center gap-3 px-6 py-20 text-center">
-          <span className="flex size-14 items-center justify-center rounded-full bg-soft text-muted"><Icon name="lock" size={28} /></span>
-          <p className="text-base font-semibold">{tr("برای ثبت خرید، رمز حریم خصوصی لازم است")}</p>
-          <Button variant="secondary" href="/more">{tr("بازگشت")}</Button>
-        </div>
-        <PinSheet open req={{ reason: tr("برای ثبت خرید، رمز حریم خصوصی لازم است"), action: tr("باز کردن خرید"), onSuccess: () => setUnlocked(true), onCancel: () => (window.history.length > 1 ? router.back() : router.push("/more")) }} onClose={() => {}} />
-      </Screen>
-    );
-  }
-  return <Form />;
+  const { tr } = useSession();
+  return (
+    <PrivacyGate title={tr("دریافت کالا / خرید")} closeHref="/more" reason={tr("برای ثبت خرید، رمز حریم خصوصی لازم است")} action={tr("باز کردن خرید")}>
+      <Form />
+    </PrivacyGate>
+  );
 }
 
 function Form() {
@@ -43,7 +34,7 @@ function Form() {
   const data = useData();
   const actions = useActions();
   const suppliers = useSuppliers();
-  const [supplierId, setSupplierId] = useState<string | null>(state === "empty-lines" ? null : "s-001");
+  const [supplierId, setSupplierId] = useState<string | null>(q.get("supplier") ?? (state === "empty-lines" ? null : "s-001"));
   const [lines, setLines] = useState<Line[]>(() => {
     if (q.get("from") === "low") {
       const only = q.get("only");
@@ -61,7 +52,9 @@ function Form() {
   const [tried, setTried] = useState(state === "cost-missing");
   const [pick, setPick] = useState(false);
   const [supOpen, setSupOpen] = useState(false);
+  const [newSup, setNewSup] = useState(false);
   const [done, setDone] = useState<number | null>(state === "success" ? 20 : null);
+  const [doneId, setDoneId] = useState<string | null>(null);
 
   const linesTotal = lines.reduce((s, l) => s + l.qty * (l.cost ?? 0), 0);
   const total = linesTotal + (extra ?? 0);
@@ -74,8 +67,14 @@ function Form() {
     setTried(true);
     if (reason) return;
     const pl: PurchaseLine[] = lines.map((l) => ({ variantId: l.variantId, qty: l.qty, unitCost: l.cost ?? 0 }));
-    actions.receivePurchase(pl, extra ?? 0);
+    const id = actions.receivePurchase(pl, extra ?? 0, { supplierId: supplierId ?? "", method, extraNote: extraNote.trim() || undefined });
+    setDoneId(id);
     setDone(qtyTotal);
+  }
+  function scanAdd(code: string) {
+    const f = findByBarcode(data.products, code);
+    if (!f) { toast(tr("بارکد {code} پیدا نشد", { code: fmt.digits(code) }), "warn"); return; }
+    addVariant(f.variant.id);
   }
   function addVariant(vId: string) {
     setLines((ls) => (ls.some((l) => l.variantId === vId) ? ls.map((l) => (l.variantId === vId ? { ...l, qty: l.qty + 1 } : l)) : [...ls, { variantId: vId, qty: 1, cost: null }]));
@@ -96,7 +95,7 @@ function Form() {
         </button>
       </Section>
 
-      <Section title={tr("کالاها")} action={<Button size="sm" icon="plus" onClick={() => setPick(true)}>{tr("افزودن کالا")}</Button>}>
+      <Section title={tr("کالاها")} action={<div className="flex items-center gap-2"><ScanButton onCode={scanAdd} /><Button size="sm" icon="plus" onClick={() => setPick(true)}>{tr("افزودن کالا")}</Button></div>}>
         {lines.length === 0 ? <p className="rounded-xl border border-dashed border-line bg-panel py-8 text-center text-muted">{tr("هنوز کالایی اضافه نشده")}</p> : (
           <ul className="space-y-2">
             {lines.map((l, i) => {
@@ -155,11 +154,12 @@ function Form() {
         <ul className="divide-y divide-line pt-2">
           {suppliers.map((s) => <li key={s.id}><button type="button" onClick={() => { setSupplierId(s.id); setSupOpen(false); }} className="flex min-h-14 w-full flex-col items-start justify-center py-2 text-start hover:bg-soft"><span className="font-semibold">{s.name}</span><span className="text-sm text-muted">{s.focus}</span></button></li>)}
         </ul>
-        <p className="py-2 text-sm text-muted">{tr("افزودن تأمین‌کنندهٔ جدید در نسخهٔ نهایی ساخته می‌شود.")}</p>
+        <div className="py-3"><Button full variant="secondary" icon="plus" onClick={() => { setSupOpen(false); setNewSup(true); }}>{tr("تأمین‌کنندهٔ جدید")}</Button></div>
       </Sheet>
+      <SupplierSheet open={newSup} onClose={() => setNewSup(false)} onSaved={(x) => setSupplierId(x.id)} />
       <VariantPicker open={pick} onClose={() => setPick(false)} onPick={(_, v) => addVariant(v.id)} />
       <Sheet open={done !== null} onClose={() => setDone(null)} title={tr("خرید ثبت شد؛ موجودی {done} عدد بالا رفت", { done: fmt.id(done ?? 0) })}
-        footer={<div className="flex flex-col gap-2"><Button size="lg" icon="printer" href="/labels?from=purchase">{tr("چاپ برچسب {done} عدد", { done: fmt.id(done ?? 0) })}</Button><Button variant="secondary" onClick={() => { setDone(null); toast(tr("خرید ثبت شد")); }} href="/more">{tr("پایان")}</Button></div>}>
+        footer={<div className="flex flex-col gap-2"><Button size="lg" icon="printer" href="/labels?from=purchase">{tr("چاپ برچسب {done} عدد", { done: fmt.id(done ?? 0) })}</Button>{doneId ? <Button variant="secondary" href={`/purchases/${doneId}`}>{tr("مشاهدهٔ خرید")}</Button> : null}<Button variant="ghost" onClick={() => { setDone(null); toast(tr("خرید ثبت شد")); }} href="/more">{tr("پایان")}</Button></div>}>
         <p className="py-3">{tr("بهای میانگین کالاهای خریداری‌شده به‌روز شد.")}</p>
       </Sheet>
     </Screen>

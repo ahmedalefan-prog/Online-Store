@@ -1,2 +1,2 @@
-import { CustomersPlaceholder } from "@/components/screens/CustomersPlaceholder";
-export default function Page() { return <CustomersPlaceholder />; }
+import { CustomersScreen } from "@/components/screens/CustomersScreen";
+export default function Page() { return <CustomersScreen />; }

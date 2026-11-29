@@ -42,7 +42,36 @@ export type Customer = {
   reminders: string[]; // Solar dates a WhatsApp reminder was prepared
 };
 
-export type Supplier = { id: string; name: string; phone: string; focus: string };
+export type Supplier = { id: string; name: string; phone: string; focus: string; city?: string; notes?: string };
+
+
+export type PurchaseLine = { variantId: string; qty: number; unitCost: number };
+
+/** A saved purchase (goods received from a supplier). */
+export type Purchase = {
+  id: string;
+  supplierId: string;
+  date: string;
+  lines: PurchaseLine[];
+  extra: number;
+  extraNote?: string;
+  method: Method;
+};
+
+export type MovementType = "purchase" | "sale" | "reserve" | "release" | "return_in" | "adjust";
+/** One stock movement of one variant. `qty` is signed: the change of on-hand stock, or of reserved stock for reserve/release. */
+export type Movement = {
+  id: string;
+  date: string;
+  variantId: string;
+  type: MovementType;
+  qty: number;
+  refType: "order" | "purchase" | "adjustment";
+  refId: string | number;
+  unitCost?: number;
+  reason?: string;
+};
+export type AdjustReason = "count" | "damage" | "gift" | "lost";
 
 export type OrderLine = {
   variantId: string;
@@ -94,5 +123,3 @@ export type Order = {
 export type Expense = { id: string; date: string; category: string; amount: number; method: Method; note: string; void?: string };
 
 export type ClosedDay = { date: string; expected: number; counted: number; note?: string };
-
-export type PurchaseLine = { variantId: string; qty: number; unitCost: number };

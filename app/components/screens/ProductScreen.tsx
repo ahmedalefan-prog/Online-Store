@@ -3,11 +3,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
+import { ScanButton } from "@/components/ScanButton";
+import { AdjustSheet } from "@/components/AdjustSheet";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
 import { Button, Chip, Digits, Empty, Field, KV, Money, Notice, NumberField, Panel, Section, TextField, Sep } from "@/components/ui";
 import { available, isLow, isOut } from "@/lib/data/products";
 import { useActions, useCategories, useData } from "@/lib/data/store";
+import { ean13 } from "@/lib/fixtures/ean";
 import { vid } from "@/lib/fixtures/products";
 import { useQ, useSession } from "@/lib/session";
 import type { Product, Variant } from "@/lib/types";
@@ -35,8 +38,8 @@ function Editor({ source }: { source: Product | null }) {
   const [draft, setDraft] = useState<Product>(() => source ?? { id: nextId, name: "", categoryId: "", price: 0, avgCost: 0, colors: [], sizes: [], defaultThreshold: 2, variants: [] });
   const [dirty, setDirty] = useState(false);
   const [tried, setTried] = useState(state === "invalid");
-  const [sheetVid, setSheetVid] = useState<string | null>(() => (state === "variant-sheet" || state === "dup-barcode" ? source?.variants[0]?.id ?? null : null));
-  const [adjust, setAdjust] = useState(false);
+  const [sheetVid, setSheetVid] = useState<string | null>(() => (state === "variant-sheet" || state === "dup-barcode" || q.get("sheet") === "adjust" ? source?.variants[0]?.id ?? null : null));
+  const [adjust, setAdjust] = useState(q.get("sheet") === "adjust");
   const [addOpen, setAddOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [colorsText, setColorsText] = useState("");
@@ -60,7 +63,7 @@ function Editor({ source }: { source: Product | null }) {
     let k = 0;
     for (const color of colorList) for (const size of pickedSizes) {
       k++;
-      variants.push({ id: vid(draft.id, size, color), productId: draft.id, size, color, barcode: k === 1 && barcode ? barcode : `2000009${draft.id.slice(-2)}${String(k).padStart(3, "0")}3`, onHand: 0, reserved: 0, threshold: draft.defaultThreshold });
+      variants.push({ id: vid(draft.id, size, color), productId: draft.id, size, color, barcode: k === 1 && barcode ? barcode : ean13(`2000009${draft.id.slice(-2)}${String(k).padStart(3, "0")}`), onHand: 0, reserved: 0, threshold: draft.defaultThreshold });
     }
     setDraft((d) => ({ ...d, colors: colorList, sizes: pickedSizes, variants }));
     setDirty(true);
@@ -85,7 +88,7 @@ function Editor({ source }: { source: Product | null }) {
     const add: Variant[] = [];
     for (const c of colors) for (const s of sizes) {
       const id = vid(draft.id, s, c);
-      if (!have.has(id)) add.push({ id, productId: draft.id, size: s, color: c, barcode: `2000009${draft.id.slice(-2)}${String(draft.variants.length + add.length + 1).padStart(3, "0")}5`, onHand: 0, reserved: 0, threshold: draft.defaultThreshold });
+      if (!have.has(id)) add.push({ id, productId: draft.id, size: s, color: c, barcode: ean13(`2000009${draft.id.slice(-2)}${String(draft.variants.length + add.length + 1).padStart(3, "0")}`), onHand: 0, reserved: 0, threshold: draft.defaultThreshold });
     }
     const order = cat?.sizes ?? sizes;
     setDraft((d) => ({ ...d, colors, sizes: [...sizes].sort((a, b) => order.indexOf(a) - order.indexOf(b)), variants: [...d.variants, ...add] }));
@@ -108,6 +111,8 @@ function Editor({ source }: { source: Product | null }) {
       {archived ? (
         <div className="px-4 pt-3"><Notice icon="archive" action={<Button size="sm" onClick={() => { actions.archiveProduct(draft.id, false); setDraft({ ...draft, archived: false }); toast(tr("محصول بازگردانی شد")); }}>{tr("بازگردانی")}</Button>}>{tr("این محصول بایگانی شده و فقط‌خواندنی است. چیزی حذف نشده.")}</Notice></div>
       ) : null}
+
+      {creating && q.get("barcode") ? <div className="px-4 pt-3"><Notice icon="barcode">{tr("بارکد اسکن‌شده")} <Digits v={q.get("barcode") ?? ""} className="font-semibold" /> {tr("برای اولین تنوع این محصول ثبت می‌شود.")}</Notice></div> : null}
 
       <Section title={tr("عکس‌ها")}>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
@@ -142,10 +147,10 @@ function Editor({ source }: { source: Product | null }) {
                 {cat.sizes.map((s) => <Chip key={s} selected={pickedSizes.includes(s)} onClick={() => setPickedSizes(pickedSizes.includes(s) ? pickedSizes.filter((x) => x !== s) : [...pickedSizes, s])}>{fmt.id(s)}</Chip>)}
               </div>
               <TextField label={tr("رنگ‌ها (با ویرگول جدا کنید)")} value={colorsText} onChange={setColorsText} placeholder={tr("مثلاً: مشکی، کرمی")} />
-              {q.get("barcode") ? <TextField label={tr("بارکد اولین تنوع")} value={barcode} onChange={setBarcode} dir="ltr" /> : null}
               <Button variant="secondary" disabled={gridCount === 0} onClick={generate}>{gridCount ? tr("ساخت {gridCount} تنوع", { gridCount: fmt.id(gridCount) }) : tr("سایز و رنگ را وارد کنید")}</Button>
             </>
           ) : <p className="text-sm text-muted">{tr("ابتدا دسته را انتخاب کنید تا سایزها نمایش داده شوند.")}</p>}
+          <TextField label={tr("بارکد اولین تنوع (اختیاری)")} value={barcode} onChange={(v) => setBarcode(v.replace(/\D/g, ""))} dir="ltr" inputMode="numeric" hint={tr("اگر خالی بماند، بارکد خودکار ساخته می‌شود.")} />
         </Section>
       ) : null}
 
@@ -201,7 +206,7 @@ function Editor({ source }: { source: Product | null }) {
       <Sheet open={!!sheetV} onClose={() => setSheetVid(null)} title={sheetV ? tr("{size}، {color}", { size: fmt.id(sheetV.size), color: sheetV.color }) : ""}>
         {sheetV ? (
           <div className="space-y-3 pt-2">
-            <Field label={tr("بارکد")} error={barcodeError}>{(p) => <input {...p} dir="ltr" inputMode="numeric" value={dupDemo && !dup ? "2000000030052" : sheetV.barcode} disabled={archived} onChange={(e) => patchVariant(sheetV.id, { barcode: e.target.value.replace(/\D/g, "") })} className={`${p.className} text-start`} />}</Field>
+            <Field label={tr("بارکد")} error={barcodeError}>{(p) => <div className="flex items-center gap-2"><input {...p} dir="ltr" inputMode="numeric" value={dupDemo && !dup ? ean13("200000003005") : sheetV.barcode} disabled={archived} onChange={(e) => patchVariant(sheetV.id, { barcode: e.target.value.replace(/\D/g, "") })} className={`${p.className} text-start`} />{!archived ? <ScanButton onCode={(c) => patchVariant(sheetV.id, { barcode: c.replace(/\D/g, "") })} /> : null}</div>}</Field>
             <NumberField label={tr("قیمت اختصاصی (اختیاری)")} value={sheetV.priceOverride ?? null} onChange={(v) => patchVariant(sheetV.id, { priceOverride: v ?? undefined })} unit placeholder={fmt.num(draft.price)} disabled={archived} />
             <NumberField label={tr("آستانهٔ کمبود")} value={sheetV.threshold} onChange={(v) => patchVariant(sheetV.id, { threshold: v ?? 0 })} disabled={archived} />
             <Panel className="p-3">
@@ -215,7 +220,7 @@ function Editor({ source }: { source: Product | null }) {
           </div>
         ) : null}
       </Sheet>
-      <Sheet open={adjust} onClose={() => setAdjust(false)} title={tr("ثبت شمارش موجودی")}><div className="py-4"><Notice>{tr("این صفحه در نسخهٔ نهایی ساخته می‌شود: تنظیم تعداد شمارش‌شده یا افزودن/کاستن با دلیل (شمارش، خرابی، هدیه، گم‌شدن).")}</Notice></div></Sheet>
+      {!creating && sheetV ? <AdjustSheet open={adjust} onClose={() => setAdjust(false)} product={draft} variantId={sheetV.id} onAdjusted={(id, d) => setDraft((x) => ({ ...x, variants: x.variants.map((v) => (v.id === id ? { ...v, onHand: v.onHand + d } : v)) }))} /> : null}
       <Sheet open={addOpen} onClose={() => setAddOpen(false)} title={tr("افزودن رنگ / سایز")} footer={<Button full size="lg" disabled={!newColor.trim() && !newSize} onClick={addColorSize}>{tr("افزودن تنوع‌ها")}</Button>}>
         <div className="space-y-3 pt-2">
           <TextField label={tr("رنگ جدید")} value={newColor} onChange={setNewColor} />

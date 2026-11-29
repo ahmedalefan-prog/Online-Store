@@ -6,7 +6,7 @@ import { Divided, Row, Section } from "@/components/ui";
 import { dueRows } from "@/lib/data/orders";
 import { lowVariants } from "@/lib/data/products";
 import { useData } from "@/lib/data/store";
-import { CUSTOMER_COUNT, SHOP } from "@/lib/fixtures/shop";
+import { SHOP } from "@/lib/fixtures/shop";
 import { diffDays, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
 
@@ -22,7 +22,7 @@ export default function MorePage() {
     <Screen header={<TabHeader title={t("more.title")} />} tab="more">
       <Section title={t("more.sales")}>
         <Divided>
-          <Row href="/customers" icon="user" end={<bdi>{fmt.id(CUSTOMER_COUNT)}</bdi>}>{t("more.customers")}</Row>
+          <Row href="/customers" icon="user" end={<bdi>{fmt.id(data.customers.length)}</bdi>}>{t("more.customers")}</Row>
           <Row href="/debts" icon="coins" end={tr("{due} قسط", { due: fmt.id(due) })}>{t("more.debts")}</Row>
         </Divided>
       </Section>

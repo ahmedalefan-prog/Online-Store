@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "نمونهٔ آزمایشی سیستم مدیریت فروشگاه پوشاک",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f4f4f5" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" }] };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: [{ media: "(prefers-color-scheme: light)", color: "#edece8" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f0f" }] };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

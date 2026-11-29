@@ -10,8 +10,12 @@
     "check:i18n": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
+    "@capacitor-mlkit/barcode-scanning": "^8.2.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3",
+    "html-to-image": "^1.11.13",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"

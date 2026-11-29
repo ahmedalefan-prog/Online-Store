@@ -1,2 +1,2 @@
-import { SuppliersPlaceholder } from "@/components/screens/SuppliersPlaceholder";
-export default function Page() { return <SuppliersPlaceholder />; }
+import { SuppliersScreen } from "@/components/screens/SuppliersScreen";
+export default function Page() { return <SuppliersScreen />; }

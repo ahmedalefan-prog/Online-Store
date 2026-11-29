@@ -1,4 +1,5 @@
 import type { Category, Product, Variant } from "../types";
+import { ean13 } from "./ean";
 
 export const CATEGORIES: Category[] = [
   { id: "cat-manto", name: "مانتو", system: "letters", sizes: ["S", "M", "L", "XL"] },
@@ -64,11 +65,11 @@ const P001: Record<string, [number, number][]> = {
   "سرمه‌ای": [[1, 0], [3, 0], [4, 0], [2, 0]],
 };
 const BARCODES: Record<string, string> = {
-  [vid("p-001", "S", "مشکی")]: "2000000010017",
-  [vid("p-001", "M", "مشکی")]: "2000000010024",
-  [vid("p-001", "L", "مشکی")]: "2000000010031",
-  [vid("p-003", "40", "آبی روشن")]: "2000000030052",
-  [vid("p-007", "فری‌سایز", "قرمز")]: "2000000070011",
+  [vid("p-001", "S", "مشکی")]: ean13("200000001001"),
+  [vid("p-001", "M", "مشکی")]: ean13("200000001002"),
+  [vid("p-001", "L", "مشکی")]: ean13("200000001003"),
+  [vid("p-003", "40", "آبی روشن")]: ean13("200000003005"),
+  [vid("p-007", "فری‌سایز", "قرمز")]: ean13("200000007001"),
 };
 
 function build(row: Row, pn: number): Product {
@@ -99,7 +100,7 @@ function build(row: Row, pn: number): Product {
         productId: id,
         size,
         color,
-        barcode: BARCODES[key] ?? `2000009${String(pn).padStart(2, "0")}${String(vi).padStart(3, "0")}3`,
+        barcode: BARCODES[key] ?? ean13(`2000009${String(pn).padStart(2, "0")}${String(vi).padStart(3, "0")}`),
         onHand,
         reserved,
         threshold,
@@ -110,4 +111,4 @@ function build(row: Row, pn: number): Product {
 }
 
 export const PRODUCTS: Product[] = SPEC.map((r, i) => build(r, i + 1));
-export const UNKNOWN_BARCODE = "2000000099999";
+export const UNKNOWN_BARCODE = ean13("200000009999");

@@ -1,5 +1,7 @@
 // Shop profile and the fixed headline numbers. Home and Close-the-day use the same constants on purpose
 // (docs/screens.md section 4.1 and 4.8), so the two screens always agree.
+import { ean13 } from "./ean";
+
 export const SHOP = {
   name: "بوتیک یاس",
   phone: "021-88001234",
@@ -54,11 +56,11 @@ export const DAY = {
 };
 
 export const SCAN_CHIPS = [
-  { code: "2000000010017", label: "مانتو کتان مشکی S" },
-  { code: "2000000010024", label: "مانتو کتان مشکی M" },
-  { code: "2000000030052", label: "شلوار جین ۴۰" },
-  { code: "2000000070011", label: "شال ابریشمی قرمز" },
-  { code: "2000000099999", label: "بارکد ناشناخته" },
+  { code: ean13("200000001001"), label: "مانتو کتان مشکی S" },
+  { code: ean13("200000001002"), label: "مانتو کتان مشکی M" },
+  { code: ean13("200000003005"), label: "شلوار جین ۴۰" },
+  { code: ean13("200000007001"), label: "شال ابریشمی قرمز" },
+  { code: ean13("200000009999"), label: "بارکد ناشناخته" },
 ];
 
 export const PRINTERS = ["Xprinter XP-365B", "Gprinter GP-1524D"];

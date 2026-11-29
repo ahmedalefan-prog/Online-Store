@@ -7,7 +7,20 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 1 (problem, goal and store type).
+Phase 1 — Discovery, round 2 (users, roles, language and locale).
+
+## Discovery answers
+**Round 1 (2026-11-29):**
+- Owner: the user's own business.
+- Product type: **store management** (back office), not a customer-facing shop.
+- Sells women's clothing and accessories.
+- Payment: in store, by card, or by transfer.
+- Orders arrive today via WhatsApp or Telegram.
+- **The store is in Iran** — language, currency, calendar and payment methods must fit Iran (user's note).
+- Success measure: not answered yet (ask again).
+
+## Risks noted during discovery
+- Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.
 
 ## Approvals
 | Gate | Date | Link |

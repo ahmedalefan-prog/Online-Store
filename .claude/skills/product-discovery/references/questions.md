@@ -11,7 +11,8 @@ Pick what the request has not already answered. Always propose a default.
 - Who opens the app daily? Weekly? Never but receives reports?
 - Roles and what each must NOT see (prices, profits, other branches, settings).
 - Where are they: shop counter, warehouse, field, office, home? Phone, tablet, laptop?
-- Arabic only, or also English/Kurdish/Persian?
+- Arabic only, or also English/Kurdish/Persian? Per user or per device?
+- Locale: currency unit (e.g. Toman vs Rial), calendar (Gregorian / Solar Hijri / Hijri), digit style (Latin / Arabic-Indic / Persian), local payment methods (POS, card-to-card, wallets).
 
 ## Scope
 - The three things it must do on day one.

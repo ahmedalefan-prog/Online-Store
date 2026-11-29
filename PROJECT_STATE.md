@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file shared via share sheet, app-open lock, forgot-PIN, first-run setup, full Arabic UI, invoice fix). Three visual directions sent (A ویترین, B دفتر کل, C میز کار; designer recommends B). Owner picked D + glass. Applied to the whole prototype (v3): D tokens light/dark with a Light/Dark/System setting, glass on chrome only, Home sales chart, Home create pill hidden until the action row scrolls away. Owner feedback on v3 (2026-11-29): light mode too glaring; add-product not discoverable and placeholder pages unacceptable; barcode scanning must really work. v4 built: warm light tokens (contrast ≥ 4.5:1 measured), all 9 placeholder screens real (no placeholders left), visible add buttons, real camera scanning (bundled ML Kit, offline) and real share sheet (reminder text, invoice as PNG, backup JSON). Still simulated: Bluetooth printing; restore-from-file. docs/screens.md still lists some screens as P2 — update at freeze. Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
+Phase 3 — Architecture (design frozen 2026-11-29).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -71,7 +71,7 @@ Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file 
 ## Approvals
 | Gate | Date | Link |
 |---|---|---|
-| Concept & prototype (design freeze) | | |
+| Concept & prototype (design freeze) | 2026-11-29 | PR #1 https://github.com/ahmedalefan-prog/Online-Store/pull/1 (prototype v5) |
 | Architecture & parts | | |
 | Visual direction | | |
 | Release | | |
@@ -91,6 +91,9 @@ Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file 
 | 2026-11-29 | No undo for "delivered"; correct via a return | Owner accepted | A11 |
 | 2026-11-29 | Visual direction **D (Cooin-style, "ویترین روشن")** approved, with the orchestrator's three list-density rules | Owner's choice after seeing A–D | `docs/visual-direction-options.md` section D |
 | 2026-11-29 | **Glass effect added at the owner's request** (overrides the ui-quality "glassmorphism" ban for this project): on chrome only — sticky header, tab bar, "ایجاد" button, sheets/dialogs, sticky action bars. Content cards with numbers stay solid | Owner's request; readability and performance on mid-range Android | concept review |
+| 2026-11-29 | **Design freeze** on prototype v5 (all screens, direction D + glass on chrome, list pattern). Scope/screen/flow changes from now on go through `/change` | Owner: "موافق" | PR #1 |
+| 2026-11-29 | A delivered-but-unpaid order appears in both "باز" and "تحویل‌شده" tabs | Owner: acceptable | v5 review |
+| 2026-11-29 | Label printer: **Xprinter XP-365B, USB + Bluetooth version** (desktop, mains). Power is always available in the shop. Bench test on arrival before printer code is final | Owner: power always on | `hardware/label-printer.md` |
 | 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
 
 ## Protected contracts

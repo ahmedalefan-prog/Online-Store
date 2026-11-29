@@ -1,0 +1,168 @@
+# Requirements — Online Store
+
+Sources: `product-brief.md` (scope, assumptions A1–A22), `sitemap.md` (S01–S33), `user-flows.md` (F1–F9), `data-model.md`.
+Every requirement is testable. "Reference phone" = Android 10+, 4 GB RAM, ~2023 mid-range (A21). "Full data set" = 1,000 products, 6,000 variants, 500 customers, 20,000 orders, 2,000 photos.
+
+## Functional — FR
+
+### Catalogue and stock
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-01 | Categories each have one size system: letters, numbers or free size, with an ordered list of values. | Create "Dresses" (S–XL) and "Shoes" (36–46); a new product in "Shoes" offers only 36–46 in that order. |
+| FR-02 | A product has name, category, sale price, one main photo, optional photo per colour, notes. | Product saved with 1 main + 2 colour photos; the variant of each colour shows its photo, others show the main one. |
+| FR-03 | Variants are created as a size × colour grid; each has stock, reserved, optional price override, barcode, optional threshold. | Grid 4 sizes × 3 colours creates 12 variants in one save; override on one variant changes only that variant's effective price. |
+| FR-04 | The app generates a unique barcode per variant; a manufacturer barcode can replace it. | 12 generated barcodes are unique; entering a barcode already used is rejected with the product it belongs to. |
+| FR-05 | Stock changes only through movements (purchase, sale, reserve, release, return, damaged, adjust, purchase return); each shows in stock history with date and reference. | After 1 purchase, 1 order, 1 delivery, 1 return, S14 lists 5 movements and on-hand equals their sum. |
+| FR-06 | Stock adjustment sets a counted quantity or a +/− change with a required reason. | Adjustment without reason cannot be saved; with reason it appears in S14. |
+| FR-07 | Weighted average cost per variant is recalculated on each purchase line using the formula in `data-model.md`. | on_hand 10 @ 100,000; buy 10 @ 120,000 → avg 110,000. on_hand −2; buy 5 @ 90,000 → avg 90,000. |
+| FR-08 | Low stock: a variant whose available ≤ threshold (variant ?? product ?? category ?? global, default 2) is listed in S16 and counted on Home. | Variant with available 2, default threshold → appears in S16 and Home count within 1 s of the sale that caused it. |
+| FR-09 | Products, customers and suppliers can be archived, never deleted; archived items are hidden from lists and pickers but stay in history and reports. | Archived product absent from S12 default list and from S05 picker; past orders still show it. No delete action exists anywhere. |
+
+### Orders and quick sale
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-10 | Order entry (S05): customer, lines by variant, line discount, invoice discount (amount or %), delivery fee, source, notes. | All fields saved and shown on S06 and the invoice. |
+| FR-11 | Saving an order reserves stock for every line (available decreases, on-hand unchanged). | Variant on_hand 5 → order qty 2 → on_hand 5, available 3. |
+| FR-12 | Order status: `new → delivered`, or `new → cancelled`. Payment status `unpaid / partial / paid` is computed from payments (A1). | Order with total 1,000,000 and payment 400,000 shows "new · partial"; after delivery "delivered · partial". |
+| FR-13 | Marking delivered deducts the reserved stock and records the unit cost snapshot; the sale counts on the delivery date (A2). | After delivery: on_hand 3, reserved 0; sale appears in the delivery day's report, not the order day's. |
+| FR-14 | A `new` order can be edited (reservations adjust) or cancelled (reservations released; payments must first be refunded or turned into customer credit). | Cancel with a 200,000 payment prompts refund/credit; afterwards available is restored. |
+| FR-15 | When a line exceeds available stock, the app shows the available quantity and allows the line only after explicit confirmation. | Available 1, qty 2 → warning "only 1 available"; confirm → saved, available −1, variant in S16. |
+| FR-16 | Unsaved order entry is kept as a draft and offered on reopening S05. | Leave S05 with 2 lines, kill the app, reopen S05 → draft with 2 lines offered. |
+| FR-17 | Quick sale (S08): camera scan adds 1 unit per scan; repeat scan increments; manual search available. | Scanning the same label 3 times → 1 line qty 3. |
+| FR-18 | Quick sale saves with no customer only when paid in full; otherwise a customer is required. | Total 500,000, paid 300,000, no customer → save blocked with "choose a customer for a credit sale". |
+| FR-19 | A quick sale deducts stock at save and counts as a sale at once. | on_hand 5 → quick sale qty 1 → on_hand 4; Home today's sales increases by the net total. |
+| FR-20 | Unknown barcode in a scan offers search by name or creating a product with that barcode. | Scan unknown code → both options shown; "create" pre-fills the barcode. |
+| FR-21 | Order numbers are sequential, unique and never reused, including after cancellation. | Orders 1, 2, 3; cancel 2; next order is 4. |
+| FR-22 | Order source: WhatsApp, Telegram, in-store, Instagram, other; filterable in S04 and reports. | Filter "Telegram" shows only Telegram orders. |
+
+### Payments, customers, installments
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-23 | Payments are recorded only (no online processing): method cash, card or transfer (optional reference), any amount up to the remaining balance; a sale may be split across methods. | Payment of 300,000 cash + 200,000 card on a 500,000 sale → status paid; both appear by method in close the day. |
+| FR-24 | A payment larger than the remaining balance is rejected. | Remaining 100,000, enter 150,000 → blocked with the remaining amount shown. |
+| FR-25 | A payment cannot be deleted; it can be voided with a required reason, and stays visible as voided. | Voided payment shown struck through with reason; balance recalculated. |
+| FR-26 | Customer record: name (required), phone (unique when present, normalised: 09xxxxxxxxx → +989xxxxxxxxx), city, address, notes. | Entering 09121234567 for a second customer when +989121234567 exists offers the existing customer. |
+| FR-27 | Customer detail shows orders, payments, balance owed, store credit and installments. | Balance equals Σ open order balances, verified on a customer with 3 orders. |
+| FR-28 | Installment plan: split the remaining balance into N (1–24) installments with amounts and due dates; default equal monthly amounts starting in 30 days; amounts must sum to the remaining balance. | Remaining 1,200,000, N=3 → 400,000 × 3 due +30/+60/+90 days; changing one amount so the sum ≠ balance blocks save. |
+| FR-29 | Incoming payments are allocated to the oldest unpaid installment first; overpayment of one installment carries to the next. | Installments 400,000 × 3; pay 500,000 → #1 paid, #2 paid 100,000. |
+| FR-30 | Home shows the count and total of installments due today and overdue; S20 lists due today, overdue and next 7 days. | Installment due today appears on Home on that Tehran date at 00:00 and in S20. |
+| FR-31 | WhatsApp reminder: the app opens WhatsApp on the customer's number with a Persian text (name, amount, Solar Hijri due date, shop name) filled in; the owner sends it. The app never sends messages itself. | Tap reminder → WhatsApp chat opens with text; nothing is sent until the owner taps send; REMINDER_LOG gets a row. |
+| FR-32 | If WhatsApp is missing, the reminder text is copied and the share sheet opens; if the customer has no phone, the button is disabled with a hint. | Verified on a phone without WhatsApp and on a customer without phone. |
+
+### Returns and exchanges
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-33 | Return of delivered lines: choose quantities, restock yes/no, refund method or store credit; refund = price paid after the line's share of discounts. | Line 2 × 500,000 with 10% invoice discount; return 1 → refund 450,000. |
+| FR-34 | Exchange: return lines and add replacement variants in one step; the difference is shown as to-pay or to-refund. | Return 450,000, new item 600,000 → "to pay 150,000". |
+| FR-35 | Returned quantity cannot exceed sold minus already returned. | Sold 2, returned 1, try 2 → blocked. |
+| FR-36 | Revenue and cost of goods of a return are reversed on the return date, using the original line's unit cost. | Return on day 2 of a day-1 sale → day 1 report unchanged, day 2 shows the negative. |
+
+### Purchases and expenses
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-37 | Purchase (S23): supplier, lines (variant or inline new product, qty, unit cost), extra costs spread by line value, payment method; save raises on-hand and updates average cost. | 2 lines, extra 100,000 on values 600,000/400,000 → 60,000/40,000 added to line costs. |
+| FR-38 | Purchase lines require unit cost > 0; cost above sale price gives a warning only. | Cost 0 blocked; cost > price warns and saves. |
+| FR-39 | A saved purchase cannot be deleted; a purchase return lowers stock with a reason. | Purchase return of 3 units → on_hand −3, movement "purchase_return". |
+| FR-40 | After saving a purchase the app offers to print labels for the received quantities. | Prompt shows the received quantities as label copies. |
+| FR-41 | Expenses: amount, category (rent, shipping, salaries, utilities, other; editable list), method, date, note; voidable with reason, not deletable. | Expense of 2,000,000 rent in cash appears in close the day and reduces expected cash. |
+
+### Home, close the day, reports
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-42 | Home shows: today's net sales, today's gross profit (hidden in privacy mode), orders with status `new`, low-stock count, installments due today/overdue, last backup date. | All six values match S27 for today on a seeded data set. |
+| FR-43 | Close the day shows, for the Tehran business date: gross sales, discounts, returns, net sales, delivery fees, payments in and refunds by method, expenses by category, gross profit, net profit, opening cash, expected cash (A14). | Seeded day with known transactions → every figure matches a hand calculation. |
+| FR-44 | The owner enters counted cash and optional cash taken out; a non-zero difference requires a note; confirming stores an immutable close with a totals snapshot. | Difference 50,000 without note cannot be confirmed; after confirm, figures for that date cannot be edited. |
+| FR-45 | Next day's opening cash = previous counted cash − cash taken out. | Counted 3,000,000, taken out 2,000,000 → next opening 1,000,000. |
+| FR-46 | Transactions recorded after a day is closed belong to the day they are recorded. | Payment at 00:10 after closing yesterday → appears today. |
+| FR-47 | Reports (S27) for a day or date range: sales, payments by method, gross/net profit, top 10 products by quantity and by revenue, stock quantity and stock value at cost, debts outstanding, by source. | Range report over 30 days of seeded data matches a reference calculation to the Toman. |
+| FR-48 | Close-the-day and reports can be exported to Excel and shared as PDF. | Exported totals equal on-screen totals. |
+
+### Invoices, labels, import/export
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-49 | PDF invoice in Persian, A5 portrait: shop logo, name, phone, address; order number; Solar Hijri date; customer; lines (product, size, colour, qty, unit price, discount, amount); invoice discount; delivery fee; total; paid; remaining; installments if any; footer text. All digits Persian. Never shows cost or profit. | Generated invoice checked against a reference: all fields present, Persian digits only, correct RTL order, text selectable. |
+| FR-50 | The invoice is shared through the Android share sheet and can be saved to a file. | Share to WhatsApp and Telegram attaches the PDF. |
+| FR-51 | Label 40×30 mm: shop name, product name, size, colour, price (Persian digits, display currency), barcode with Latin digits below. | Printed label scanned by the app's own scanner returns the right variant; text readable at arm's length. |
+| FR-52 | Print N copies of selected variants over Bluetooth with progress; on failure, retry continues from the next unprinted label. | Print 10, switch printer off at #4, on, retry → total 10 labels, no duplicates beyond the one in progress. |
+| FR-53 | Label PDF sheet as a fallback when no printer is available. | PDF with the selected labels at 40×30 mm scale. |
+| FR-54 | Excel export (.xlsx) of products/variants with stock, orders with lines, customers with balances, payments, purchases, expenses. Headers in the UI language; dates in Solar Hijri plus an ISO date column. | Each export opens in Excel and Google Sheets with correct Persian/Arabic text and row counts equal to the app. |
+| FR-55 | Excel import of products: downloadable template; preview with per-row errors before commit; import all-or-nothing. | File with 200 rows, 3 invalid → preview lists 3 errors with row numbers; nothing imported until fixed or the 3 rows skipped. |
+
+### Settings, language, locale
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-56 | UI language switch Arabic ↔ Persian applies to every screen at once, without restart; layout RTL in both. | Switch on S13 → all labels change on the same screen; no untranslated string in a full screen tour. |
+| FR-57 | Currency display Toman (default) or Rial (× 10) applies to all screens, invoices, labels and exports; stored values unchanged. | 250,000 Toman shows 2,500,000 Rial after switch; invoice and export follow. |
+| FR-58 | All dates shown in Solar Hijri; business day boundary 00:00 Asia/Tehran regardless of phone time zone (A4). | Phone set to Europe/Berlin, sale at 23:00 Tehran time → counted on that Tehran date. |
+| FR-59 | Digits: UI uses Persian digits in Persian, Arabic-Indic in Arabic, or Latin by setting; one system per screen. Input accepts any of the three. | Typing "۱۲۳", "١٢٣" or "123" in a price field saves 123. |
+| FR-60 | Search (S03) by product name, barcode, customer name or phone, order number; matches partial text and normalises digits and Arabic/Persian letter variants (ي/ی, ك/ک). | "كريم" finds "کریم"; "0912" finds +98912…. |
+| FR-61 | First-run setup (S01) collects shop profile, language, currency, PIN, backup interval and password, and offers restore or Excel import. | Fresh install reaches Home only after required fields (shop name, PIN, backup password). |
+
+### Privacy mode
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-62 | Privacy mode is on at app start; one tap turns it on; turning it off needs the PIN (A15). | Cold start → cost and profit show "••••"; tap eye → PIN prompt. |
+| FR-63 | Privacy mode turns on by itself after the app is in the background for the configured time (default 5 min, range 1–60) or when the phone locks. | Background 5 min → returns with privacy on. |
+| FR-64 | While privacy is on: cost, average cost, purchase prices, purchase totals, profit, margin and stock value at cost are hidden in every screen, report, chart, PDF and Excel export; S23/S24 require the PIN. | Automated scan of every screen and export in privacy mode finds none of the seeded cost/profit values. |
+
+### Backup and restore
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| FR-65 | Scheduled cloud backup weekly or monthly (owner's choice), encrypted with the backup password, including all data and photos; retry every 6 h on failure. | With interval weekly, a backup runs within 24 h after day 7 when the network is available. |
+| FR-66 | Manual **Back up now** and **Export to file** (encrypted backup file via share sheet). | Both produce a file that restores on a clean install. |
+| FR-67 | Home always shows the last successful backup date; when it is older than the interval, a banner with **Back up now** shows on Home until a backup succeeds. | Last backup 8 days ago with weekly interval → banner visible. |
+| FR-68 | Restore from cloud or file after password entry, showing backup date and record counts, replacing all current data after confirmation; all-or-nothing. | Restore of a full data set → counts match; killing the app during restore leaves the previous data intact. |
+| FR-69 | The cloud keeps the last 6 backups; older ones are removed after a new backup succeeds. | 7th backup → 6 remain, oldest gone. |
+
+## Non-functional — NFR
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| NFR-01 | Order entry: an existing customer with 3 items, 1 payment, saved, in ≤ 60 s by the owner after 1 day of use. | Timed test, median of 5 runs ≤ 60 s; ≤ 12 taps excluding typing search text. |
+| NFR-02 | Quick sale of 1 scanned item paid in cash in ≤ 15 s from opening S08. | Timed, median of 5 runs. |
+| NFR-03 | Every feature except cloud backup/restore works with no network (airplane mode), with no error message and no loss of data. | Full screen tour + F1–F7, F9 in airplane mode pass. |
+| NFR-04 | Barcode scan to item in cart ≤ 1.5 s at shop lighting (≥ 200 lux) on the reference phone, for labels printed by the chosen printer. | 20 scans, 95th percentile ≤ 1.5 s, ≥ 19 succeed on first try. |
+| NFR-05 | Search returns results ≤ 300 ms on the full data set on the reference phone. | 20 queries, 95th percentile ≤ 300 ms. |
+| NFR-06 | Cold start to usable Home ≤ 3 s; any screen transition ≤ 500 ms on the full data set. | Measured 10 times on the reference phone. |
+| NFR-07 | Reports for a 31-day range compute in ≤ 2 s; close the day in ≤ 1 s, on the full data set. | Timed on the reference phone. |
+| NFR-08 | Invoice PDF generated in ≤ 3 s, size ≤ 500 KB, fonts embedded. | 20-line invoice measured. |
+| NFR-09 | Printing 20 labels completes in ≤ 60 s once connected (target; confirm with the chosen printer in Phase 3). | Timed with the chosen printer. |
+| NFR-10 | Full backup of the full data set (incl. photos) completes in ≤ 10 min on a 5 Mbit/s uplink; restore in ≤ 10 min. | Measured with network throttling. |
+| NFR-11 | No data loss on app kill, phone restart or battery death: every saved action is durable when the success message shows. | Kill the app 50 times right after save → 50/50 records present. |
+| NFR-12 | Stock integrity: cached on-hand/reserved always equal the sum of movements. | Integrity check after a 10,000-operation random test = 0 mismatches. |
+| NFR-13 | Money calculations exact in whole Toman; no floating-point rounding drift. | Property test of 10,000 random orders: totals equal integer reference. |
+| NFR-14 | Phone layout: usable at 360 × 640 dp to 412 × 915 dp, one hand; tap targets ≥ 44 px; text contrast ≥ 4.5:1. | UI review screenshots at both sizes; automated contrast check. |
+| NFR-15 | RTL correctness in Arabic and Persian: no physical-direction styling; numbers, phone numbers, barcodes and order numbers isolated so they never reorder. | `arabic-rtl-ui` checklist passes; screenshot review of every screen in both languages. |
+| NFR-16 | App storage ≤ 2 GB on the design-limit data set (`data-model.md`). | Measured after seeding the design limit. |
+| NFR-17 | Works on Android 10 and newer. | Smoke test on Android 10 and the newest stable Android. |
+| NFR-18 | Works the same inside Iran (with or without VPN) and abroad; only backup depends on a remote service. | Backup tested from an Iranian network with the owner's usual VPN, and without VPN (failure path shown, file export works). |
+
+## Hardware peripherals — HW
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| HW-01 | Label printer: Bluetooth connection to Android, 40×30 mm labels, barcode printable at a size the phone camera reads (NFR-04), Persian text printable (as image if the printer lacks Persian fonts). Model chosen in Phase 3. | Datasheet cited; sample label passes FR-51. |
+| HW-02 | Printer reconnects without re-pairing after being switched off and on. | Power-cycle 5 times → prints each time without opening Settings. |
+| HW-03 | Barcode scanning uses the phone's rear camera; no external scanner required in v1. | F2 passes with the camera only. |
+
+## Security — SEC
+| ID | Requirement | Acceptance criteria |
+|---|---|---|
+| SEC-01 | Privacy PIN 4–6 digits, stored only as a salted slow hash, never in plain text, never in backups in readable form. | Inspection of storage and backup shows no PIN. |
+| SEC-02 | Wrong PIN back-off: after 5 failures wait 30 s, doubling per further failure up to 15 min; survives app restart. | Test 10 failures with restart in between. |
+| SEC-03 | Privacy mode leaks nothing: hidden values are not rendered (not just visually masked), not present in exports, PDFs, share previews or the app switcher thumbnail. | Accessibility tree and exported files contain no cost/profit values while privacy is on; app switcher screenshot shows masked values. |
+| SEC-04 | Forgotten PIN reset requires the phone's screen-lock verification (pending user confirmation). | Reset without phone credential is impossible. |
+| SEC-05 | Backups (cloud and file) are encrypted with a key derived from the owner's backup password using a modern authenticated cipher; the password is never uploaded. | Backup file is unreadable without the password; tampered file fails to restore. |
+| SEC-06 | Backup service credentials and any keys live only in the phone's secure key storage and CI secrets, never in the repository or the app bundle. | Repo and APK secret scan = 0 findings. |
+| SEC-07 | No data leaves the phone except: backups to the chosen service, and files/messages the owner shares himself. No analytics, crash reporting or tracking that includes shop or customer data. | Network capture during a full screen tour shows no traffic except backup. |
+| SEC-08 | Local data stays in app-private storage; exported files go only where the owner shares them. | Other apps cannot read app data on a non-rooted phone (checked with a test app). |
+| SEC-09 | Restore validates format, version and integrity before replacing any data. | Corrupted and newer-version files are refused with a reason; data untouched. |
+
+## Out of scope (matches the brief)
+- Never: in-app online payments; customer-facing shop / storefront; multiple branches.
+- Later: official accounting / tax filing; automatic import of orders from WhatsApp/Telegram.
+- Not in v1 (analyst assumptions, confirm): supplier credit/balances (A13); multi-device sync; staff accounts; automatic sending of messages.
+
+## Assumptions
+As listed in `product-brief.md` (user defaults and analyst A1–A22). Requirements depending most on analyst assumptions: FR-12/13 (A1, A2), FR-43–46 (A3, A14), FR-58 (A4), FR-59 (A6), FR-62–63 (A15), FR-65/69 (A16), SEC-04.
+
+## Counts
+FR 69 · NFR 18 · HW 3 · SEC 9.

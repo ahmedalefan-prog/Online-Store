@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery complete (6 rounds). Writing product documents.
+Phase 2 — Concept and prototype. Product documents written (33 screens, 9 flows, 21 entities, FR 69 / NFR 18 / SEC 9 / HW 3).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -91,7 +91,14 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
--
+To confirm at the design freeze (analyst assumptions that change behaviour; the prototype uses the assumption until then):
+- A1: order status (new → delivered / cancelled) separate from payment status (unpaid / partial / paid), replacing the single "new → paid → delivered".
+- A2: a WhatsApp order counts as a sale when delivered; quick sale when saved.
+- A13: supplier purchases recorded as paid at receipt; no supplier credit in v1.
+- A14: close-the-day cash model with opening cash and "cash taken out".
+- A15: privacy mode scope and behaviour (on at start, PIN to turn off; expenses and debts stay visible).
+- A16: encrypted backups with a backup password that cannot be recovered.
+- Phone loss exposure: app-open lock beyond privacy mode? Forgotten PIN reset via phone screen lock?
 
 ## Change and bug log
 | # | Date | Type | Summary | PR | Fix rounds |

@@ -1,0 +1,7 @@
+name: Smoke test
+version: 1
+author: test-engineer
+
+steps:
+  - wait-serial: 'BOOT OK'
+  - wait-serial: 'TELEMETRY'

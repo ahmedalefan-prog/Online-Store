@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Design tokens come from docs/visual-direction.md. Keep base styles inside @layer base:
+   unlayered rules override every Tailwind utility. */
+@theme {
+  --color-surface: #f5f5f4;
+  --color-ink: #0f172a;
+}
+
+@layer base {
+  html {
+    color-scheme: light; /* the app owns its palette; no automatic dark inversion */
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+  }
+}
+
+/* Safe areas: Capacitor injects --safe-area-inset-*; browsers use env().
+   Inset PLUS breathing room: max() left content touching the status bar on a real phone (2026-11-29). */
+@utility pt-safe {
+  padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+@utility pb-safe {
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}

@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      firmware: ${{ steps.d.outputs.firmware }}
+      sim: ${{ steps.d.outputs.sim }}
+      app: ${{ steps.d.outputs.app }}
+      android: ${{ steps.d.outputs.android }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: d
+        run: |
+          echo "firmware=$([ -f firmware/platformio.ini ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "sim=$([ -f sim/wokwi.toml ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "app=$([ -f app/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "android=$([ -f app/capacitor.config.ts ] && [ -d app/android ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  firmware:
+    needs: detect
+    if: needs.detect.outputs.firmware == 'true'
+    runs-on: ubuntu-latest
+    env:
+      WOKWI_CLI_TOKEN: ${{ secrets.WOKWI_CLI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Cache PlatformIO
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build device firmware
+        working-directory: firmware
+        run: pio run -e device
+      - name: Unit tests (native)
+        working-directory: firmware
+        run: pio test -e native
+      - name: Build simulation image
+        working-directory: firmware
+        run: pio run -e sim
+      - name: Wokwi simulation
+        if: needs.detect.outputs.sim == 'true' && env.WOKWI_CLI_TOKEN != ''
+        uses: wokwi/wokwi-ci-action@v1
+        with:
+          token: ${{ secrets.WOKWI_CLI_TOKEN }}
+          path: sim
+          timeout: 30000
+          scenario: scenarios/smoke.yaml
+      - name: Simulation skipped notice
+        if: needs.detect.outputs.sim != 'true' || env.WOKWI_CLI_TOKEN == ''
+        run: echo "::warning::Wokwi simulation NOT run (no sim/wokwi.toml or no WOKWI_CLI_TOKEN secret)"
+      - name: Upload firmware artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware/.pio/build/device/firmware.bin
+
+  app:
+    needs: detect
+    if: needs.detect.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run lint
+      - run: npm run build
+      - name: Dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+  android:
+    needs: detect
+    if: needs.detect.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Web build (static export)
+        run: npm run build
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build debug APK
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

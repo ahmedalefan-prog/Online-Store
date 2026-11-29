@@ -1,0 +1,13 @@
+{
+  "viewports": [
+    { "name": "phone", "width": 390, "height": 844 }
+  ],
+  "colorSchemes": ["light"],
+  "pages": [
+    { "name": "gallery", "path": "/gallery" },
+    { "name": "home", "path": "/" },
+    { "name": "device-live", "path": "/devices/demo?state=live" },
+    { "name": "device-offline", "path": "/devices/demo?state=offline" },
+    { "name": "device-alarm", "path": "/devices/demo?state=alarm" }
+  ]
+}

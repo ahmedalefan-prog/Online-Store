@@ -3,8 +3,11 @@
 > The orchestrator reads this file first in every session and updates it before ending every session.
 > It is the project's memory: decisions recorded here are not reopened without the user.
 
+## Project
+**Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
+
 ## Current phase
-Not started — template only.
+Phase 1 — Discovery, round 1 (problem, goal and store type).
 
 ## Approvals
 | Gate | Date | Link |

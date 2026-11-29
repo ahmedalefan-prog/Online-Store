@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 2 (users, roles, language and locale).
+Phase 1 — Discovery, round 3 (scope: now / later / never).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -17,7 +17,15 @@ Phase 1 — Discovery, round 2 (users, roles, language and locale).
 - Payment: in store, by card, or by transfer.
 - Orders arrive today via WhatsApp or Telegram.
 - **The store is in Iran** — language, currency, calendar and payment methods must fit Iran (user's note).
-- Success measure: not answered yet (ask again).
+- Success measure: see round 2.
+
+**Round 2 (2026-11-29):**
+- Single user: the owner only, on a phone.
+- No roles. But if a staff member sees the screen, purchase prices and profit can be hidden behind a PIN ("privacy mode").
+- UI language: the user can switch between Arabic and Persian.
+- Currency Toman with Solar Hijri (Shamsi) calendar; a setting to switch display to Rial.
+- Success after 3 months, all of: every WhatsApp/Telegram order recorded in one place, none lost; and daily stock, sales and profit known without manual calculation.
+- Payments are recorded only, not processed online (stated in the round-2 summary, not corrected).
 
 ## Risks noted during discovery
 - Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.

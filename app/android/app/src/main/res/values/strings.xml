@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">بوتیک یاس</string>
+    <string name="title_activity_main">بوتیک یاس</string>
+    <string name="package_name">com.ahmedalefan.boutique</string>
+    <string name="custom_url_scheme">com.ahmedalefan.boutique</string>
+</resources>

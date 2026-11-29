@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Visual direction D (docs/visual-direction-options.md, section D), softened in v4 after owner feedback (glare): warm off-white page #edece8, cards #f8f7f4, ink #1c1c1e, desaturated large fills. Airy light surfaces, big centred figures,
+   colour with a job. Orange = needs action, green = money in or paid, blue = orders and neutral info,
+   red = critical only, ink = everything else. Glass is for chrome only (header, tab bar, create button,
+   sheets, sticky action bars, demo banner); content cards that carry numbers stay solid. */
+@theme {
+  --font-sans: var(--font-vazir), system-ui, sans-serif;
+
+  /* Nothing from the library defaults ships: only the tokens below exist. */
+  --color-*: initial;
+  --color-white: #fbfaf7;
+  --color-black: #000000;
+  --color-surface: #edece8;      /* page: warm off-white, never pure white */
+  --color-panel: #f8f7f4;        /* card / input surface: one step lighter than the page */
+  --color-ink: #1c1c1e;          /* 14.4:1 on the page */
+  --color-muted: #5e6064;        /* 5.3:1 on the page, 5.9:1 on a card */
+  --color-muted-strong: #43464a; /* labels that sit on glass: 8:1 */
+  --color-line: #d6d5d0;
+  --color-soft: #e4e3de;         /* hover and neutral fills */
+  --color-edge: transparent;     /* card outline: none in light, 1 px line in dark */
+
+  --color-accent: #1c1c1e;       /* primary button, active tab, selected chip: ink */
+  --color-accent-ink: #f8f7f4;
+  --color-accent-hover: #34343a;
+  --color-accent-press: #4a4a50;
+  --color-accent-soft: #e0dfda;
+  --color-on-fill: #faf9f6;      /* icon on a solid colour badge */
+
+  --color-orange: #d4572b;        /* icon discs: calmer than the old #e5501a */
+  --color-orange-strip: #f08a63;
+  --color-orange-text: #ad3e0e;  /* 5.1:1 on the page */
+  --color-orange-soft: #f8e4d9;
+  --color-green: #14805c;
+  --color-green-strip: #46bf9b;
+  --color-green-text: #08694b;
+  --color-green-line: #1c9672;
+  --color-green-soft: #d9eee4;
+  --color-green-area: rgb(28 150 114 / 0.12);
+  --color-blue: #4560d4;
+  --color-blue-text: #2c4fc9;
+  --color-blue-soft: #e0e5f6;
+  --color-danger: #a82116;
+  --color-danger-soft: #f6dfda;
+  /* Legacy names kept so older screens inherit the meaning: warn is the orange "needs action" family. */
+  --color-warn: #ad3e0e;
+  --color-warn-soft: #f8e4d9;
+  --color-ok: #08694b;
+  --color-ok-soft: #d9eee4;
+
+  /* Type scale (5 steps) and weights (400 body, 600 labels, 500 big figures only). */
+  --text-*: initial;
+  --text-xs: 12px;
+  --text-xs--line-height: 1.5;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.65;
+  --text-base: 16px;
+  --text-base--line-height: 1.6;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 1.4;
+  --text-hero: 44px;
+  --text-hero--line-height: 1.25;
+  --font-weight-*: initial;
+  --font-weight-normal: 400;
+  --font-weight-fig: 500;
+  --font-weight-semibold: 600;
+
+  /* Radii: cards 10, controls pill. */
+  --radius-*: initial;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 10px;
+  --radius-sheet: 20px;
+  --radius-full: 55px;
+
+  --shadow-*: initial;
+  --shadow-card: 0 1px 2px rgb(60 50 30 / 0.06), 0 2px 12px rgb(60 50 30 / 0.07);
+  --shadow-float: 0 4px 14px rgb(40 34 20 / 0.2);
+}
+
+/* Dark tokens (docs section D): no shadows, 1 px borders; icons on solid fills turn ink. */
+@utility dark-tokens {
+  --color-surface: #0f0f0f;
+  --color-panel: #1a1a1c;
+  --color-ink: #f5f5f5;
+  --color-muted: #9ea1a5;
+  --color-muted-strong: #c3c5c8;
+  --color-line: #2b2b2e;
+  --color-soft: #242427;
+  --color-edge: #2b2b2e;
+  --color-accent: #f5f5f5;
+  --color-accent-ink: #0f0f0f;
+  --color-accent-hover: #dcdcdf;
+  --color-accent-press: #c4c4c8;
+  --color-accent-soft: #2e2e32;
+  --color-on-fill: #0f0f0f;
+  --color-orange: #ff7141;
+  --color-orange-text: #ff8a63;
+  --color-orange-soft: rgb(255 113 65 / 0.14);
+  --color-green: #21ce99;
+  --color-green-text: #3ddbaa;
+  --color-green-line: #21ce99;
+  --color-green-soft: rgb(33 206 153 / 0.14);
+  --color-green-area: rgb(33 206 153 / 0.16);
+  --color-blue: #6f8cff;
+  --color-blue-text: #8ca3ff;
+  --color-blue-soft: rgb(111 140 255 / 0.16);
+  --color-danger: #ff6b5e;
+  --color-danger-soft: rgb(255 107 94 / 0.14);
+  --color-warn: #ff8a63;
+  --color-warn-soft: rgb(255 113 65 / 0.14);
+  --color-ok: #3ddbaa;
+  --color-ok-soft: rgb(33 206 153 / 0.14);
+  --shadow-card: none;
+  --shadow-float: none;
+  --glass-bg: rgb(28 28 30 / 0.6);
+  --glass-bg-strong: rgb(28 28 30 / 0.84);
+  --glass-border: rgb(255 255 255 / 0.08);
+  --glass-solid: #1c1c1e;
+  --glass-edge: 0 0 0 0.5px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    color-scheme: light; /* explicit, so the WebView never auto-darkens; dark is our own token set below */
+    -webkit-tap-highlight-color: transparent;
+    --glass-bg: rgb(248 247 244 / 0.72);
+    --glass-bg-strong: rgb(248 247 244 / 0.9);
+    --glass-border: rgb(255 255 255 / 0.4);
+    --glass-solid: #f8f7f4;
+    --glass-edge: 0 0 0 0.5px rgb(40 34 20 / 0.12);
+    --scrim: rgb(0 0 0 / 0.38);
+    --inset-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --inset-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+    --banner-h: calc(var(--inset-top) + 1.75rem);
+    --tabbar-h: calc(4rem + var(--inset-bottom));
+  }
+  /* System dark unless the owner picked Light in Settings (data-theme="light"). */
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) { @apply dark-tokens; }
+  }
+  html[data-theme="dark"] { @apply dark-tokens; }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    padding-top: var(--banner-h);
+    font-size: 14px;
+    line-height: 1.65;
+    font-variant-numeric: normal; /* tabular figures gap out the small Persian zero; proportional reads as one number */
+  }
+  button, a, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+  ::placeholder { color: var(--color-muted); opacity: 1; }
+}
+
+/* Glass: chrome only. Needs something to blur, so bars are fixed or sticky and content scrolls under them. */
+@utility glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--glass-solid);
+  }
+}
+/* Sheets and dialogs hold forms, so their glass is denser to keep muted text readable over the dimmed page. */
+@utility glass-strong {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-edge);
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background: var(--glass-solid);
+  }
+}
+
+/* Solid content surface: radius 10, soft shadow (light) or 1 px border (dark). */
+@utility card {
+  background-color: var(--color-panel);
+  border: 1px solid var(--color-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+/* Big figures: weight 500, tight tracking so grouped digits read as one number. */
+@utility fig {
+  font-weight: var(--font-weight-fig);
+  letter-spacing: -0.02em;
+  font-variant-numeric: normal;
+}
+
+/* Safe areas: Capacitor injects --safe-area-inset-*; browsers use env().
+   Inset PLUS breathing room: max() left content touching the status bar on a real phone (2026-11-29). */
+@utility pt-safe {
+  padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+@utility pb-safe {
+  padding-bottom: calc(1rem + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+/* Thin banner: inset plus a small gap only (the 1rem of pt-safe would make the strip tall). */
+@utility pt-inset {
+  padding-top: calc(0.25rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px)));
+}
+@utility pb-inset {
+  padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+@utility top-banner {
+  top: var(--banner-h);
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+@utility animate-shake {
+  animation: shake 0.3s 2;
+}
+@keyframes flash-line {
+  from { background-color: var(--color-accent-soft); }
+  to { background-color: var(--color-panel); }
+}
+@utility animate-flash {
+  animation: flash-line 0.8s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-shake, .animate-flash { animation: none; }
+}

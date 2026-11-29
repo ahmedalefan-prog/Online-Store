@@ -33,6 +33,7 @@ cp ../.claude/skills/android-capacitor/templates/globals.css app/globals.css
 npm run build && npx cap add android && npx cap sync android
 ```
 Commit the generated `app/android/` folder (it is source, not a build output). Its own `.gitignore` excludes build files.
+Add `"android/**"` to the ignores in `app/eslint.config.mjs`: `cap sync` copies the built site into `android/.../assets/public`, and lint fails on it (found in online-store).
 
 `appId` is permanent once published (reverse domain, lowercase, e.g. `com.<owner>.<product>`). Decide it in an ADR.
 
@@ -45,6 +46,8 @@ After any web build: `npm run build && npx cap sync android`. After adding a plu
 | BLE: scan, connect, provision Wi-Fi into a new device | `@capacitor-community/bluetooth-le` | Provisioning protocol defined in `docs/protocol.md` (e.g. a GATT service with SSID/password characteristics, encrypted). For Espressif's standard provisioning, wrap Espressif's Android provisioning library in a small local plugin — record in an ADR |
 | Alarms when the app is closed | `@capacitor/push-notifications` + Firebase Cloud Messaging | Backend sends via an Edge Function; high-priority channel for critical alarms |
 | Reminders / local alerts | `@capacitor/local-notifications` | |
+| Barcode / QR scanning with the camera | `@capacitor-mlkit/barcode-scanning` (Capawesome) | Use `startScan()` with the **bundled** ML Kit model (`com.google.mlkit:barcode-scanning`): works offline and without Google Play Services (important in Iran and on de-Googled phones). Avoid `scan()`, which needs the Play Services module. Listen to `barcodesScanned` (plural, `barcodes[]`; the README example says `barcodeScanned`). Camera renders behind the WebView: make the page background transparent while scanning. Permission rationale screen before the system prompt; handle "denied" with an open-settings action. Fixture barcodes must have valid EAN-13 check digits. (Verified 8.2.2 with Capacitor 8 on 2026-11-29.) |
+| Share text / files (WhatsApp, Telegram…) | `@capacitor/share` + `@capacitor/filesystem` | Write the file to the cache directory, share its URI (FileProvider `cache-path`). Persian PDFs need a PDF engine with Arabic-script shaping; rendering the page to PNG (`html-to-image`) is a quick alternative |
 | Network state (show offline banner) | `@capacitor/network` | |
 | Key-value storage | `@capacitor/preferences` | Never store secrets in plain storage |
 | Back button, app resume | `@capacitor/app` | Refresh data on resume |

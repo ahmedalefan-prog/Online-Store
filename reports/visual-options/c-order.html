@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزینه ج: میز کار | سفارش ۱۰۴۷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--ink:#0B0B0B;--surface:#F2F2F2;--text:#0B0B0B;--muted:#4A4A4A;--line:#CFCFCF;--warn:#F2A100;--warn-text:#6B3A00;--warn-bg:#FFE2A8;--crit:#C41E1E;--on-dark-muted:#C9C9C9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#bdbdbd;font-family:'Noto Sans Arabic','Vazirmatn',system-ui,sans-serif;font-weight:500;font-size:14px;line-height:1.6;color:var(--text);font-variant-numeric:tabular-nums}
+b{font-weight:800}
+.phone{width:100%;max-width:390px;min-height:844px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:14px;height:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sep{color:#8a8a8a;margin-inline:6px;font-style:normal}
+.dark{background:var(--ink);color:#fff;display:flex;align-items:center;min-height:60px;padding:0 4px}
+.dark .b,.dark .e{width:44px;height:44px;display:grid;place-items:center;color:#fff}
+.dark .t{flex:1}
+.dark h1{font-size:16px;font-weight:800;line-height:1.3}
+.dark .date{font-size:12px;color:var(--on-dark-muted);line-height:1.3}
+.st{display:grid;grid-template-columns:1fr 1fr;border-bottom:2px solid var(--ink)}
+.st div{padding:8px 16px;min-height:60px;border-inline-start:1px solid var(--ink)}
+.st div:first-child{border-inline-start:0}
+.st small{display:block;font-size:12px;color:var(--muted);line-height:1.4}
+.st b{display:flex;align-items:center;gap:6px;font-size:16px;line-height:1.5}
+.st .w{background:var(--warn-bg)}
+.st .w small{color:var(--warn-text)}
+main{flex:1;padding-bottom:20px}
+.rem{margin:12px 16px 0;border:2px solid var(--ink);border-radius:4px;position:relative;padding:10px 16px 12px;padding-inline-start:22px;display:grid;grid-template-columns:1fr 1fr}
+.rem::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:8px;background:var(--warn)}
+.rem .full{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}
+.rem small{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);line-height:1.5}
+.rem .big{font-size:36px;font-weight:800;line-height:1.25}
+.rem .big span{font-size:14px;font-weight:500;color:var(--muted);margin-inline-start:4px}
+.rem .v{font-size:16px;font-weight:800}
+.rem .full small{color:var(--warn-text);font-weight:800}
+.ppl{padding:10px 16px 0;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ppl a{font-weight:800;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 16px}
+.btn{height:48px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:14px;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.d{border-color:var(--crit);color:var(--crit)}
+.hd{padding:0 16px;background:var(--surface);border-block:1px solid var(--line);min-height:32px;font-size:12px;font-weight:800;display:flex;align-items:center}
+.ln{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.th{width:44px;height:52px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:20px}
+.ln b{font-size:16px;display:block;line-height:1.5}
+.ln .m{font-size:12px;color:var(--muted)}
+.ln .tot{font-weight:800;font-size:16px;text-align:end}
+.ln .tot small{font-weight:500;font-size:12px;color:var(--muted)}
+.pay{display:flex;align-items:center;gap:10px;padding:2px 16px;border-bottom:1px solid var(--line);min-height:56px}
+.pay .t{flex:1;line-height:1.5}
+.pay .t b{font-size:16px;display:block}
+.pay .t span{font-size:12px;color:var(--muted)}
+.pay a{min-height:44px;display:flex;align-items:center;color:var(--crit);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.sum div{display:flex;justify-content:space-between;padding:6px 16px;border-bottom:1px solid var(--line)}
+.sum div:last-child{font-weight:800;font-size:16px}
+.sum span{color:var(--muted)}
+.sum div:last-child span{color:var(--ink)}
+.tl{padding:6px 16px;font-size:12px;color:var(--muted)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:2px solid var(--ink);padding:10px 16px 14px}
+.bar .btn{width:100%;height:56px;background:var(--ink);color:#fff;font-size:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.4M6.5 7.6A14 14 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.5 0 2.8-.4 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="debt" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
+<symbol id="cancel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+<symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></symbol>
+<symbol id="half" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+</defs></svg>
+
+<div class="phone">
+<header class="dark">
+  <a class="b" href="#" aria-label="بازگشت به سفارش‌ها"><svg class="i"><use href="#back"/></svg></a>
+  <div class="t"><h1>سفارش ۱۰۴۷</h1><p class="date">شنبه ۱۴۰۵/۰۹/۰۷</p></div>
+  <button class="e" aria-label="حریم خصوصی روشن است"><svg class="i"><use href="#eyeoff"/></svg></button>
+</header>
+
+<div class="st">
+  <div><small>تحویل</small><b><svg class="i s"><use href="#dot"/></svg>جدید</b></div>
+  <div class="w"><small>پرداخت</small><b><svg class="i s"><use href="#half"/></svg>بخشی پرداخت</b></div>
+</div>
+
+<main>
+  <section class="rem" aria-label="حساب سفارش">
+    <div class="full"><small><svg class="i s"><use href="#alert"/></svg>باقی‌مانده</small><p class="big">۲٬۶۰۰٬۰۰۰ <span>تومان</span></p></div>
+    <div><small>جمع سفارش</small><p class="v">۳٬۲۰۰٬۰۰۰</p></div>
+    <div><small>پرداخت‌شده</small><p class="v">۶۰۰٬۰۰۰</p></div>
+  </section>
+
+  <p class="ppl"><svg class="i s"><use href="#user"/></svg><a href="#">نرگس رضایی</a><i class="sep">|</i><svg class="i s"><use href="#chat"/></svg>تلگرام</p>
+
+  <div class="grid">
+    <a class="btn" href="#"><svg class="i"><use href="#debt"/></svg>ثبت پرداخت</a>
+    <a class="btn" href="#"><svg class="i"><use href="#share"/></svg>ارسال فاکتور</a>
+    <a class="btn" href="#"><svg class="i"><use href="#edit"/></svg>ویرایش سفارش</a>
+    <a class="btn d" href="#"><svg class="i"><use href="#cancel"/></svg>لغو سفارش</a>
+  </div>
+
+  <div class="hd">کالاها</div>
+  <div class="ln">
+    <span class="th" aria-hidden="true">م</span>
+    <span><b>مانتو لینن جلوباز</b><span class="m">زیتونی<i class="sep">|</i>M<i class="sep">|</i>۱ × ۳٬۲۰۰٬۰۰۰ تومان</span></span>
+    <span class="tot">۳٬۲۰۰٬۰۰۰ <small>تومان</small></span>
+  </div>
+
+  <div class="hd">پرداخت‌ها</div>
+  <div class="pay">
+    <span class="t"><b>۶۰۰٬۰۰۰ تومان</b><span>نقد<i class="sep">|</i>۱۴۰۵/۰۹/۰۸</span></span>
+    <a href="#" aria-label="ابطال پرداخت ۸ آذر">ابطال</a>
+  </div>
+
+  <div class="hd">جمع‌بندی</div>
+  <div class="sum">
+    <div><span>جمع کالاها</span><span style="color:var(--ink)">۳٬۲۰۰٬۰۰۰ تومان</span></div>
+    <div><span>هزینه ارسال</span><span style="color:var(--ink)">۰ تومان</span></div>
+    <div><span>جمع سفارش</span><span>۳٬۲۰۰٬۰۰۰ تومان</span></div>
+  </div>
+
+  <p class="tl">ثبت سفارش: ۱۴۰۵/۰۹/۰۷<i class="sep">|</i>تحویل: هنوز تحویل نشده</p>
+</main>
+
+<div class="bar"><a class="btn" href="#">تحویل سفارش ۱۰۴۷</a></div>
+</div>
+</body>
+</html>

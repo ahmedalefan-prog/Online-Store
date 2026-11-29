@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 5 (data).
+Phase 1 — Discovery, round 6 (constraints) — expected final round.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -42,10 +42,21 @@ Phase 1 — Discovery, round 5 (data).
 - Labels: small Bluetooth label printer printing directly from the phone (barcode, price, size, colour).
 - Official accounting/tax filing and automatic WhatsApp/Telegram import: **later** (not v1, not never).
 
+**Round 5 (2026-11-29):**
+- Scale: up to 1,000 products (each with several sizes/colours); customers ~500 (default, not contested).
+- Existing data: not answered → default: start fresh, import from Excel if a file exists.
+- Sizes: each category has its own system (letters S–XL, numbers 36–46, or free size).
+- Price: one price per product, overridable per size/colour. Photos: one main photo per product, optional per colour.
+- Sale price fixed, discount applied at sale; discounts per item and per invoice; cost = weighted average cost.
+- Installments: due date per installment, reminder on home screen, plus a button that prepares a WhatsApp reminder message the owner sends himself (no automatic messages).
+- Invoice: shop name, logo, phone, address; invoice in Persian; Persian digits on invoices and labels, Latin digits under the barcode only.
+- Defaults stated and not corrected: keep all history (no deletion); search by product name, barcode, customer name or phone.
+
 ## Risks noted during discovery
 - Barcode/label printing implies a printer (and maybe a scanner): model, connection (Bluetooth/USB/Wi-Fi) and label size to settle; phone camera can scan barcodes.
 - Bluetooth label printing from a web app: Web Bluetooth is unsupported on iOS and uneven on Android; if chosen, it likely requires the Android (Capacitor) app. Settle in Phase 3; PDF label sheet is the fallback.
 - "Send PDF by WhatsApp" means the phone's share sheet, not automatic sending (say so in the brief).
+- Persian digits/RTL text in the PDF invoice and on labels: the PDF generator needs embedded Persian fonts; many cheap Bluetooth label printers accept only bitmaps (render the label as an image). Settle in Phase 3.
 - Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.
 
 ## Approvals

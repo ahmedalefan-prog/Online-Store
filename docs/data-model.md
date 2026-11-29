@@ -240,7 +240,7 @@ erDiagram
     int pin_failures
     timestamp pin_locked_until
     string printer_id "bonded printer address; per phone"
-bool setup_complete "false until the PIN is set on this phone; never restored from a file (FR-71)"
+    bool setup_complete "false until the PIN is set on this phone; never restored from a file (FR-71)"
     bool app_lock_enabled "default true; phone's enrolled biometrics/screen lock at open; device-only so it is asked again on a new phone (FR-71, ADR-008)"
   }
   BACKUP_LOG {

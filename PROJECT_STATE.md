@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 1 — Discovery, round 3 (scope: now / later / never).
+Phase 1 — Discovery, round 4 (screens and daily journeys).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -27,7 +27,16 @@ Phase 1 — Discovery, round 3 (scope: now / later / never).
 - Success after 3 months, all of: every WhatsApp/Telegram order recorded in one place, none lost; and daily stock, sales and profit known without manual calculation.
 - Payments are recorded only, not processed online (stated in the round-2 summary, not corrected).
 
+**Round 3 (2026-11-29):**
+- v1 includes ALL listed: products and categories; stock per size and colour; orders with status (new → paid → delivered); low-stock alerts; daily sales/profit/stock report; returns; **PDF invoice shared via WhatsApp; barcode and label printing; Excel export** (the user moved the last three from "later" into v1).
+- Order intake: manual quick entry (< 1 minute).
+- Customers with debts, installments and partial payments from v1.
+- Supplier purchases (increase stock, set cost) and expenses (rent, shipping) from v1.
+- Never: in-app online payments; customer-facing shop; multiple branches.
+- Removed from the proposed "never" list, status unclear (ask in round 4): official accounting / tax filing; automatic import from WhatsApp/Telegram.
+
 ## Risks noted during discovery
+- Barcode/label printing implies a printer (and maybe a scanner): model, connection (Bluetooth/USB/Wi-Fi) and label size to settle; phone camera can scan barcodes.
 - Iran: US cloud services (Supabase, Vercel, Google/Firebase) may be geo-blocked or unreliable from Iran; Telegram is filtered. Must be settled in Phase 3 (hosting and access), and asked about in the constraints round.
 
 ## Approvals

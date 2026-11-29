@@ -14,13 +14,13 @@ import type { OrderLine } from "@/lib/types";
 const PAGE_ROWS = 12;
 
 export function InvoiceScreen({ number }: { number: number }) {
-  const { invFmt: f, toast, settings, fmt } = useSession();
+  const { invFmt: f, toast, settings, fmt, tr } = useSession();
   const q = useQ();
   const state = q.get("state");
   const data = useData();
   const [share, setShare] = useState(state === "share-open");
   const order = data.orders.find((o) => o.number === number);
-  if (!order) return <Screen header={<DetailHeader title="فاکتور" backHref="/orders" />}><Empty text="این سفارش پیدا نشد" action={<Button href="/orders">بازگشت به سفارش‌ها</Button>} /></Screen>;
+  if (!order) return <Screen header={<DetailHeader title={tr("فاکتور")} backHref="/orders" />}><Empty text={tr("این سفارش پیدا نشد")} action={<Button href="/orders">{tr("بازگشت به سفارش‌ها")}</Button>} /></Screen>;
 
   const tot = orderTotals(order);
   const customer = data.customers.find((c) => c.id === order.customerId);
@@ -42,12 +42,12 @@ export function InvoiceScreen({ number }: { number: number }) {
   const th = "px-1 py-1.5 text-start font-bold";
   const td = "px-1 py-1.5 align-top";
 
-  const channel = (name: string) => { setShare(false); toast(`فاکتور برای ${name} آماده شد؛ برنامه چیزی را خودکار نمی‌فرستد`); };
+  const channel = (name: string) => { setShare(false); toast(tr("فاکتور برای «{name}» آماده شد؛ برنامه چیزی را خودکار نمی‌فرستد", { name: tr(name) })); };
 
   return (
     <Screen
-      header={<DetailHeader title={`فاکتور ${fmt.id(order.number)}`} backHref={`/orders/${order.number}`} />}
-      bar={<div className="grid grid-cols-[1fr_auto] gap-2"><Button size="lg" icon="share" onClick={() => setShare(true)}>{`ارسال فاکتور ${fmt.id(order.number)}`}</Button><Button size="lg" variant="secondary" icon="file" onClick={() => toast("PDF فاکتور ذخیره شد")}>ذخیره PDF</Button></div>}
+      header={<DetailHeader title={tr("فاکتور {n}", { n: fmt.id(order.number) })} backHref={`/orders/${order.number}`} />}
+      bar={<div className="grid grid-cols-[1fr_auto] gap-2"><Button size="lg" icon="share" onClick={() => setShare(true)}>{tr("ارسال فاکتور {n}", { n: fmt.id(order.number) })}</Button><Button size="lg" variant="secondary" icon="file" onClick={() => toast(tr("PDF فاکتور ذخیره شد"))}>{tr("ذخیره PDF")}</Button></div>}
       barHeight="6.5rem"
     >
       <div className="space-y-4 bg-line px-3 py-4">
@@ -75,9 +75,9 @@ export function InvoiceScreen({ number }: { number: number }) {
             <p className="mb-1 text-[11px] text-muted">مبالغ جدول به {unit}</p>
             <table className="w-full table-fixed border-collapse">
               <caption className="sr-only">اقلام فاکتور</caption>
-              <colgroup><col className="w-[24%]" /><col className="w-[8%]" /><col className="w-[14%]" /><col className="w-[10%]" /><col className="w-[16%]" /><col className="w-[12%]" /><col className="w-[16%]" /></colgroup>
+              <colgroup><col className="w-[26%]" /><col className="w-[20%]" /><col className="w-[8%]" /><col className="w-[16%]" /><col className="w-[12%]" /><col className="w-[18%]" /></colgroup>
               <thead className="border-b border-ink text-[11px]"><tr>
-                <th scope="col" className={th}>کالا</th><th scope="col" className={th}>سایز</th><th scope="col" className={th}>رنگ</th><th scope="col" className={th}>تعداد</th>
+                <th scope="col" className={th}>کالا</th><th scope="col" className={th}>سایز | رنگ</th><th scope="col" className={th}>تعداد</th>
                 <th scope="col" className={th}>قیمت واحد</th><th scope="col" className={th}>تخفیف</th><th scope="col" className={th}>مبلغ</th>
               </tr></thead>
               <tbody className="divide-y divide-line">
@@ -86,8 +86,7 @@ export function InvoiceScreen({ number }: { number: number }) {
                   return (
                     <tr key={`${l.variantId}-${i}`}>
                       <td className={`${td} break-words`}>{v?.product.name}</td>
-                      <td className={td}><bdi>{f.id(v?.variant.size ?? "")}</bdi></td>
-                      <td className={td}>{v?.variant.color}</td>
+                      <td className={`${td} break-words`}><span className="block"><bdi>{f.id(v?.variant.size ?? "")}</bdi></span><span className="block text-muted">{v?.variant.color}</span></td>
                       <td className={td}><bdi>{f.id(l.qty)}</bdi></td>
                       <td className={td}><bdi>{n(l.unitPrice)}</bdi></td>
                       <td className={td}><bdi>{l.discount ? n(l.discount) : "—"}</bdi></td>
@@ -124,13 +123,13 @@ export function InvoiceScreen({ number }: { number: number }) {
           </article>
         ))}
       </div>
-      <Sheet open={share} onClose={() => setShare(false)} title="ارسال فاکتور">
+      <Sheet open={share} onClose={() => setShare(false)} title={tr("ارسال فاکتور")}>
         <ul className="space-y-1 pt-2">
           {[["واتساپ", "chat"], ["تلگرام", "share"], ["ذخیره در فایل", "download"], ["کپی", "copy"]].map(([name, icon]) => (
-            <li key={name}><button type="button" onClick={() => channel(name)} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-bold hover:bg-soft active:bg-line"><Icon name={icon} className="text-accent" />{name}</button></li>
+            <li key={name}><button type="button" onClick={() => channel(name)} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-bold hover:bg-soft active:bg-line"><Icon name={icon} className="text-accent" />{tr(name)}</button></li>
           ))}
         </ul>
-        <p className="pt-2 text-sm text-muted">برنامه فقط فایل را آماده می‌کند؛ ارسال با خود شماست.</p>
+        <p className="pt-2 text-sm text-muted">{tr("برنامه فقط فایل را آماده می‌کند؛ ارسال با خود شماست.")}</p>
       </Sheet>
     </Screen>
   );

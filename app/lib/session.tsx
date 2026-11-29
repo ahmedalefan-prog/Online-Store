@@ -4,10 +4,24 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { usePathname, useSearchParams } from "next/navigation";
 import { APP_LOCALE, DEFAULT_DIGITS, MONEY_UNITS, type LocaleConfig, type UiLang } from "./format";
 import { makeFmt, type Fmt } from "./fmt";
-import { translate, type T } from "./i18n";
+import { translate, translateFa, type T, type Tr } from "./i18n";
 import { SHOP } from "./fixtures/shop";
 
 export type PinRequest = { reason: string; action: string; onSuccess?: () => void; onCancel?: () => void };
+export type Settings = {
+  /** Minutes in the background before privacy turns back on; null = only when the app restarts. */
+  lockMinutes: number | null;
+  /** App-open lock with the phone's screen lock or fingerprint. */
+  appLock: boolean;
+  pin: string;
+  interval: "weekly" | "monthly";
+  printer: string | null;
+  lowDefault: number;
+  shopName: string;
+  shopPhone: string;
+  shopAddress: string;
+  shopFooter: string;
+};
 export type ToastMsg = { id: number; message: string; tone?: "ok" | "warn" };
 
 type Session = {
@@ -20,6 +34,8 @@ type Session = {
   privacy: boolean;
   setPrivacy: (v: boolean) => void;
   t: T;
+  /** Persian source text in, text in the current UI language out (Arabic dictionary in lib/i18n.ts). */
+  tr: Tr;
   fmt: Fmt;
   /** Persian digits and Persian text always: invoices and labels (docs/screens.md section 0). */
   invFmt: Fmt;
@@ -30,7 +46,10 @@ type Session = {
   closePin: () => void;
   /** Turn privacy off through the PIN sheet, or just on with one tap. */
   togglePrivacy: () => void;
-  settings: { lockMinutes: number; interval: "weekly" | "monthly"; printer: string | null; lowDefault: number; shopName: string; shopPhone: string; shopAddress: string; shopFooter: string };
+  settings: Settings;
+  /** App-open lock: false until the owner passes the lock screen (or `?lock=off` / no lock configured). */
+  appUnlocked: boolean;
+  setAppUnlocked: (v: boolean) => void;
   setSettings: (p: Partial<Session["settings"]>) => void;
   demoOpen: boolean;
   setDemoOpen: (v: boolean) => void;
@@ -60,8 +79,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
   const [demoOpen, setDemoOpen] = useState(false);
   const [resetKey, setResetKey] = useState(0);
-  const [settings, setSettingsState] = useState({
-    lockMinutes: 5, interval: "weekly" as "weekly" | "monthly", printer: SHOP.printer as string | null, lowDefault: 2,
+  const [appUnlocked, setAppUnlocked] = useState<boolean>(() => sp.get("lock") === "off");
+  const [settings, setSettingsState] = useState<Settings>({
+    lockMinutes: sp.get("state") === "auto-lock-custom" ? 45 : sp.get("state") === "auto-lock-restart" ? null : 5, appLock: true, pin: SHOP.pin, interval: "weekly", printer: SHOP.printer, lowDefault: 2,
     shopName: SHOP.name, shopPhone: SHOP.phone, shopAddress: SHOP.address, shopFooter: SHOP.footer,
   });
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -79,6 +99,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const fmt = useMemo(() => makeFmt(cfg), [cfg]);
   const invFmt = useMemo(() => makeFmt({ ...cfg, lang: "fa", digits: "arabext" }), [cfg]);
   const t: T = useCallback((key, params) => translate(lang, key, params), [lang]);
+  const tr: Tr = useCallback((fa, params) => translateFa(lang, fa, params), [lang]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -115,9 +136,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [privacy, toast]);
 
   const value: Session = {
-    lang, setLang: setLangState, digitsMode, setDigitsMode, currency, setCurrency, privacy, setPrivacy, t, fmt, invFmt,
+    lang, setLang: setLangState, digitsMode, setDigitsMode, currency, setCurrency, privacy, setPrivacy, t, tr, fmt, invFmt,
     toast, toastMsg, pin, requestPin, closePin, togglePrivacy,
-    settings, setSettings: (p) => setSettingsState((s) => ({ ...s, ...p })),
+    settings, setSettings: (p) => setSettingsState((s) => ({ ...s, ...p })), appUnlocked, setAppUnlocked,
     demoOpen, setDemoOpen, resetKey, bumpReset: () => setResetKey((k) => k + 1),
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

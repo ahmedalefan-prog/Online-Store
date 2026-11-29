@@ -13,7 +13,7 @@ import type { Method, Order } from "@/lib/types";
 type Result = { notes: { n: number; of: number; amount: number; full: boolean }[]; remaining: number };
 
 export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }: { order: Order; onClose: () => void; initialAmount?: number | null; uiState?: string | null; onPaid?: () => void }) {
-  const { t, fmt } = useSession();
+  const { tr, t, fmt } = useSession();
   const actions = useActions();
   const tot = orderTotals(order);
   const nextInst = order.installments.filter((i) => i.paid < i.amount).sort((a, b) => a.n - b.n)[0];
@@ -31,9 +31,9 @@ export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }:
   });
 
   const over = (amount ?? 0) > tot.remaining;
-  const error = over ? `مبلغ از باقی‌مانده بیشتر است (${fmt.money(tot.remaining)})` : "";
-  const reason = !amount ? "مبلغ پرداخت را وارد کنید" : over ? "مبلغ را کمتر کنید" : "";
-  const label = `ثبت پرداخت ${fmt.money(amount ?? 0)}`;
+  const error = over ? tr("مبلغ از باقی‌مانده بیشتر است ({remaining})", { remaining: fmt.money(tot.remaining) }) : "";
+  const reason = !amount ? tr("مبلغ پرداخت را وارد کنید") : over ? tr("مبلغ را کمتر کنید") : "";
+  const label = tr("ثبت پرداخت {amount}", { amount: fmt.money(amount ?? 0) });
 
   function submit() {
     if (reason || !amount) return;
@@ -43,7 +43,7 @@ export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }:
   }
 
   return (
-    <Sheet open onClose={onClose} title={result ? "پرداخت ثبت شد" : `ثبت پرداخت برای سفارش ${fmt.id(order.number)}`}
+    <Sheet open onClose={onClose} title={result ? tr("پرداخت ثبت شد") : tr("ثبت پرداخت برای سفارش {number}", { number: fmt.id(order.number) })}
       footer={result ? <Button full size="lg" onClick={onClose}>{t("c.close")}</Button> : (
         <div className="space-y-1">
           <Button full size="lg" disabled={!!reason} onClick={submit}>{label}</Button>
@@ -52,24 +52,24 @@ export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }:
       )}>
       {result ? (
         <div className="space-y-3 pt-2">
-          <Notice icon="check">پرداخت ثبت شد<Sep />باقی‌مانده <Money v={result.remaining} /></Notice>
+          <Notice icon="check">{tr("پرداخت ثبت شد")}<Sep />{tr("باقی‌مانده")} <Money v={result.remaining} /></Notice>
           {result.notes.map((n) => (
             <p key={n.n} className="text-sm">
-              {n.full ? `به قسط ${fmt.id(n.n)} اختصاص یافت` : `قسط ${fmt.id(n.n)} به‌طور بخشی پرداخت شد`}<Sep /><Money v={n.amount} />
+              {n.full ? tr("به قسط {n} اختصاص یافت", { n: fmt.id(n.n) }) : tr("قسط {n} به‌طور بخشی پرداخت شد", { n: fmt.id(n.n) })}<Sep /><Money v={n.amount} />
             </p>
           ))}
         </div>
       ) : (
         <div className="space-y-4 pt-2">
-          <KV k="باقی‌مانده" v={<Money v={tot.remaining} />} strong />
-          {nextInst ? <p className="text-sm text-muted">قسط {fmt.id(nextInst.n)} از {fmt.id(nextInst.of)}<Sep /><bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} /></p> : null}
-          <NumberField label="مبلغ پرداخت" value={amount} onChange={setAmount} unit error={error} />
-          <div role="radiogroup" aria-label="روش پرداخت" className="flex flex-wrap gap-2">
+          <KV k={tr("باقی‌مانده")} v={<Money v={tot.remaining} />} strong />
+          {nextInst ? <p className="text-sm text-muted">{tr("قسط")} {fmt.id(nextInst.n)}  {tr("از")} {fmt.id(nextInst.of)}<Sep /><bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} /></p> : null}
+          <NumberField label={tr("مبلغ پرداخت")} value={amount} onChange={setAmount} unit error={error} />
+          <div role="radiogroup" aria-label={tr("روش پرداخت")} className="flex flex-wrap gap-2">
             {(["cash", "card", "transfer"] as Method[]).map((m) => <Chip key={m} selected={method === m} onClick={() => setMethod(m)}>{t(`m.${m}` as Key)}</Chip>)}
           </div>
-          {method === "transfer" ? <TextField label="کد پیگیری یا ۴ رقم آخر کارت" value={ref} onChange={setRef} dir="ltr" /> : null}
-          <DateField label="تاریخ پرداخت" value={date} onChange={(v) => setDate(v > TODAY ? TODAY : v)} />
-          <TextField label="یادداشت" value={note} onChange={setNote} />
+          {method === "transfer" ? <TextField label={tr("کد پیگیری یا ۴ رقم آخر کارت")} value={ref} onChange={setRef} dir="ltr" /> : null}
+          <DateField label={tr("تاریخ پرداخت")} value={date} onChange={(v) => setDate(v > TODAY ? TODAY : v)} />
+          <TextField label={tr("یادداشت")} value={note} onChange={setNote} />
         </div>
       )}
     </Sheet>
@@ -77,27 +77,27 @@ export function PaymentSheet({ order, onClose, initialAmount, uiState, onPaid }:
 }
 
 export function VoidPaymentSheet({ order, paymentId, onClose }: { order: Order; paymentId: string; onClose: () => void }) {
-  const { fmt, toast } = useSession();
+  const { tr, fmt, toast } = useSession();
   const actions = useActions();
   const [reason, setReason] = useState("");
   const [tried, setTried] = useState(false);
   const p = order.payments.find((x) => x.id === paymentId);
   if (!p) return null;
   return (
-    <Sheet open onClose={onClose} tone="danger" title={`ابطال پرداخت ${fmt.dayMonth(p.date)}`}
+    <Sheet open onClose={onClose} tone="danger" title={tr("ابطال پرداخت {p}", { p: fmt.dayMonth(p.date) })}
       footer={<div className="flex gap-2">
         <Button variant="danger" full onClick={() => {
           setTried(true);
           if (!reason.trim()) return;
           actions.voidPayment(order.number, paymentId, reason);
-          toast("پرداخت باطل شد");
+          toast(tr("پرداخت باطل شد"));
           onClose();
-        }}>{`ابطال پرداخت ${fmt.dayMonth(p.date)}`}</Button>
-        <Button variant="secondary" onClick={onClose}>انصراف</Button>
+        }}>{tr("ابطال پرداخت {p}", { p: fmt.dayMonth(p.date) })}</Button>
+        <Button variant="secondary" onClick={onClose}>{tr("انصراف")}</Button>
       </div>}>
       <div className="space-y-3 pt-2">
-        <p className="text-sm text-muted">پرداخت <Money v={p.amount} /> برای سفارش <bdi>{fmt.id(order.number)}</bdi> باطل می‌شود و در فهرست خط می‌خورد.</p>
-        <TextField label="دلیل ابطال (الزامی)" value={reason} onChange={setReason} error={tried && !reason.trim() ? "دلیل ابطال را بنویسید" : ""} />
+        <p className="text-sm text-muted">{tr("پرداخت")} <Money v={p.amount} />  {tr("برای سفارش")} <bdi>{fmt.id(order.number)}</bdi>  {tr("باطل می‌شود و در فهرست خط می‌خورد.")}</p>
+        <TextField label={tr("دلیل ابطال (الزامی)")} value={reason} onChange={setReason} error={tried && !reason.trim() ? tr("دلیل ابطال را بنویسید") : ""} />
       </div>
     </Sheet>
   );

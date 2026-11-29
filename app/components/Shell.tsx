@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useActions } from "@/lib/data/store";
 import { useSession } from "@/lib/session";
@@ -22,19 +22,22 @@ export function DemoBanner() {
 }
 
 export function DemoPanel() {
-  const { t, demoOpen, setDemoOpen, lang, setLang, privacy, setPrivacy, toast, bumpReset } = useSession();
+  const { tr, t, fmt, demoOpen, setDemoOpen, lang, setLang, privacy, setPrivacy, toast, bumpReset, settings, setAppUnlocked } = useSession();
   const actions = useActions();
+  const router = useRouter();
+  const mins = settings.lockMinutes;
   return (
     <Sheet open={demoOpen} onClose={() => setDemoOpen(false)} title={t("demo.title")}>
       <div className="space-y-4 pt-2">
         <div className="space-y-2">
           <p className="text-sm font-semibold">{t("demo.lang")}</p>
-          <Segmented label={t("demo.lang")} value={lang} onChange={setLang} options={[{ value: "fa", label: "فارسی" }, { value: "ar", label: "العربية" }]} />
+          <Segmented label={t("demo.lang")} value={lang} onChange={setLang} options={[{ value: "fa", label: "فارسی" }, { value: "ar", label: tr("العربية") }]} />
         </div>
         <Switch checked={!privacy} onChange={(v) => setPrivacy(!v)} label={t("demo.privacy")} />
-        <p className="text-sm text-muted">{t("demo.pin")}</p>
+        <p className="text-sm text-muted">{t("demo.pin", { pin: fmt.digits(settings.pin) })}</p>
         <div className="flex flex-col gap-2">
-          <Button variant="secondary" icon="lock" onClick={() => { setPrivacy(true); setDemoOpen(false); toast(t("demo.backgroundDone")); }}>{t("demo.background")}</Button>
+          <Button variant="secondary" icon="lock" onClick={() => { setDemoOpen(false); if (mins === null) { toast(t("demo.backgroundNone"), "warn"); return; } setPrivacy(true); toast(t("demo.backgroundDone", { n: fmt.id(mins) })); }}>{t("demo.background", { n: mins === null ? "—" : fmt.id(mins) })}</Button>
+          <Button variant="secondary" icon="fingerprint" onClick={() => { setDemoOpen(false); if (!settings.appLock) { toast(tr("قفل هنگام باز کردن برنامه در تنظیمات خاموش است"), "warn"); return; } setAppUnlocked(false); router.push("/lock/"); }}>{t("demo.lockApp")}</Button>
           <Button variant="secondary" icon="refresh" onClick={() => { actions.reset(); bumpReset(); setDemoOpen(false); toast(t("demo.resetDone")); }}>{t("demo.reset")}</Button>
         </div>
       </div>
@@ -93,15 +96,15 @@ function TabBar({ active }: { active: TabId }) {
 }
 
 export function CreateFab() {
-  const { t, privacy } = useSession();
+  const { tr, t, privacy } = useSession();
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const items = [
-    { href: "/orders/new", label: "سفارش جدید", icon: "orders" },
-    { href: "/quick-sale", label: "فروش سریع", icon: "bolt" },
-    { href: "/purchases/new", label: "دریافت کالا", icon: "truck", lock: true },
-    { href: "/expenses?sheet=add", label: "ثبت هزینه", icon: "wallet" },
-    { href: "/products/new", label: "محصول جدید", icon: "box" },
+    { href: "/orders/new", label: tr("سفارش جدید"), icon: "orders" },
+    { href: "/quick-sale", label: tr("فروش سریع"), icon: "bolt" },
+    { href: "/purchases/new", label: tr("دریافت کالا"), icon: "truck", lock: true },
+    { href: "/expenses?sheet=add", label: tr("ثبت هزینه"), icon: "wallet" },
+    { href: "/products/new", label: tr("محصول جدید"), icon: "box" },
   ];
   return (
     <>

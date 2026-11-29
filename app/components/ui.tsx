@@ -78,8 +78,8 @@ export function Tag({ children, icon, tone = "neutral" }: { children: ReactNode;
 }
 
 export function Money({ v, sensitive, className = "" }: { v: number; sensitive?: boolean; className?: string }) {
-  const { fmt, privacy } = useSession();
-  if (sensitive && privacy) return <span className={className} aria-label="مخفی">••••</span>;
+  const { tr, fmt, privacy } = useSession();
+  if (sensitive && privacy) return <span className={className} aria-label={tr("مخفی")}>••••</span>;
   if (v < 0) return <bdi dir="rtl" className={className}>{"\u2212"}{fmt.money(-v)}</bdi>;
   return <bdi className={className}>{fmt.money(v)}</bdi>;
 }
@@ -114,10 +114,10 @@ export function Field({ label, error, hint, children, id }: { label: string; err
   );
 }
 
-export function TextField({ label, value, onChange, error, hint, placeholder, type = "text", dir, disabled }: { label: string; value: string; onChange: (v: string) => void; error?: string; hint?: string; placeholder?: string; type?: string; dir?: "ltr" | "rtl"; disabled?: boolean }) {
+export function TextField({ label, value, onChange, error, hint, placeholder, type = "text", dir, disabled, inputMode }: { label: string; value: string; onChange: (v: string) => void; error?: string; hint?: string; placeholder?: string; type?: string; dir?: "ltr" | "rtl"; disabled?: boolean; inputMode?: "numeric" | "tel" }) {
   return (
     <Field label={label} error={error} hint={hint}>
-      {(p) => <input {...p} type={type} dir={dir} disabled={disabled} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />}
+      {(p) => <input {...p} type={type} dir={dir} inputMode={inputMode} disabled={disabled} value={value} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />}
     </Field>
   );
 }
@@ -149,12 +149,12 @@ export function NumberField({ label, value, onChange, error, hint, placeholder, 
 }
 
 export function Stepper({ value, onChange, min = 0, max = 99, label }: { value: number; onChange: (v: number) => void; min?: number; max?: number; label: string }) {
-  const { fmt } = useSession();
+  const { tr, fmt } = useSession();
   return (
     <div className="inline-flex items-center rounded-lg border border-line bg-panel" role="group" aria-label={label}>
-      <button type="button" aria-label={`افزایش ${label}`} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-11 items-center justify-center rounded-s-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="plus" size={18} /></button>
+      <button type="button" aria-label={tr("افزایش {label}", { label })} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-11 items-center justify-center rounded-s-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="plus" size={18} /></button>
       <span className="min-w-9 text-center font-bold" aria-live="polite"><bdi>{fmt.id(value)}</bdi></span>
-      <button type="button" aria-label={`کاهش ${label}`} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-11 items-center justify-center rounded-e-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="minus" size={18} /></button>
+      <button type="button" aria-label={tr("کاهش {label}", { label })} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-11 items-center justify-center rounded-e-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="minus" size={18} /></button>
     </div>
   );
 }

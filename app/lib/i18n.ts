@@ -1,6 +1,11 @@
-// One dictionary, two languages. Persian is the master copy. Arabic covers navigation, shared words, Home, Orders,
-// More and Settings; other prototype screens keep Persian text and fall back to it when `lang` is "ar".
+// One dictionary, two languages. Persian is the master copy.
+// - `t("key")`: shared words and the screens written first (keys below).
+// - `tr("متن فارسی")`: every other string; the Persian text is the lookup key and the Arabic text lives in i18n-ar.ts.
+// A string without an Arabic entry shows in Persian, and `npm run check:i18n` lists them.
+// Not translated on purpose: the invoice sheet itself (always Persian), and shop data typed by the owner
+// (product names, colours, customer names).
 import type { UiLang } from "./format";
+import { AR_BY_FA } from "./i18n-ar";
 
 const fa = {
   // navigation
@@ -35,9 +40,11 @@ const fa = {
   "demo.resetDone": "داده‌ها به حالت اول برگشت",
   "demo.lang": "زبان رابط",
   "demo.privacy": "حریم خصوصی بدون رمز",
-  "demo.pin": "رمز نمونه: ۱۲۳۴",
-  "demo.background": "شبیه‌سازی ۵ دقیقه در پس‌زمینه",
-  "demo.backgroundDone": "پس از ۵ دقیقه، حریم خصوصی دوباره روشن شد",
+  "demo.pin": "رمز فعلی: {pin}",
+  "demo.background": "شبیه‌سازی {n} دقیقه در پس‌زمینه",
+  "demo.backgroundDone": "پس از {n} دقیقه، حریم خصوصی دوباره روشن شد",
+  "demo.backgroundNone": "قفل خودکار روی «فقط هنگام راه‌اندازی دوباره» است؛ در پس‌زمینه تغییری نمی‌کند",
+  "demo.lockApp": "شبیه‌سازی بستن و باز کردن برنامه",
   // status
   "st.new": "جدید",
   "st.delivered": "تحویل‌شده",
@@ -62,7 +69,7 @@ const fa = {
   "home.profit": "سود ناخالص",
   "home.sub": "{sales} فروش امروز، {orders} سفارش ثبت‌شده",
   "home.backupOverdue": "آخرین پشتیبان‌گیری {days} روز پیش بود",
-  "home.backupNow": "پشتیبان‌گیری همین حالا",
+  "home.backupNow": "ساخت فایل پشتیبان",
   "home.newOrders": "سفارش‌های جدید",
   "home.debts": "بدهی‌های امروز و معوق",
   "home.debtsSub": "{n} قسط، {sum}",
@@ -117,13 +124,14 @@ const fa = {
   "set.title": "تنظیمات",
   "set.backup": "پشتیبان‌گیری",
   "set.backupLast": "آخرین پشتیبان‌گیری: {date}، موفق",
-  "set.backupNow": "پشتیبان‌گیری همین حالا",
-  "set.backupRunning": "در حال پشتیبان‌گیری از {mb} مگابایت…",
-  "set.backupOk": "پشتیبان‌گیری انجام شد",
-  "set.backupFailed": "پشتیبان‌گیری انجام نشد: اتصال به سرویس پشتیبان برقرار نیست",
-  "set.exportFile": "خروجی به فایل",
-  "set.restore": "بازیابی از پشتیبان",
-  "set.interval": "فاصلهٔ پشتیبان‌گیری",
+  "set.backupNow": "ساخت فایل پشتیبان و ارسال",
+  "set.backupRunning": "در حال ساخت فایل ({mb} مگابایت)…",
+  "set.backupFailed": "ساخت فایل پشتیبان انجام نشد: فضای خالی گوشی کافی نیست",
+  "set.backupCancelled": "فایل ارسال نشد؛ پشتیبان‌گیری ثبت نشد",
+  "set.backupSentTo": "فرستاده‌شده به {app}",
+  "set.backupHelp": "فایل ساخته می‌شود و با منوی اشتراک‌گذاری گوشی (واتساپ، تلگرام، درایو یا هر برنامهٔ دیگر) می‌فرستید. فایل رمزگذاری نشده است.",
+  "set.restore": "بازیابی از فایل",
+  "set.interval": "یادآوری پشتیبان‌گیری",
   "set.weekly": "هفتگی",
   "set.monthly": "ماهانه",
   "set.language": "زبان",
@@ -134,7 +142,18 @@ const fa = {
   "set.digitsLatin": "لاتین",
   "set.privacy": "حریم خصوصی",
   "set.changePin": "تغییر رمز",
-  "set.autoLock": "قفل خودکار بعد از {n} دقیقه",
+  "set.autoLockTitle": "قفل خودکار حریم خصوصی",
+  "set.minutes": "{n} دقیقه",
+  "set.onRestart": "فقط هنگام راه‌اندازی دوباره",
+  "set.customMinutes": "دقیقهٔ دلخواه",
+  "set.customMinutesBad": "عددی بین ۱ تا {max} وارد کنید",
+  "set.customMinutesHint": "بین ۱ تا {max} دقیقه",
+  "set.autoLockOnRestart": "حریم خصوصی فقط وقتی دوباره روشن می‌شود که برنامه بسته و دوباره باز شود.",
+  "set.autoLockAfter": "اگر برنامه {n} دقیقه در پس‌زمینه بماند، حریم خصوصی دوباره روشن می‌شود.",
+  "set.appLock": "قفل هنگام باز کردن برنامه",
+  "set.appLockHelp": "با اثر انگشت یا قفل صفحهٔ گوشی",
+  "set.appLockOn": "قفل هنگام باز کردن روشن شد",
+  "set.appLockOff": "قفل هنگام باز کردن خاموش شد",
   "set.printer": "چاپگر برچسب",
   "set.pair": "جفت‌کردن چاپگر",
   "set.shop": "مشخصات فروشگاه",
@@ -178,9 +197,11 @@ const ar: Partial<Record<Key, string>> = {
   "demo.resetDone": "عادت البيانات إلى الحالة الأولى",
   "demo.lang": "لغة الواجهة",
   "demo.privacy": "الخصوصية بلا رمز",
-  "demo.pin": "الرمز التجريبي: 1234",
-  "demo.background": "محاكاة 5 دقائق في الخلفية",
-  "demo.backgroundDone": "عادت الخصوصية للتفعيل بعد 5 دقائق",
+  "demo.pin": "الرمز الحالي: {pin}",
+  "demo.background": "محاكاة {n} دقيقة في الخلفية",
+  "demo.backgroundDone": "عادت الخصوصية للتفعيل بعد {n} دقيقة",
+  "demo.backgroundNone": "القفل التلقائي مضبوط على «عند إعادة تشغيل التطبيق فقط»؛ لا يتغير شيء في الخلفية",
+  "demo.lockApp": "محاكاة إغلاق التطبيق وفتحه",
   "st.new": "جديد",
   "st.delivered": "تم التسليم",
   "st.cancelled": "ملغى",
@@ -203,7 +224,7 @@ const ar: Partial<Record<Key, string>> = {
   "home.profit": "إجمالي الربح",
   "home.sub": "{sales} مبيعات اليوم، {orders} طلبات مسجّلة",
   "home.backupOverdue": "آخر نسخة احتياطية كانت قبل {days} يوماً",
-  "home.backupNow": "انسخ احتياطياً الآن",
+  "home.backupNow": "إنشاء ملف نسخة احتياطية",
   "home.newOrders": "الطلبات الجديدة",
   "home.debts": "ديون اليوم والمتأخرة",
   "home.debtsSub": "{n} أقساط، {sum}",
@@ -255,13 +276,14 @@ const ar: Partial<Record<Key, string>> = {
   "set.title": "الإعدادات",
   "set.backup": "النسخ الاحتياطي",
   "set.backupLast": "آخر نسخة احتياطية: {date}، ناجحة",
-  "set.backupNow": "انسخ احتياطياً الآن",
-  "set.backupRunning": "جارٍ النسخ الاحتياطي لـ {mb} ميغابايت…",
-  "set.backupOk": "تم النسخ الاحتياطي",
-  "set.backupFailed": "تعذّر النسخ الاحتياطي: لا يوجد اتصال بخدمة النسخ",
-  "set.exportFile": "تصدير إلى ملف",
-  "set.restore": "الاستعادة من نسخة احتياطية",
-  "set.interval": "تكرار النسخ الاحتياطي",
+  "set.backupNow": "إنشاء ملف نسخة احتياطية وإرساله",
+  "set.backupRunning": "جارٍ إنشاء الملف ({mb} ميغابايت)…",
+  "set.backupFailed": "تعذّر إنشاء ملف النسخة الاحتياطية: لا توجد مساحة كافية في الهاتف",
+  "set.backupCancelled": "لم يُرسَل الملف؛ لم تُسجَّل النسخة الاحتياطية",
+  "set.backupSentTo": "أُرسل إلى {app}",
+  "set.backupHelp": "يُنشأ الملف وترسله عبر قائمة المشاركة في الهاتف (واتساب أو تلغرام أو درايف أو أي تطبيق آخر). الملف غير مشفّر.",
+  "set.restore": "الاستعادة من ملف",
+  "set.interval": "تذكير النسخ الاحتياطي",
   "set.weekly": "أسبوعي",
   "set.monthly": "شهري",
   "set.language": "اللغة",
@@ -272,7 +294,18 @@ const ar: Partial<Record<Key, string>> = {
   "set.digitsLatin": "لاتينية",
   "set.privacy": "الخصوصية",
   "set.changePin": "تغيير الرمز",
-  "set.autoLock": "قفل تلقائي بعد {n} دقائق",
+  "set.autoLockTitle": "القفل التلقائي للخصوصية",
+  "set.minutes": "{n} دقيقة",
+  "set.onRestart": "عند إعادة تشغيل التطبيق فقط",
+  "set.customMinutes": "عدد دقائق مخصص",
+  "set.customMinutesBad": "أدخل رقماً بين 1 و{max}",
+  "set.customMinutesHint": "بين 1 و{max} دقيقة",
+  "set.autoLockOnRestart": "تعود الخصوصية للتفعيل فقط عند إغلاق التطبيق وفتحه من جديد.",
+  "set.autoLockAfter": "إذا بقي التطبيق {n} دقيقة في الخلفية تعود الخصوصية للتفعيل.",
+  "set.appLock": "القفل عند فتح التطبيق",
+  "set.appLockHelp": "ببصمة الإصبع أو قفل شاشة الهاتف",
+  "set.appLockOn": "تم تفعيل القفل عند فتح التطبيق",
+  "set.appLockOff": "تم إيقاف القفل عند فتح التطبيق",
   "set.printer": "طابعة الملصقات",
   "set.pair": "إقران الطابعة",
   "set.shop": "بيانات المتجر",
@@ -283,6 +316,14 @@ const ar: Partial<Record<Key, string>> = {
   "set.lowDefault": "حد النقص الافتراضي",
   "set.saved": "تم الحفظ",
 };
+
+/** Persian source text -> current UI language. Persian is the master copy, so it is also the lookup key. */
+export function translateFa(lang: UiLang, fa: string, params?: Record<string, string | number>): string {
+  const raw = (lang === "ar" ? AR_BY_FA[fa] : undefined) ?? fa;
+  if (!params) return raw;
+  return raw.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? ""));
+}
+export type Tr = (fa: string, params?: Record<string, string | number>) => string;
 
 export function translate(lang: UiLang, key: Key, params?: Record<string, string | number>): string {
   const raw = (lang === "ar" ? ar[key] : undefined) ?? fa[key];

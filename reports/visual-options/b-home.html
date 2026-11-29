@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزینه ب: دفتر کل | خانه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F5F7;--surface:#FFFFFF;--text:#1B2430;--muted:#5B6675;--line:#D5DAE1;--rule:#1B2430;--accent:#1E3A5F;--warn:#8A5300;--warn-bg:#FFF3DC;--crit:#B42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#cfd3d9;font-family:'Vazirmatn',system-ui,sans-serif;font-size:14px;line-height:1.7;color:var(--text);font-variant-numeric:tabular-nums}
+.phone{width:100%;max-width:390px;min-height:844px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:14px;height:14px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.sep{color:#9AA4B2;margin-inline:6px;font-style:normal}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 16px;background:var(--surface);border-bottom:1px solid var(--line);min-height:60px}
+.top h1{font-size:16px;font-weight:600;line-height:1.4}
+.top .date{font-size:12px;color:var(--muted);line-height:1.4}
+.tools{display:flex}
+.tools button{width:44px;height:44px;display:grid;place-items:center}
+main{flex:1;padding-bottom:96px}
+.cap{font-size:12px;font-weight:600;color:var(--muted);padding:18px 16px 6px}
+.sheet{background:var(--surface);border-block:1px solid var(--line);padding:4px 16px 12px}
+.hero{padding:12px 0 10px;border-bottom:3px double var(--rule);display:flex;justify-content:space-between;align-items:baseline}
+.hero .l{font-size:14px;font-weight:600}
+.hero .v{font-size:28px;font-weight:600;line-height:1.3}
+.hero .v small{font-size:14px;font-weight:400;color:var(--muted);margin-inline-start:4px}
+.row{display:flex;align-items:baseline;gap:8px;padding:8px 0}
+.row .k{color:var(--muted)}
+.row .dots{flex:1;border-bottom:1.5px dotted #9AA4B2;transform:translateY(-4px)}
+.row .v{font-weight:600}
+.tbl{background:var(--surface);border-block:1px solid var(--line)}
+.tr{display:grid;grid-template-columns:1fr 56px 112px 20px;align-items:center;gap:8px;min-height:56px;padding:6px 16px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.tr:first-child{border-top:0}
+.tr .lab{font-weight:600;font-size:14px;line-height:1.5}
+.tr .lab span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.tr .c{font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}
+.tr .m{font-size:14px;text-align:end}
+.tr .m small{color:var(--muted);font-size:12px}
+.tr .ch{color:var(--muted)}
+.tr.w .c,.tr.w .m{color:var(--warn)}
+.late{color:var(--crit);font-weight:600}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.btn{height:50px;border-radius:6px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;text-decoration:none}
+.btn.p{background:var(--accent);color:#fff}
+.btn.o{border:1.5px solid var(--accent);color:var(--accent);background:var(--surface)}
+.olist{background:var(--surface);border-block:1px solid var(--line)}
+.oh,.or{display:grid;grid-template-columns:44px 1fr 92px 84px;gap:8px;padding:8px 16px;align-items:center}
+.oh{font-size:12px;color:var(--muted);border-bottom:1px solid var(--rule);padding-block:6px}
+.or{border-top:1px solid var(--line);min-height:60px}
+.or:first-of-type{border-top:0}
+.or .n{color:var(--muted);font-size:14px}
+.or .w b{font-weight:600;display:block;line-height:1.4}
+.or .w span{font-size:12px;color:var(--muted)}
+.or .a{font-weight:600;text-align:end;font-size:14px}
+.st{font-size:12px;line-height:1.5;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.st span{display:flex;align-items:center;gap:4px}
+.st .w{color:var(--warn);font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:center;padding-inline-end:16px}
+.head a{color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center;text-decoration:none}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:12px;color:var(--muted)}
+.foot a{color:var(--accent);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}
+.dock{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line)}
+.fab{position:absolute;top:-62px;inset-inline-end:16px;height:46px;padding:0 16px;border-radius:6px;background:var(--accent);color:#fff;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px}
+.tabs{display:flex}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);text-decoration:none;min-height:56px;justify-content:center;border-top:3px solid transparent;margin-top:-1px}
+.tabs a.on{color:var(--accent);font-weight:600;border-top-color:var(--accent)}
+.tabs a.c{color:var(--text);font-weight:600;background:#EEF0F3}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="orders" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.6 3.4M6.5 7.6A14 14 0 0 0 2.5 12c1 2 4.5 6 9.5 6 1.5 0 2.8-.4 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></symbol>
+</defs></svg>
+
+<div class="phone">
+<header class="top">
+  <div><h1>بوتیک یاس</h1><p class="date">یکشنبه ۸ آذر ۱۴۰۵</p></div>
+  <div class="tools">
+    <button aria-label="جستجو"><svg class="i"><use href="#search"/></svg></button>
+    <button aria-label="حریم خصوصی روشن است، برای دیدن سود رمز لازم است"><svg class="i"><use href="#eyeoff"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <p class="cap">صورت‌حساب امروز ۱۴۰۵/۰۹/۰۸</p>
+  <section class="sheet">
+    <div class="hero"><span class="l">فروش خالص</span><span class="v">۵٬۸۵۰٬۰۰۰ <small>تومان</small></span></div>
+    <div class="row"><span class="k">سود ناخالص</span><span class="dots"></span><span class="v">••••</span></div>
+    <div class="row"><span class="k">فروش انجام‌شده</span><span class="dots"></span><span class="v">۳</span></div>
+    <div class="row"><span class="k">سفارش ثبت‌شده</span><span class="dots"></span><span class="v">۴</span></div>
+  </section>
+
+  <p class="cap">نیازمند پیگیری</p>
+  <div class="tbl">
+    <a class="tr" href="#">
+      <span class="lab">سفارش‌های جدید<span>منتظر تحویل</span></span>
+      <span class="c">۳</span><span class="m"></span>
+      <svg class="i ch"><use href="#chev"/></svg>
+    </a>
+    <a class="tr w" href="#">
+      <span class="lab" style="color:var(--text)">بدهی‌های امروز و معوق<span><span class="late">۲ قسط معوق</span></span></span>
+      <span class="c"><svg class="i s"><use href="#alert"/></svg>۳</span><span class="m">۱٬۴۰۰٬۰۰۰ <small>تومان</small></span>
+      <svg class="i ch"><use href="#chev"/></svg>
+    </a>
+    <a class="tr w" href="#">
+      <span class="lab" style="color:var(--text)">کمبود موجودی<span>زیر حد مجاز</span></span>
+      <span class="c"><svg class="i s"><use href="#alert"/></svg>۷</span><span class="m"></span>
+      <svg class="i ch"><use href="#chev"/></svg>
+    </a>
+  </div>
+
+  <div class="btns">
+    <a class="btn p" href="#"><svg class="i"><use href="#orders"/></svg>سفارش جدید</a>
+    <a class="btn o" href="#"><svg class="i"><use href="#zap"/></svg>فروش سریع</a>
+  </div>
+
+  <div class="head"><p class="cap">آخرین سفارش‌ها</p><a href="#">همه سفارش‌ها</a></div>
+  <div class="olist">
+    <div class="oh"><span>شماره</span><span>مشتری</span><span style="text-align:end">مبلغ (تومان)</span><span>وضعیت</span></div>
+    <div class="or">
+      <span class="n">۱۰۵۲</span>
+      <span class="w"><b>الهام صادقی</b><span>۱ کالا<i class="sep">|</i>تلگرام</span></span>
+      <span class="a">۲٬۱۰۰٬۰۰۰</span>
+      <span class="st"><span><svg class="i s"><use href="#dot"/></svg>جدید</span><span class="w"><svg class="i s"><use href="#alert"/></svg>پرداخت‌نشده</span></span>
+    </div>
+    <div class="or">
+      <span class="n">۱۰۵۱</span>
+      <span class="w"><b>بدون مشتری</b><span>۱ کالا<i class="sep">|</i>فروش سریع</span></span>
+      <span class="a">۱٬۲۶۰٬۰۰۰</span>
+      <span class="st"><span><svg class="i s"><use href="#check"/></svg>تحویل‌شده</span><span><svg class="i s"><use href="#check"/></svg>پرداخت‌شده</span></span>
+    </div>
+    <div class="or">
+      <span class="n">۱۰۵۰</span>
+      <span class="w"><b>بدون مشتری</b><span>۱ کالا<i class="sep">|</i>فروش سریع</span></span>
+      <span class="a">۱٬۸۹۰٬۰۰۰</span>
+      <span class="st"><span><svg class="i s"><use href="#check"/></svg>تحویل‌شده</span><span><svg class="i s"><use href="#check"/></svg>پرداخت‌شده</span></span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳</span>
+    <a href="#">بستن حساب امروز</a>
+  </div>
+</main>
+
+<nav class="dock" aria-label="بخش‌های برنامه">
+  <button class="fab" aria-label="ایجاد سفارش، فروش، خرید یا هزینه"><svg class="i"><use href="#plus"/></svg>ایجاد</button>
+  <div class="tabs">
+    <a href="#" class="on" aria-current="page"><svg class="i"><use href="#home"/></svg>خانه</a>
+    <a href="#"><svg class="i"><use href="#orders"/></svg>سفارش‌ها</a>
+    <a href="#" class="c"><svg class="i"><use href="#zap"/></svg>فروش سریع</a>
+    <a href="#"><svg class="i"><use href="#box"/></svg>محصولات</a>
+    <a href="#"><svg class="i"><use href="#grid"/></svg>بیشتر</a>
+  </div>
+</nav>
+</div>
+</body>
+</html>

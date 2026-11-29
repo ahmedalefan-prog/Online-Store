@@ -11,7 +11,7 @@ import { diffDays, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
 
 export default function MorePage() {
-  const { t, fmt, privacy, setDemoOpen } = useSession();
+  const { tr, t, fmt, privacy, setDemoOpen } = useSession();
   const q = useQ();
   const data = useData();
   const overdue = q.get("state") === "backup-overdue";
@@ -23,7 +23,7 @@ export default function MorePage() {
       <Section title={t("more.sales")}>
         <Divided>
           <Row href="/customers" icon="user" end={<bdi>{fmt.id(CUSTOMER_COUNT)}</bdi>}>{t("more.customers")}</Row>
-          <Row href="/debts" icon="coins" end={`${fmt.id(due)} قسط`}>{t("more.debts")}</Row>
+          <Row href="/debts" icon="coins" end={tr("{due} قسط", { due: fmt.id(due) })}>{t("more.debts")}</Row>
         </Divided>
       </Section>
       <Section title={t("more.stock")}>
@@ -45,7 +45,7 @@ export default function MorePage() {
       <Section title={t("more.data")}>
         <Divided>
           <Row href="/import-export" icon="download">{t("more.import")}</Row>
-          <Row href="/backup" icon="cloud" end={overdue ? <><Icon name="alert" size={18} className="text-warn" />{t("more.daysAgo", { n: fmt.id(days) })}</> : null}>{t("more.backup")}</Row>
+          <Row href="/settings" icon="archive" end={overdue ? <><Icon name="alert" size={18} className="text-warn" />{t("more.daysAgo", { n: fmt.id(days) })}</> : null}>{t("more.backup")}</Row>
         </Divided>
       </Section>
       <Section>

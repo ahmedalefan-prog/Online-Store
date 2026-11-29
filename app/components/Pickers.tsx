@@ -21,8 +21,9 @@ function SearchBox({ value, onChange, placeholder, label }: { value: string; onC
 }
 
 /** Product, then a size (rows) x colour (columns) grid showing available quantity. Cells at 0 stay selectable (oversell path). */
-export function VariantPicker({ open, onClose, onPick, hideStock, title = "انتخاب کالا" }: { open: boolean; onClose: () => void; onPick: (p: Product, v: Variant) => void; hideStock?: boolean; title?: string }) {
-  const { fmt } = useSession();
+export function VariantPicker({ open, onClose, onPick, hideStock, title }: { open: boolean; onClose: () => void; onPick: (p: Product, v: Variant) => void; hideStock?: boolean; title?: string }) {
+  const { tr, fmt } = useSession();
+  title ??= tr("انتخاب کالا");
   const { products } = useData();
   const [text, setText] = useState("");
   const [pid, setPid] = useState<string | null>(null);
@@ -36,12 +37,12 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
     <Sheet open={open} onClose={close} title={product ? product.name : title}>
       {product ? (
         <div className="space-y-3 pt-2">
-          <button type="button" onClick={() => setPid(null)} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent"><Icon name="back" size={18} />همهٔ محصولات</button>
-          <p className="text-sm text-muted">قیمت: <Money v={product.price} /></p>
+          <button type="button" onClick={() => setPid(null)} className="inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent"><Icon name="back" size={18} />{tr("همهٔ محصولات")}</button>
+          <p className="text-sm text-muted">{tr("قیمت:")} <Money v={product.price} /></p>
           <div className="overflow-x-auto">
             <table className="w-full border-separate border-spacing-1 text-center text-sm">
               <thead>
-                <tr><th scope="col"><span className="sr-only">سایز / رنگ</span></th>{product.colors.map((c) => <th key={c} scope="col" className="px-1 text-xs font-bold text-muted">{c}</th>)}</tr>
+                <tr><th scope="col"><span className="sr-only">{tr("سایز / رنگ")}</span></th>{product.colors.map((c) => <th key={c} scope="col" className="px-1 text-xs font-bold text-muted">{c}</th>)}</tr>
               </thead>
               <tbody>
                 {product.sizes.map((s) => (
@@ -52,11 +53,11 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
                       const av = available(v);
                       return (
                         <td key={c}>
-                          <button type="button" onClick={() => { onPick(product, v); close(); }} aria-label={`${s} ${c}${hideStock ? "" : `، موجود ${av}`}`}
+                          <button type="button" onClick={() => { onPick(product, v); close(); }} aria-label={`${s} ${c}${hideStock ? "" : tr("، موجود {av}", { av })}`}
                             className={`flex min-h-11 w-full min-w-14 flex-col items-center justify-center rounded-lg border px-1 ${av <= 0 ? "border-dashed border-muted bg-surface text-muted" : isLow(v) ? "border-warn bg-warn-soft text-warn" : "border-line bg-panel"} hover:bg-soft active:bg-line`}>
                             {hideStock ? <Icon name="plus" size={16} /> : <span className="font-bold"><bdi>{fmt.id(Math.max(av, 0))}</bdi></span>}
-                            {!hideStock && av <= 0 ? <span className="text-[10px] leading-none">ناموجود</span> : null}
-                            {!hideStock && av > 0 && isLow(v) ? <span className="text-[10px] leading-none">کم</span> : null}
+                            {!hideStock && av <= 0 ? <span className="text-[10px] leading-none">{tr("ناموجود")}</span> : null}
+                            {!hideStock && av > 0 && isLow(v) ? <span className="text-[10px] leading-none">{tr("کم")}</span> : null}
                           </button>
                         </td>
                       );
@@ -69,7 +70,7 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
         </div>
       ) : (
         <div className="space-y-2 pt-2">
-          <SearchBox value={text} onChange={setText} placeholder="نام محصول یا بارکد" label="variant" />
+          <SearchBox value={text} onChange={setText} placeholder={tr("نام محصول یا بارکد")} label="variant" />
           <ul className="divide-y divide-line">
             {list.map((p) => (
               <li key={p.id}>
@@ -80,7 +81,7 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
                 </button>
               </li>
             ))}
-            {list.length === 0 ? <li className="py-6 text-center text-muted">محصولی پیدا نشد</li> : null}
+            {list.length === 0 ? <li className="py-6 text-center text-muted">{tr("محصولی پیدا نشد")}</li> : null}
           </ul>
         </div>
       )}
@@ -89,6 +90,7 @@ export function VariantPicker({ open, onClose, onPick, hideStock, title = "ان�
 }
 
 export function CustomerPicker({ open, onClose, onPick, initialNew }: { open: boolean; onClose: () => void; onPick: (c: Customer) => void; initialNew?: { name: string; phone: string } }) {
+  const { tr } = useSession();
   const { customers } = useData();
   const actions = useActions();
   const [text, setText] = useState("");
@@ -104,41 +106,42 @@ export function CustomerPicker({ open, onClose, onPick, initialNew }: { open: bo
   }, [customers, text]);
   const close = () => { setCreating(false); onClose(); };
   return (
-    <Sheet open={open} onClose={close} title={creating ? "مشتری جدید" : "انتخاب مشتری"}>
+    <Sheet open={open} onClose={close} title={creating ? tr("مشتری جدید") : tr("انتخاب مشتری")}>
       {creating ? (
         <div className="space-y-3 pt-2">
-          <TextField label="نام مشتری" value={name} onChange={(v) => { setName(v); setErr(""); }} error={err} />
-          <TextField label="شمارهٔ تلفن" value={phone} onChange={setPhone} dir="ltr" hint="مثال: ۰۹۱۲۱۲۳۴۵۶۷" />
+          <TextField label={tr("نام مشتری")} value={name} onChange={(v) => { setName(v); setErr(""); }} error={err} />
+          <TextField label={tr("شمارهٔ تلفن")} value={phone} onChange={setPhone} dir="ltr" hint={tr("مثال: ۰۹۱۲۱۲۳۴۵۶۷")} />
           {dup ? (
-            <Notice tone="warn" action={<Button size="sm" onClick={() => { onPick(dup); close(); }}>استفاده از {dup.name}</Button>}>
-              این شماره قبلاً ثبت شده: {dup.name}. استفاده شود؟
+            <Notice tone="warn" action={<Button size="sm" onClick={() => { onPick(dup); close(); }}>{tr("استفاده از")} {dup.name}</Button>}>
+              
+              {tr("این شماره قبلاً ثبت شده:")} {dup.name}{tr(". استفاده شود؟")}
             </Notice>
           ) : null}
           <div className="flex gap-2 pt-1">
             <Button full disabled={!!dup} onClick={() => {
-              if (!name.trim()) { setErr("نام مشتری را وارد کنید"); return; }
+              if (!name.trim()) { setErr(tr("نام مشتری را وارد کنید")); return; }
               const c = actions.addCustomer(name.trim(), phoneNorm || undefined);
               onPick(c); close();
-            }}>ذخیرهٔ مشتری</Button>
-            <Button variant="secondary" onClick={() => setCreating(false)}>بازگشت</Button>
+            }}>{tr("ذخیرهٔ مشتری")}</Button>
+            <Button variant="secondary" onClick={() => setCreating(false)}>{tr("بازگشت")}</Button>
           </div>
-          {dup ? <p className="text-sm text-muted">برای ثبت مشتری جدید، شمارهٔ دیگری وارد کنید.</p> : null}
+          {dup ? <p className="text-sm text-muted">{tr("برای ثبت مشتری جدید، شمارهٔ دیگری وارد کنید.")}</p> : null}
         </div>
       ) : (
         <div className="space-y-2 pt-2">
-          <SearchBox value={text} onChange={setText} placeholder="نام یا شمارهٔ تلفن" label="customer" />
-          <button type="button" onClick={() => setCreating(true)} className="flex min-h-12 w-full items-center gap-2 rounded-lg px-1 font-bold text-accent hover:bg-soft"><Icon name="plus" size={20} />مشتری جدید</button>
-          {!text ? <p className="text-xs font-bold text-muted">مشتریان اخیر</p> : null}
+          <SearchBox value={text} onChange={setText} placeholder={tr("نام یا شمارهٔ تلفن")} label="customer" />
+          <button type="button" onClick={() => setCreating(true)} className="flex min-h-12 w-full items-center gap-2 rounded-lg px-1 font-bold text-accent hover:bg-soft"><Icon name="plus" size={20} />{tr("مشتری جدید")}</button>
+          {!text ? <p className="text-xs font-bold text-muted">{tr("مشتریان اخیر")}</p> : null}
           <ul className="divide-y divide-line">
             {list.slice(0, 10).map((c) => (
               <li key={c.id}>
                 <button type="button" onClick={() => { onPick(c); close(); }} className="flex min-h-14 w-full items-center gap-3 py-2 text-start hover:bg-soft">
                   <span className="flex size-10 items-center justify-center rounded-full bg-soft text-muted"><Icon name="user" size={20} /></span>
-                  <span className="min-w-0 flex-1"><span className="block font-bold">{c.name}</span><span className="text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : "بدون شماره"}<Sep />{c.city}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block font-bold">{c.name}</span><span className="text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : tr("بدون شماره")}<Sep />{c.city}</span></span>
                 </button>
               </li>
             ))}
-            {list.length === 0 ? <li className="py-6 text-center text-muted">مشتری پیدا نشد؛ «مشتری جدید» را بزنید</li> : null}
+            {list.length === 0 ? <li className="py-6 text-center text-muted">{tr("مشتری پیدا نشد؛ «مشتری جدید» را بزنید")}</li> : null}
           </ul>
         </div>
       )}
@@ -148,21 +151,21 @@ export function CustomerPicker({ open, onClose, onPick, initialNew }: { open: bo
 
 /** Amount or percent of a base amount. Applies as a whole-Toman amount. */
 export function DiscountEditor({ open, onClose, base, current, onApply, title }: { open: boolean; onClose: () => void; base: number; current: number; onApply: (amount: number) => void; title: string }) {
-  const { fmt } = useSession();
+  const { tr, fmt } = useSession();
   const [mode, setMode] = useState<"amount" | "percent">("amount");
   const [v, setV] = useState<number | null>(current || null);
   const amount = mode === "percent" ? Math.round(((v ?? 0) / 100) * base) : v ?? 0;
-  const err = amount > base ? "تخفیف از مبلغ بیشتر است" : mode === "percent" && (v ?? 0) > 100 ? "درصد نمی‌تواند بیشتر از ۱۰۰ باشد" : "";
+  const err = amount > base ? tr("تخفیف از مبلغ بیشتر است") : mode === "percent" && (v ?? 0) > 100 ? tr("درصد نمی‌تواند بیشتر از ۱۰۰ باشد") : "";
   return (
     <Sheet open={open} onClose={onClose} title={title} footer={
       <div className="flex gap-2">
-        <Button full disabled={!!err} onClick={() => { onApply(amount); onClose(); }}>{`اعمال تخفیف ${fmt.money(amount)}`}</Button>
-        {current > 0 ? <Button variant="secondary" onClick={() => { onApply(0); onClose(); }}>حذف تخفیف</Button> : null}
+        <Button full disabled={!!err} onClick={() => { onApply(amount); onClose(); }}>{tr("اعمال تخفیف {amount}", { amount: fmt.money(amount) })}</Button>
+        {current > 0 ? <Button variant="secondary" onClick={() => { onApply(0); onClose(); }}>{tr("حذف تخفیف")}</Button> : null}
       </div>
     }>
       <div className="space-y-3 pt-2">
-        <Segmented label="نوع تخفیف" value={mode} onChange={(m) => { setMode(m); setV(null); }} options={[{ value: "amount", label: "مبلغ" }, { value: "percent", label: "درصد" }]} />
-        <NumberField label={mode === "amount" ? "مبلغ تخفیف" : "درصد تخفیف"} value={v} onChange={setV} unit={mode === "amount"} error={err} hint={`مبلغ پایه: ${fmt.money(base)}`} />
+        <Segmented label={tr("نوع تخفیف")} value={mode} onChange={(m) => { setMode(m); setV(null); }} options={[{ value: "amount", label: tr("مبلغ") }, { value: "percent", label: tr("درصد") }]} />
+        <NumberField label={mode === "amount" ? tr("مبلغ تخفیف") : tr("درصد تخفیف")} value={v} onChange={setV} unit={mode === "amount"} error={err} hint={tr("مبلغ پایه: {base}", { base: fmt.money(base) })} />
       </div>
     </Sheet>
   );

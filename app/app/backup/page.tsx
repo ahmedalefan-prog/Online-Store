@@ -1,4 +1,14 @@
-import { Placeholder } from "@/components/Placeholder";
+"use client";
+// S30 is folded into Settings (backup section): this route only forwards there.
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { Screen, DetailHeader } from "@/components/Shell";
+import { Empty } from "@/components/ui";
+import { useSession } from "@/lib/session";
+
 export default function Page() {
-  return <Placeholder title="پشتیبان‌گیری و بازیابی" purpose="آخرین پشتیبان، زمان‌بندی و بازیابی از ابر یا فایل." bullets={["آخرین پشتیبان و وضعیت", "هفتگی یا ماهانه", "پشتیبان‌گیری همین حالا و خروجی به فایل", "بازیابی از ابر یا فایل (نیاز به رمز پشتیبان)"]} />;
+  const { tr } = useSession();
+  const router = useRouter();
+  useEffect(() => { router.replace("/settings/"); }, [router]);
+  return <Screen header={<DetailHeader title={tr("پشتیبان‌گیری")} backHref="/more" />}><Empty text={tr("در حال رفتن به تنظیمات پشتیبان‌گیری…")} icon="archive" /></Screen>;
 }

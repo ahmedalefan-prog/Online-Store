@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 2 — Concept and prototype sent to the user for review (design-freeze gate). Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
+Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file shared via share sheet, app-open lock, forgot-PIN, first-run setup, full Arabic UI, invoice fix). Three visual directions sent (A ویترین, B دفتر کل, C میز کار; designer recommends B). Waiting for the owner's pick. Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -79,6 +79,17 @@ Phase 2 — Concept and prototype sent to the user for review (design-freeze gat
 ## Decisions (settled — do not reopen without the user)
 | Date | Decision | Why | Ref |
 |---|---|---|---|
+| 2026-11-29 | Order has two statuses: delivery (new → delivered / cancelled) and payment (unpaid / partial / paid) | Delivery on credit and partial payment before delivery | concept review, A1 accepted |
+| 2026-11-29 | WhatsApp order counts as a sale on delivery; quick sale on save; payments on the day received | Owner accepted | A2 |
+| 2026-11-29 | Supplier purchases recorded as paid at receipt; no supplier credit in v1 | Owner accepted | A13 |
+| 2026-11-29 | Close-the-day cash formula with opening cash and cash taken out | Owner accepted | A14 |
+| 2026-11-29 | Privacy mode auto-lock time is freely configurable in Settings (replaces fixed 5 minutes) | Owner's correction | concept review |
+| 2026-11-29 | Backups are NOT encrypted and have no backup password | Owner's correction | replaces A16 |
+| 2026-11-29 | Backup destination = a file the owner shares anywhere (WhatsApp, Telegram, Drive…) via the phone's share sheet; no cloud service integration | Owner's correction | replaces "cloud backup" |
+| 2026-11-29 | App-open lock: yes (in addition to privacy PIN) | Owner ticked the phone-loss risk | concept review |
+| 2026-11-29 | Forgotten PIN reset via the phone's screen lock (fingerprint/pattern) | Owner ticked | concept review |
+| 2026-11-29 | No undo for "delivered"; correct via a return | Owner accepted | A11 |
+| 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
 
 ## Protected contracts
 Changing these needs an ADR and the user's approval, never as part of a bug fix:
@@ -88,11 +99,12 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
-- Known MINOR for the revision round: invoice table, 'فری‌سایز' overlaps the colour column at 390 px.
 - Fix loops so far: 1 (middle-dot separator read as Persian zero, found by orchestrator review).
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
+- Expected cash in close-the-day under privacy mode: owner did not answer; stays visible (default) unless he says otherwise.
+- Owner wants to see visual design proposals before the freeze (moved earlier than Phase 4 for this project).
 To confirm at the design freeze (analyst assumptions that change behaviour; the prototype uses the assumption until then):
 - A1: order status (new → delivered / cancelled) separate from payment status (unpaid / partial / paid), replacing the single "new → paid → delivered".
 - A2: a WhatsApp order counts as a sale when delivered; quick sale when saved.

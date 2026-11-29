@@ -17,7 +17,7 @@ const PAYS: PayStatus[] = ["unpaid", "partial", "paid"];
 const SOURCES: Source[] = ["whatsapp", "telegram", "walkin", "instagram"];
 
 export default function OrdersPage() {
-  const { t, fmt } = useSession();
+  const { tr, t, fmt } = useSession();
   const q = useQ();
   const data = useData();
   const state = q.get("state");
@@ -64,7 +64,7 @@ export default function OrdersPage() {
             className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-[15px] placeholder:text-muted" />
         </div>
       </div>
-      <div role="group" aria-label="فیلترها" className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
+      <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
         {STATUSES.map((s) => <Chip key={s} selected={status === s} onClick={() => setStatus(status === s ? null : s)}>{t(`st.${s}` as Key)}</Chip>)}
         <span className="h-6 w-px shrink-0 bg-line" aria-hidden="true" />
         {PAYS.map((s) => <Chip key={s} selected={pay === s} onClick={() => setPay(pay === s ? null : s)}>{t(`pay.${s}` as Key)}</Chip>)}
@@ -85,7 +85,7 @@ export default function OrdersPage() {
           {groups.map(([date, rows]) => (
             <section key={date} aria-label={fmt.date(date)}>
               <h2 className="mb-1 text-sm font-bold text-muted">
-                {date === TODAY ? `${t("c.today")}، ` : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
+                {date === TODAY ? tr("{today}، ", { today: t("c.today") }) : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
               </h2>
               <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
                 {rows.map((o) => <OrderRow key={o.number} order={o} customer={data.customers.find((c) => c.id === o.customerId)} />)}

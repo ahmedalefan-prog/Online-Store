@@ -1,28 +1,25 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
 import { OrderRow } from "@/components/OrderBits";
 import { Icon } from "@/components/Icon";
 import { Screen, TabHeader } from "@/components/Shell";
 import { Button, Empty, Money, Notice, Panel, Section, Tag, Sep } from "@/components/ui";
 import { dueRows } from "@/lib/data/orders";
 import { lowVariants } from "@/lib/data/products";
-import { useActions, useData } from "@/lib/data/store";
+import { useData } from "@/lib/data/store";
 import { DAY, HOME, SHOP } from "@/lib/fixtures/shop";
 import { diffDays, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
 
 export default function HomePage() {
-  const { t, fmt, toast } = useSession();
+  const { t, fmt } = useSession();
   const q = useQ();
   const state = q.get("state");
   const data = useData();
-  const actions = useActions();
-  const [backedUp, setBackedUp] = useState(false);
   const empty = state === "empty";
   const dayClosed = state === "day-closed" || data.dayClosedAt !== null;
-  const lastBackup = state === "backup-overdue" && !backedUp ? SHOP.overdueBackup : data.lastBackup;
-  const overdue = state === "backup-overdue" && !backedUp;
+  const lastBackup = state === "backup-overdue" ? SHOP.overdueBackup : data.lastBackup;
+  const overdue = state === "backup-overdue";
   const days = diffDays(TODAY, SHOP.overdueBackup);
 
   const newCount = data.orders.filter((o) => o.status === "new").length;
@@ -35,7 +32,7 @@ export default function HomePage() {
     <Screen header={<TabHeader title={t("home.title")} />} tab="home" fab>
       {overdue ? (
         <div className="px-4 pt-3">
-          <Notice tone="warn" icon="cloud" action={<Button size="sm" variant="secondary" onClick={() => { actions.backupDone(); setBackedUp(true); toast("پشتیبان‌گیری انجام شد"); }}>{t("home.backupNow")}</Button>}>
+          <Notice tone="warn" action={<Button size="sm" variant="secondary" href="/settings">{t("home.backupNow")}</Button>}>
             {t("home.backupOverdue", { days: fmt.id(days) })}
           </Notice>
         </div>

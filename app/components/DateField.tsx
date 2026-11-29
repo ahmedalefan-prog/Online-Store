@@ -5,7 +5,7 @@ import { useSession } from "@/lib/session";
 
 /** Solar Hijri date picker made of three native selects (accessible, 44 px, works offline). */
 export function DateField({ label, value, onChange, minYear = 1404, maxYear = 1406 }: { label: string; value: string; onChange: (v: string) => void; minYear?: number; maxYear?: number }) {
-  const { fmt } = useSession();
+  const { tr, fmt } = useSession();
   const id = useId();
   const [y, m, d] = parse(value);
   const set = (ny: number, nm: number, nd: number) => onChange(`${ny}/${pad(nm)}/${pad(Math.min(nd, daysInMonth(ny, nm)))}`);
@@ -15,13 +15,13 @@ export function DateField({ label, value, onChange, minYear = 1404, maxYear = 14
     <fieldset className="space-y-1">
       <legend className="text-sm font-bold">{label}</legend>
       <div className="grid grid-cols-[1fr_1.6fr_1.2fr] gap-2">
-        <select aria-label={`${label}: روز`} id={`${id}-d`} className={cls} value={d} onChange={(e) => set(y, m, Number(e.target.value))}>
+        <select aria-label={tr("{label}: روز", { label })} id={`${id}-d`} className={cls} value={d} onChange={(e) => set(y, m, Number(e.target.value))}>
           {Array.from({ length: daysInMonth(y, m) }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{fmt.digits(n)}</option>)}
         </select>
-        <select aria-label={`${label}: ماه`} className={cls} value={m} onChange={(e) => set(y, Number(e.target.value), d)}>
+        <select aria-label={tr("{label}: ماه", { label })} className={cls} value={m} onChange={(e) => set(y, Number(e.target.value), d)}>
           {MONTHS_FA.map((n, i) => <option key={n} value={i + 1}>{n}</option>)}
         </select>
-        <select aria-label={`${label}: سال`} className={cls} value={y} onChange={(e) => set(Number(e.target.value), m, d)}>
+        <select aria-label={tr("{label}: سال", { label })} className={cls} value={y} onChange={(e) => set(Number(e.target.value), m, d)}>
           {years.map((n) => <option key={n} value={n}>{fmt.digits(n)}</option>)}
         </select>
       </div>

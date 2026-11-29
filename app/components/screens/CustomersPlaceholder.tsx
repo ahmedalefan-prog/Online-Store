@@ -4,12 +4,14 @@ import { Divided, Row, Section } from "@/components/ui";
 import { customerDebt } from "@/lib/data/orders";
 import { useData } from "@/lib/data/store";
 import { Money } from "@/components/ui";
+import { useSession } from "@/lib/session";
 
 export function CustomersPlaceholder() {
+  const { tr } = useSession();
   const { customers, orders } = useData();
   return (
-    <Placeholder title="مشتریان" purpose="فهرست مشتریان با مانده بدهی و فیلتر «بدهکار» و «معوق»." bullets={["جستجو با نام یا تلفن", "فیلتر: دارای بدهی، معوق", "افزودن مشتری"]}>
-      <Section title="نمونه مشتریان (برای ورود به صفحهٔ مشتری)">
+    <Placeholder title={tr("مشتریان")} purpose={tr("فهرست مشتریان با مانده بدهی و فیلتر «بدهکار» و «معوق».")} bullets={[tr("جستجو با نام یا تلفن"), tr("فیلتر: دارای بدهی، معوق"), tr("افزودن مشتری")]}>
+      <Section title={tr("نمونه مشتریان (برای ورود به صفحهٔ مشتری)")}>
         <Divided>
           {customers.slice(0, 10).map((c) => {
             const d = customerDebt(orders, c.id);

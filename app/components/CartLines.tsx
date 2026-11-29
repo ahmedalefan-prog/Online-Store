@@ -11,7 +11,7 @@ import { IconButton, Money, Notice, Stepper, Switch, Thumb, Sep } from "./ui";
 export const lineTotal = (l: OrderLine) => l.qty * l.unitPrice - l.discount;
 
 export function CartLines({ lines, onChange, allowNegative, onAllowNegative, flash }: { lines: OrderLine[]; onChange: (l: OrderLine[]) => void; allowNegative: boolean; onAllowNegative: (v: boolean) => void; flash?: { id: string; n: number } | null }) {
-  const { fmt } = useSession();
+  const { tr, fmt } = useSession();
   const { products } = useData();
   const [editing, setEditing] = useState<number | null>(null);
   const set = (i: number, patch: Partial<OrderLine>) => onChange(lines.map((l, k) => (k === i ? { ...l, ...patch } : l)));
@@ -31,20 +31,20 @@ export function CartLines({ lines, onChange, allowNegative, onAllowNegative, fla
                   <p className="truncate font-bold">{f.product.name}</p>
                   <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}<Sep /><Money v={l.unitPrice} /></p>
                 </div>
-                <IconButton icon="trash" label={`حذف ${f.product.name}`} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
+                <IconButton icon="trash" label={tr("حذف {name}", { name: f.product.name })} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <Stepper label={`تعداد ${f.product.name}`} value={l.qty} min={1} onChange={(v) => set(i, { qty: v })} />
+                <Stepper label={tr("تعداد {name}", { name: f.product.name })} value={l.qty} min={1} onChange={(v) => set(i, { qty: v })} />
                 <div className="text-end">
-                  {l.discount > 0 ? <p className="text-xs text-muted">تخفیف: <Money v={l.discount} /></p> : null}
+                  {l.discount > 0 ? <p className="text-xs text-muted">{tr("تخفیف:")} <Money v={l.discount} /></p> : null}
                   <p className="font-bold"><Money v={lineTotal(l)} /></p>
                 </div>
               </div>
-              <button type="button" onClick={() => setEditing(i)} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent"><Icon name="tag" size={16} />{l.discount > 0 ? "ویرایش تخفیف" : "تخفیف"}</button>
+              <button type="button" onClick={() => setEditing(i)} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent"><Icon name="tag" size={16} />{l.discount > 0 ? tr("ویرایش تخفیف") : tr("تخفیف")}</button>
               {over ? (
                 <div className="mt-1 space-y-1">
-                  <Notice tone="warn">فقط <bdi>{fmt.id(Math.max(av, 0))}</bdi> عدد موجود است</Notice>
-                  <Switch checked={allowNegative} onChange={onAllowNegative} label="ادامه با موجودی منفی" />
+                  <Notice tone="warn">{tr("فقط")} <bdi>{fmt.id(Math.max(av, 0))}</bdi>  {tr("عدد موجود است")}</Notice>
+                  <Switch checked={allowNegative} onChange={onAllowNegative} label={tr("ادامه با موجودی منفی")} />
                 </div>
               ) : null}
             </li>
@@ -52,7 +52,7 @@ export function CartLines({ lines, onChange, allowNegative, onAllowNegative, fla
         })}
       </ul>
       {editing !== null && lines[editing] ? (
-        <DiscountEditor open onClose={() => setEditing(null)} title="تخفیف این کالا" base={lines[editing].qty * lines[editing].unitPrice} current={lines[editing].discount} onApply={(a) => set(editing, { discount: a })} />
+        <DiscountEditor open onClose={() => setEditing(null)} title={tr("تخفیف این کالا")} base={lines[editing].qty * lines[editing].unitPrice} current={lines[editing].discount} onApply={(a) => set(editing, { discount: a })} />
       ) : null}
     </>
   );

@@ -79,7 +79,7 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
--
+- Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
 -

@@ -1,0 +1,1290 @@
+[
+  {
+    "page": "home",
+    "path": "/",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-privacy-off",
+    "path": "/?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-backup-overdue",
+    "path": "/?state=backup-overdue",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home-backup-overdue--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-empty",
+    "path": "/?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-day-closed",
+    "path": "/?state=day-closed",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home-day-closed--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-arabic",
+    "path": "/?lang=ar",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "home-arabic--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders",
+    "path": "/orders",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-new-filter",
+    "path": "/orders?status=new",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-new-filter--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-empty",
+    "path": "/orders?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders-no-results",
+    "path": "/orders?state=no-results",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "orders-no-results--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-empty",
+    "path": "/orders/new",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-draft",
+    "path": "/orders/new?state=draft",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-draft--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-oversell",
+    "path": "/orders/new?state=oversell",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-oversell--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-duplicate-phone",
+    "path": "/orders/new?state=duplicate-phone",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-duplicate-phone--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-error",
+    "path": "/orders/new?state=error",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-error--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-privacy-off",
+    "path": "/orders/new?state=oversell&privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-new-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-edit",
+    "path": "/orders/1048/edit",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-edit--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-delivered-partial",
+    "path": "/orders/1042",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-delivered-partial--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-delivered-partial-privacy-off",
+    "path": "/orders/1042?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-delivered-partial-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-new-unpaid",
+    "path": "/orders/1048",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-new-unpaid--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-new-partial",
+    "path": "/orders/1047",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-new-partial--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-delivered-paid",
+    "path": "/orders/1049",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-delivered-paid--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-quick-sale",
+    "path": "/orders/1050",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-quick-sale--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-cancelled",
+    "path": "/orders/1040",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-cancelled--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-returned",
+    "path": "/orders/1044?state=returned",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-returned--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-not-found",
+    "path": "/orders/9999",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-detail-not-found--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-payment-sheet",
+    "path": "/orders/1042?sheet=payment",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-payment-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-payment-invalid",
+    "path": "/orders/1042?sheet=payment&state=invalid-amount",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-payment-invalid--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-payment-installment",
+    "path": "/orders/1042?sheet=payment&state=installment-allocation",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-payment-installment--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-payment-void",
+    "path": "/orders/1042?sheet=payment&state=void",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-payment-void--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-deliver-confirm",
+    "path": "/orders/1048?state=deliver-confirm",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "order-deliver-confirm--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice",
+    "path": "/orders/1042/invoice",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "invoice--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice-long",
+    "path": "/orders/1042/invoice?state=long",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "invoice-long--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice-share",
+    "path": "/orders/1042/invoice?state=share-open",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "invoice-share--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice-arabic-ui",
+    "path": "/orders/1042/invoice?lang=ar",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "invoice-arabic-ui--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "installments-default",
+    "path": "/orders/1043/installments",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "installments-default--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "installments-mismatch",
+    "path": "/orders/1043/installments?state=sum-mismatch",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "installments-mismatch--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "installments-existing",
+    "path": "/orders/1042/installments",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "installments-existing--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "installments-no-balance",
+    "path": "/orders/1049/installments",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "installments-no-balance--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "return-default",
+    "path": "/orders/1046/return",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "return-default--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "return-exchange",
+    "path": "/orders/1046/return?mode=exchange",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "return-exchange--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "return-qty-exceeded",
+    "path": "/orders/1046/return?state=qty-exceeded",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "return-qty-exceeded--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "return-not-delivered",
+    "path": "/orders/1048/return",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "return-not-delivered--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "return-cash-warning",
+    "path": "/orders/1046/return?state=cash-warning",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "return-cash-warning--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-ready",
+    "path": "/quick-sale",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-ready--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-cart",
+    "path": "/quick-sale?state=cart",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-cart--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-permission-denied",
+    "path": "/quick-sale?state=permission-denied",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-permission-denied--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-not-found",
+    "path": "/quick-sale?state=not-found",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-not-found--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-credit-blocked",
+    "path": "/quick-sale?state=credit-blocked",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-credit-blocked--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-oversell",
+    "path": "/quick-sale?state=oversell",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-oversell--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-split-payment",
+    "path": "/quick-sale?state=split-payment",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-split-payment--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-success",
+    "path": "/quick-sale?state=success",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "quick-sale-success--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products",
+    "path": "/products",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-privacy-off",
+    "path": "/products?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-empty",
+    "path": "/products?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-no-results",
+    "path": "/products?state=no-results",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-no-results--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-low-stock",
+    "path": "/products?filter=low",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-low-stock--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-low-stock-empty",
+    "path": "/products?filter=low&state=low-empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-low-stock-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "products-archived",
+    "path": "/products?state=archived",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "products-archived--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail",
+    "path": "/products/p-001",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-privacy-off",
+    "path": "/products/p-001?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-numeric-sizes",
+    "path": "/products/p-003",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-numeric-sizes--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-variant-sheet",
+    "path": "/products/p-001?state=variant-sheet",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-variant-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-dup-barcode",
+    "path": "/products/p-001?state=dup-barcode",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-dup-barcode--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-invalid",
+    "path": "/products/p-001?state=invalid",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-invalid--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail-archived",
+    "path": "/products/p-001?state=archived",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-detail-archived--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-create",
+    "path": "/products/new",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-create--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-create-from-barcode",
+    "path": "/products/new?barcode=2000000099999",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "product-create-from-barcode--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-debtor",
+    "path": "/customers/c-001",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-debtor--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-overdue",
+    "path": "/customers/c-002",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-overdue--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-no-debt",
+    "path": "/customers/c-004",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-no-debt--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-no-phone",
+    "path": "/customers/c-009",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-no-phone--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-empty",
+    "path": "/customers/c-010",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-reminder-sheet",
+    "path": "/customers/c-001?state=reminder",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-reminder-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-no-whatsapp",
+    "path": "/customers/c-001?state=no-whatsapp",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "customer-no-whatsapp--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts",
+    "path": "/debts",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "debts--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts-empty",
+    "path": "/debts?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "debts-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts-no-phone-row",
+    "path": "/debts?state=no-phone",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "debts-no-phone-row--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts-payment-prefilled",
+    "path": "/debts?sheet=payment&state=prefilled",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "debts-payment-prefilled--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-locked",
+    "path": "/purchases/new",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-locked--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-pin-sheet",
+    "path": "/purchases/new?sheet=pin",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-pin-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-unlocked",
+    "path": "/purchases/new?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-unlocked--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-empty-lines",
+    "path": "/purchases/new?privacy=off&state=empty-lines",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-empty-lines--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-cost-missing",
+    "path": "/purchases/new?privacy=off&state=cost-missing",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-cost-missing--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-cost-above-price",
+    "path": "/purchases/new?privacy=off&state=cost-above-price",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-cost-above-price--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-from-low-stock",
+    "path": "/purchases/new?privacy=off&from=low",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-from-low-stock--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-success",
+    "path": "/purchases/new?privacy=off&state=success",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "purchase-success--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses",
+    "path": "/expenses",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-empty",
+    "path": "/expenses?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-add-sheet",
+    "path": "/expenses?sheet=add",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses-add-sheet--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-invalid",
+    "path": "/expenses?sheet=add&state=invalid",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses-invalid--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses-day-closed",
+    "path": "/expenses?state=closed-day-note",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "expenses-day-closed--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day",
+    "path": "/close-day",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-privacy-off",
+    "path": "/close-day?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-difference-no-note",
+    "path": "/close-day?privacy=off&state=difference-no-note",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-difference-no-note--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-matched",
+    "path": "/close-day?state=matched",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-matched--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-previous-open",
+    "path": "/close-day?state=previous-open",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-previous-open--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-confirm",
+    "path": "/close-day?state=matched&sheet=confirm",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-confirm--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day-closed",
+    "path": "/close-day?state=closed",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "close-day-closed--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-ready",
+    "path": "/labels?from=purchase",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-ready--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-no-printer",
+    "path": "/labels?state=no-printer",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-no-printer--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-printing",
+    "path": "/labels?state=printing",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-printing--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-unreachable",
+    "path": "/labels?state=unreachable",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-unreachable--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-paper-out",
+    "path": "/labels?state=paper-out",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-paper-out--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-done",
+    "path": "/labels?state=done",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-done--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-pdf",
+    "path": "/labels?state=pdf",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-pdf--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-empty",
+    "path": "/labels?state=empty",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "labels-empty--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings",
+    "path": "/settings",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-backup-running",
+    "path": "/settings?state=backup-running",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-backup-running--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-backup-ok",
+    "path": "/settings?state=backup-ok",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-backup-ok--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-backup-failed",
+    "path": "/settings?state=backup-failed",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-backup-failed--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-backup-overdue",
+    "path": "/settings?state=backup-overdue",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-backup-overdue--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-pin-change",
+    "path": "/settings?state=pin-change",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-pin-change--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-arabic",
+    "path": "/settings?lang=ar",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-arabic--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings-rial-latin-digits",
+    "path": "/settings?state=rial-latin",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "settings-rial-latin-digits--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "pin-entry",
+    "path": "/?sheet=pin",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "pin-entry--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "pin-wrong",
+    "path": "/?sheet=pin&state=wrong",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "pin-wrong--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "pin-locked-out",
+    "path": "/?sheet=pin&state=locked",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "pin-locked-out--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "pin-success",
+    "path": "/?sheet=pin&state=success",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "pin-success--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "more",
+    "path": "/more",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "more--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "more-privacy-off",
+    "path": "/more?privacy=off",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "more-privacy-off--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "more-backup-overdue",
+    "path": "/more?state=backup-overdue",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "more-backup-overdue--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "placeholder-example",
+    "path": "/reports",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "placeholder-example--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "placeholder-customers",
+    "path": "/customers",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "placeholder-customers--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "placeholder-first-run",
+    "path": "/setup",
+    "viewport": "phone",
+    "scheme": "light",
+    "file": "placeholder-first-run--phone--light.png",
+    "issues": []
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "home--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-arabic",
+    "path": "/?lang=ar",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "home-arabic--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders",
+    "path": "/orders",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "orders--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-empty",
+    "path": "/orders/new",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "order-new-empty--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-delivered-partial",
+    "path": "/orders/1042",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "order-detail-delivered-partial--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice",
+    "path": "/orders/1042/invoice",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "invoice--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-ready",
+    "path": "/quick-sale",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "quick-sale-ready--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-cart",
+    "path": "/quick-sale?state=cart",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "quick-sale-cart--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "products",
+    "path": "/products",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "products--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail",
+    "path": "/products/p-001",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "product-detail--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-debtor",
+    "path": "/customers/c-001",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "customer-debtor--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts",
+    "path": "/debts",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "debts--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-unlocked",
+    "path": "/purchases/new?privacy=off",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "purchase-unlocked--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses",
+    "path": "/expenses",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "expenses--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day",
+    "path": "/close-day",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "close-day--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-ready",
+    "path": "/labels?from=purchase",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "labels-ready--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings",
+    "path": "/settings",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "settings--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "more",
+    "path": "/more",
+    "viewport": "small",
+    "scheme": "light",
+    "file": "more--small--light.png",
+    "issues": []
+  },
+  {
+    "page": "home",
+    "path": "/",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "home--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "home-arabic",
+    "path": "/?lang=ar",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "home-arabic--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "orders",
+    "path": "/orders",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "orders--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-new-empty",
+    "path": "/orders/new",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "order-new-empty--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "order-detail-delivered-partial",
+    "path": "/orders/1042",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "order-detail-delivered-partial--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "invoice",
+    "path": "/orders/1042/invoice",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "invoice--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-ready",
+    "path": "/quick-sale",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "quick-sale-ready--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "quick-sale-cart",
+    "path": "/quick-sale?state=cart",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "quick-sale-cart--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "products",
+    "path": "/products",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "products--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "product-detail",
+    "path": "/products/p-001",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "product-detail--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "customer-debtor",
+    "path": "/customers/c-001",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "customer-debtor--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "debts",
+    "path": "/debts",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "debts--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "purchase-unlocked",
+    "path": "/purchases/new?privacy=off",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "purchase-unlocked--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "expenses",
+    "path": "/expenses",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "expenses--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "close-day",
+    "path": "/close-day",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "close-day--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "labels-ready",
+    "path": "/labels?from=purchase",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "labels-ready--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "settings",
+    "path": "/settings",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "settings--large--light.png",
+    "issues": []
+  },
+  {
+    "page": "more",
+    "path": "/more",
+    "viewport": "large",
+    "scheme": "light",
+    "file": "more--large--light.png",
+    "issues": []
+  }
+]

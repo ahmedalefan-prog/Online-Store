@@ -1,0 +1,65 @@
+// Shop profile and the fixed headline numbers. Home and Close-the-day use the same constants on purpose
+// (docs/screens.md section 4.1 and 4.8), so the two screens always agree.
+export const SHOP = {
+  name: "بوتیک یاس",
+  phone: "021-88001234",
+  address: "تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک ۱۲۸",
+  footer: "کالای فروخته‌شده تا ۷ روز با فاکتور قابل تعویض است.",
+  printer: "Xprinter XP-365B",
+  pin: "1234",
+  openingCash: 1_000_000,
+  lastBackup: "1405/09/03",
+  overdueBackup: "1405/08/28",
+  backupSizeMb: 180,
+};
+
+export const HOME = {
+  netSales: 5_850_000,
+  grossProfit: 2_700_000,
+  salesCount: 3,
+  registeredToday: 4,
+  newOrders: 3,
+  lowStock: 7,
+  dueCount: 3,
+  dueTotal: 1_400_000,
+  nextWeekCount: 1,
+  nextWeekTotal: 350_000,
+};
+
+export const DAY = {
+  grossSales: 6_750_000,
+  discounts: 450_000,
+  returns: 450_000,
+  netSales: 5_850_000,
+  deliveryFees: 120_000,
+  inCash: 2_490_000,
+  inCard: 1_260_000,
+  inTransfer: 3_270_000,
+  refundCash: 450_000,
+  expenses: 350_000,
+  costOfGoods: 3_150_000,
+  grossProfit: 2_700_000,
+  netProfit: 2_470_000,
+  openingCash: 1_000_000,
+  expectedCash: 2_690_000,
+  differenceNoNote: 2_640_000,
+  closedAt: "21:40",
+  pastCloses: [
+    { date: "1405/09/07", expected: 3_100_000, counted: 3_100_000, note: "" },
+    { date: "1405/09/06", expected: 2_300_000, counted: 2_280_000, note: "خرد" },
+    { date: "1405/09/05", expected: 2_750_000, counted: 2_750_000, note: "" },
+    { date: "1405/09/04", expected: 2_450_000, counted: 2_450_000, note: "" },
+    { date: "1405/09/03", expected: 3_300_000, counted: 3_300_000, note: "" },
+  ],
+};
+
+export const SCAN_CHIPS = [
+  { code: "2000000010017", label: "مانتو کتان مشکی S" },
+  { code: "2000000010024", label: "مانتو کتان مشکی M" },
+  { code: "2000000030052", label: "شلوار جین ۴۰" },
+  { code: "2000000070011", label: "شال ابریشمی قرمز" },
+  { code: "2000000099999", label: "بارکد ناشناخته" },
+];
+
+export const PRINTERS = ["Xprinter XP-365B", "Gprinter GP-1524D"];
+export const CUSTOMER_COUNT = 480;

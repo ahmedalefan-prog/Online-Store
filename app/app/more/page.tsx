@@ -3,33 +3,31 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Screen, TabHeader } from "@/components/Shell";
 import { Divided, Row, Section } from "@/components/ui";
-import { dueRows } from "@/lib/data/orders";
-import { lowVariants } from "@/lib/data/products";
-import { useData } from "@/lib/data/store";
-import { SHOP } from "@/lib/fixtures/shop";
-import { diffDays, TODAY } from "@/lib/jalali";
-import { useQ, useSession } from "@/lib/session";
+import { useQuery } from "@/lib/data/provider";
+import { diffDaysIso, tehranDate } from "@/lib/domain/dates";
+import { useSession } from "@/lib/session";
 
 export default function MorePage() {
   const { tr, t, fmt, privacy, setDemoOpen } = useSession();
-  const q = useQ();
-  const data = useData();
-  const overdue = q.get("state") === "backup-overdue";
-  const due = dueRows(data.orders).filter((r) => r.days <= 0).length;
-  const low = lowVariants(data.products).length;
-  const days = diffDays(TODAY, overdue ? SHOP.overdueBackup : data.lastBackup);
+  const info = useQuery(async (r) => {
+    const [customers, due, low, s, overdue] = await Promise.all([r.parties.customerCount(), r.orders.dueInstallments({ until: tehranDate(new Date()) }), r.stock.lowStockCount(), r.settings.getSettings(), r.settings.backupOverdue()]);
+    return { customers, due: due.length, low, last: s.lastBackupAt, overdue };
+  });
+  const d = info.data;
+  const overdue = !!d?.overdue;
+  const days = d?.last ? diffDaysIso(tehranDate(new Date()), tehranDate(d.last)) : null;
   return (
     <Screen header={<TabHeader title={t("more.title")} />} tab="more">
       <Section title={t("more.sales")}>
         <Divided>
-          <Row href="/customers" icon="user" end={<bdi>{fmt.id(data.customers.length)}</bdi>}>{t("more.customers")}</Row>
-          <Row href="/debts" icon="coins" end={tr("{due} قسط", { due: fmt.id(due) })}>{t("more.debts")}</Row>
+          <Row href="/customers" icon="user" end={d ? <bdi>{fmt.id(d.customers)}</bdi> : null}>{t("more.customers")}</Row>
+          <Row href="/debts" icon="coins" end={d ? tr("{due} قسط", { due: fmt.id(d.due) }) : null}>{t("more.debts")}</Row>
         </Divided>
       </Section>
       <Section title={t("more.stock")}>
         <Divided>
           <Row href="/categories" icon="tag">{t("more.categories")}</Row>
-          <Row href="/products?filter=low" icon="alert" end={<bdi>{fmt.id(low)}</bdi>}>{t("more.low")}</Row>
+          <Row href="/products?filter=low" icon="alert" end={d ? <bdi>{fmt.id(d.low)}</bdi> : null}>{t("more.low")}</Row>
           <Row href="/purchases/new" icon="truck" end={privacy ? <Icon name="lock" size={18} /> : null}>{t("more.purchase")}</Row>
           <Row href="/suppliers" icon="box">{t("more.suppliers")}</Row>
           <Row href="/labels" icon="printer">{t("more.labels")}</Row>
@@ -45,7 +43,7 @@ export default function MorePage() {
       <Section title={t("more.data")}>
         <Divided>
           <Row href="/import-export" icon="download">{t("more.import")}</Row>
-          <Row href="/settings" icon="archive" end={overdue ? <><Icon name="alert" size={18} className="text-warn" />{t("more.daysAgo", { n: fmt.id(days) })}</> : null}>{t("more.backup")}</Row>
+          <Row href="/settings" icon="archive" end={overdue ? <><Icon name="alert" size={18} className="text-warn" />{days === null ? tr("هنوز نشده") : t("more.daysAgo", { n: fmt.id(days) })}</> : null}>{t("more.backup")}</Row>
         </Divided>
       </Section>
       <Section>

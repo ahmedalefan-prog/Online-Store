@@ -6,39 +6,49 @@ import { VariantPicker } from "@/components/Pickers";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
 import { Button, Notice, Panel, Section, Stepper, Sep } from "@/components/ui";
-import { findVariant } from "@/lib/data/products";
-import { useData } from "@/lib/data/store";
-import { vid } from "@/lib/fixtures/products";
+import { useRepo, type Repo } from "@/lib/data/provider";
+import type { ProductRow, VariantRow } from "@/lib/db/repositories/catalog";
 import { useQ, useSession } from "@/lib/session";
 
 type Phase = "idle" | "printing" | "unreachable" | "paper-out" | "done";
-type Item = { variantId: string; copies: number };
+/** A label row keeps what the label shows, so the preview needs no table. */
+type Item = { variantId: string; copies: number; name: string; size: string; color: string; price: number; barcode: string };
+const itemOf = (name: string, v: VariantRow, copies: number): Item => ({ variantId: v.id, copies, name, size: v.size, color: v.color, price: v.unitPrice, barcode: v.barcode });
+async function purchaseItems(r: Repo): Promise<Item[]> {
+  const [last] = await r.purchases.listPurchases({ limit: 1 });
+  const p = last ? await r.purchases.getPurchase(last.id) : null;
+  if (!p) return [];
+  const vs = await Promise.all(p.lines.map((l) => r.catalog.getVariant(l.variantId)));
+  return p.lines.flatMap((l, i) => (vs[i] ? [itemOf(l.productName, vs[i]!, l.qty)] : []));
+}
+async function productItems(r: Repo, id: string): Promise<Item[]> {
+  const p: ProductRow | null = await r.catalog.getProduct(id);
+  return (p?.variants.filter((v) => !v.archived).slice(0, 3) ?? []).map((v) => itemOf(p!.name, v, 1));
+}
 
 export function LabelsScreen() {
   const { tr, fmt, invFmt: f, settings, toast } = useSession();
   const q = useQ();
-  const state = q.get("state");
-  const data = useData();
+  const repo = useRepo();
   const productParam = q.get("product");
-  const [items, setItems] = useState<Item[]>(() => {
-    if (state === "empty") return [];
-    if (productParam) {
-      const p = data.products.find((x) => x.id === productParam);
-      return (p?.variants.slice(0, 3) ?? []).map((v) => ({ variantId: v.id, copies: 1 }));
-    }
-    if (q.get("from") === "purchase" && data.lastPurchase.length) return data.lastPurchase.map((l) => ({ variantId: l.variantId, copies: l.qty }));
-    return [{ variantId: vid("p-001", "M", "مشکی"), copies: 10 }, { variantId: vid("p-001", "L", "مشکی"), copies: 10 }];
-  });
+  const [items, setItems] = useState<Item[]>([]);
+  const [loaded, setLoaded] = useState(!(productParam || q.get("from") === "purchase"));
+  useEffect(() => {
+    if (loaded) return;
+    let alive = true;
+    (productParam ? productItems(repo, productParam) : purchaseItems(repo)).then((res) => { if (alive) { setItems(res); setLoaded(true); } }, () => { if (alive) setLoaded(true); });
+    return () => { alive = false; };
+  }, [loaded, productParam, repo]);
   const [sel, setSel] = useState(0);
   const [pick, setPick] = useState(false);
   const total = items.reduce((s, i) => s + i.copies, 0);
-  const startPhase: Phase = state === "printing" ? "printing" : state === "unreachable" ? "unreachable" : state === "paper-out" ? "paper-out" : state === "done" ? "done" : "idle";
+  const startPhase: Phase = "idle";
   const [phase, setPhase] = useState<Phase>(startPhase);
-  const [count, setCount] = useState(state === "done" ? total : startPhase === "idle" ? 0 : 4);
+  const [count, setCount] = useState(0);
   const [running, setRunning] = useState(false);
-  const [pdf, setPdf] = useState(state === "pdf");
+  const [pdf, setPdf] = useState(false);
   const ref = useRef(count);
-  const noPrinter = state === "no-printer" || !settings.printer;
+  const noPrinter = !settings.printer;
 
   useEffect(() => {
     if (!running) return;
@@ -55,8 +65,8 @@ export function LabelsScreen() {
   const cancel = () => { setRunning(false); setPhase("idle"); setCount(0); ref.current = 0; };
 
   const cur = items[Math.min(sel, items.length - 1)];
-  const cv = cur ? findVariant(data.products, cur.variantId) : null;
-  const source = q.get("from") === "purchase" ? tr("از خرید {total} عدد {name}", { total: fmt.id(total), name: items[0] ? findVariant(data.products, items[0].variantId)?.product.name ?? "" : "" }) : productParam ? tr("از صفحهٔ محصول") : tr("انتخاب دستی");
+  const cv = cur ?? null;
+  const source = q.get("from") === "purchase" ? tr("از خرید {total} عدد {name}", { total: fmt.id(total), name: items[0]?.name ?? "" }) : productParam ? tr("از صفحهٔ محصول") : tr("انتخاب دستی");
   const reason = items.length === 0 ? tr("کالایی انتخاب نشده؛ یک کالا اضافه کنید") : noPrinter ? tr("چاپگری جفت نشده است") : "";
 
   const bar = phase === "idle" ? (
@@ -98,11 +108,11 @@ export function LabelsScreen() {
         {cv ? (
           <div className="mx-auto w-64 rounded-md border-2 border-ink bg-white p-3 text-center" style={{ aspectRatio: "4 / 3" }}>
             <p className="text-xs font-semibold">{settings.shopName}</p>
-            <p className="truncate text-[13px] font-semibold">{cv.product.name}</p>
-            <p className="text-xs">{tr("سایز")} <bdi>{f.id(cv.variant.size)}</bdi><Sep />{cv.variant.color}</p>
-            <p className="my-0.5 text-base font-semibold"><bdi>{f.money(cv.variant.priceOverride ?? cv.product.price)}</bdi></p>
-            <Barcode code={cv.variant.barcode} height={34} />
-            <p className="text-[10px] tracking-widest" dir="ltr">{cv.variant.barcode}</p>
+            <p className="truncate text-[13px] font-semibold">{cv.name}</p>
+            <p className="text-xs">{tr("سایز")} <bdi>{f.id(cv.size)}</bdi><Sep />{cv.color}</p>
+            <p className="my-0.5 text-base font-semibold"><bdi>{f.money(cv.price)}</bdi></p>
+            <Barcode code={cv.barcode} height={34} />
+            <p className="text-[10px] tracking-widest" dir="ltr">{cv.barcode}</p>
           </div>
         ) : <p className="rounded-xl border border-dashed border-line bg-panel py-10 text-center text-muted">{tr("برای دیدن برچسب، یک کالا اضافه کنید")}</p>}
       </Section>
@@ -111,15 +121,14 @@ export function LabelsScreen() {
         {items.length === 0 ? <p className="rounded-xl border border-dashed border-line bg-panel py-6 text-center text-muted">{tr("هنوز کالایی اضافه نشده")}</p> : (
           <ul className="divide-y divide-line overflow-hidden card">
             {items.map((it, i) => {
-              const v = findVariant(data.products, it.variantId);
               return (
                 <li key={it.variantId} className={`flex items-center gap-2 px-3 py-2 ${i === sel ? "bg-accent-soft" : ""}`}>
                   <button type="button" onClick={() => setSel(i)} aria-pressed={i === sel} className="min-h-11 min-w-0 flex-1 text-start">
-                    <span className="block truncate font-semibold">{v?.product.name}</span>
-                    <span className="text-sm text-muted"><bdi>{fmt.id(v?.variant.size ?? "")}</bdi><Sep />{v?.variant.color}</span>
+                    <span className="block truncate font-semibold">{it.name}</span>
+                    <span className="text-sm text-muted"><bdi>{fmt.id(it.size)}</bdi><Sep />{it.color}</span>
                   </button>
-                  <Stepper label={tr("تعداد برچسب {name}", { name: v?.product.name ?? "" })} value={it.copies} min={1} max={99} onChange={(c) => setItems(items.map((x, k) => (k === i ? { ...x, copies: c } : x)))} />
-                  <button type="button" aria-label={tr("حذف {name}", { name: v?.product.name ?? "" })} onClick={() => setItems(items.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
+                  <Stepper label={tr("تعداد برچسب {name}", { name: it.name })} value={it.copies} min={1} max={99} onChange={(c) => setItems(items.map((x, k) => (k === i ? { ...x, copies: c } : x)))} />
+                  <button type="button" aria-label={tr("حذف {name}", { name: it.name })} onClick={() => setItems(items.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
                 </li>
               );
             })}
@@ -136,14 +145,13 @@ export function LabelsScreen() {
         {noPrinter ? <p className="mt-2 text-sm text-muted">{tr("چاپگری جفت نشده است.")}</p> : <p className="mt-2 text-sm text-muted">{tr("چاپ بلوتوث در نمونهٔ آزمایشی شبیه‌سازی شده است.")}</p>}
       </Section>
 
-      <VariantPicker open={pick} onClose={() => setPick(false)} hideStock onPick={(_, v) => setItems((it) => (it.some((x) => x.variantId === v.id) ? it : [...it, { variantId: v.id, copies: 1 }]))} />
+      <VariantPicker open={pick} onClose={() => setPick(false)} hideStock onPick={(p, v) => setItems((it) => (it.some((x) => x.variantId === v.id) ? it : [...it, itemOf(p.name, v, 1)]))} />
       <Sheet open={pdf} onClose={() => setPdf(false)} title={tr("PDF برچسب‌ها")} footer={<Button full size="lg" onClick={() => { setPdf(false); toast(tr("PDF برچسب‌ها آماده شد")); }}>{tr("ذخیرهٔ PDF")}</Button>}>
         <div className="space-y-3 pt-2">
           <p className="text-sm text-muted">{tr("صفحهٔ A4 با")} {fmt.id(total)}  {tr("برچسب؛ برای چاپ با هر چاپگری.")}</p>
           <div className="grid grid-cols-3 gap-2 rounded-lg border border-line bg-surface p-2">
             {items.slice(0, 2).flatMap((it) => Array.from({ length: 3 }, (_, k) => ({ it, k }))).map(({ it, k }) => {
-              const v = findVariant(data.products, it.variantId);
-              return <div key={`${it.variantId}-${k}`} className="rounded border border-ink bg-white p-1 text-center text-[9px] leading-tight"><p className="truncate font-semibold">{v?.product.name}</p><p><bdi>{f.id(v?.variant.size ?? "")}</bdi><Sep />{v?.variant.color}</p><p className="font-semibold">{f.money(v?.product.price ?? 0)}</p></div>;
+              return <div key={`${it.variantId}-${k}`} className="rounded border border-ink bg-white p-1 text-center text-[9px] leading-tight"><p className="truncate font-semibold">{it.name}</p><p><bdi>{f.id(it.size)}</bdi><Sep />{it.color}</p><p className="font-semibold">{f.money(it.price)}</p></div>;
             })}
           </div>
         </div>

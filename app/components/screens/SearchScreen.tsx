@@ -3,15 +3,15 @@
 // `?q=` pre-fills the field (the barcode scanner can send a scanned code here).
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { StatusTag } from "@/components/OrderBits";
 import { Screen } from "@/components/Shell";
-import { Chip, Digits, IconButton, Money, Section, Sep, Tag, Thumb } from "@/components/ui";
-import { orderTotals } from "@/lib/data/orders";
-import { totalStock } from "@/lib/data/products";
-import { normText, phoneKey } from "@/lib/data/search";
-import { useData } from "@/lib/data/store";
+import { ErrorBox, Skeleton } from "@/components/States";
+import { Chip, Digits, IconButton, Section, Thumb } from "@/components/ui";
+import { normText } from "@/lib/data/search";
+import { useQuery } from "@/lib/data/provider";
+import type { SearchResults } from "@/lib/db/repositories/search";
 import { useQ, useSession } from "@/lib/session";
 
 const LIMIT = 4;
@@ -20,19 +20,15 @@ export function SearchScreen() {
   const { tr, t, fmt } = useSession();
   const q = useQ();
   const router = useRouter();
-  const data = useData();
   const [text, setText] = useState(q.get("q") ?? "");
   const [all, setAll] = useState<Record<string, boolean>>({});
-
-  const n = normText(text);
-  const pk = phoneKey(text);
-  const res = useMemo(() => {
-    if (n.length === 0) return null;
-    const products = data.products.filter((p) => normText(p.name).includes(n) || p.variants.some((v) => v.barcode.includes(n)));
-    const customers = data.customers.filter((c) => normText(c.name).includes(n) || (pk.length >= 3 && phoneKey(c.phone ?? "").includes(pk)));
-    const orders = data.orders.filter((o) => String(o.number).includes(n) || (n.length >= 2 && customers.some((c) => c.id === o.customerId)));
-    return { products, customers, orders };
-  }, [n, pk, data.products, data.customers, data.orders]);
+  // The query runs 200 ms after the last key; the data layer searches with indexes and returns at most 40 rows per group.
+  const [term, setTerm] = useState(text);
+  useEffect(() => { const id = setTimeout(() => setTerm(text), 200); return () => clearTimeout(id); }, [text]);
+  const n = normText(term);
+  const found = useQuery<SearchResults | null>((r) => (n.length === 0 ? Promise.resolve(null) : r.search.searchAll(term, 40)), [term]);
+  const res = found.data ?? null;
+  const waiting = n.length > 0 && found.data === undefined && !found.error;
 
   const total = res ? res.products.length + res.customers.length + res.orders.length : 0;
   const group = (key: string, title: string, items: ReactNode[]) => {
@@ -66,11 +62,11 @@ export function SearchScreen() {
 
   return (
     <Screen header={header}>
-      {!res ? (
+      {found.error ? <ErrorBox error={found.error} onRetry={found.reload} /> : waiting ? <div className="px-4 pt-3"><Skeleton rows={3} /></div> : !res ? (
         <>
           <Section title={tr("نمونه‌های جستجو")}>
             <div className="flex flex-wrap gap-2">
-              {[tr("مانتو"), "2000000010017", "09121234567", "1042", tr("مریم")].map((s) => <Chip key={s} icon="search" onClick={() => setText(s)}>{/^\d+$/.test(s) ? <Digits v={s} /> : s}</Chip>)}
+              {[tr("مانتو"), tr("مریم")].map((s) => <Chip key={s} icon="search" onClick={() => setText(s)}>{/^\d+$/.test(s) ? <Digits v={s} /> : s}</Chip>)}
             </div>
           </Section>
           <Section>
@@ -87,45 +83,35 @@ export function SearchScreen() {
       ) : (
         <>
           <p className="px-4 pt-3 text-sm text-muted" role="status">{tr("{n} نتیجه", { n: fmt.id(total) })}</p>
-          {group("p", tr("محصولات"), (res?.products ?? []).map((p) => {
-            const hit = p.variants.find((v) => v.barcode.includes(n));
-            const stock = totalStock(p);
-            return (
-              <Link key={p.id} href={`/products/${p.id}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
-                <Thumb name={p.name} size={44} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">{p.name}</span>
-                  <span className="block text-sm text-muted">{hit ? <><Digits v={hit.barcode} /><Sep />{fmt.id(hit.size)} {hit.color}</> : <Money v={p.price} />}</span>
-                </span>
-                <span className="flex flex-col items-end gap-1 text-sm">
-                  <span className="font-semibold">{t("c.piece", { n: fmt.id(stock) })}</span>
-                  {p.archived ? <Tag icon="archive">{tr("بایگانی‌شده")}</Tag> : null}
-                </span>
-              </Link>
-            );
-          }))}
-          {group("c", tr("مشتریان"), (res?.customers ?? []).map((c) => (
-            <Link key={c.id} href={`/customers/${c.id}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
-              <Thumb name={c.name} size={44} />
+          {group("p", tr("محصولات"), (res?.products ?? []).map((p) => (
+            <Link key={p.id + (p.variantId ?? "")} href={`/products/view/?id=${p.id}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
+              <Thumb name={p.name} size={44} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{c.name}</span>
-                <span className="block text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : tr("بدون تلفن")}{c.city ? <><Sep />{c.city}</> : null}</span>
+                <span className="block truncate font-semibold">{p.name}</span>
+                {p.matchedBarcode ? <span className="block text-sm text-muted"><Digits v={p.matchedBarcode} /></span> : null}
               </span>
               <Icon name="chevron" size={18} className="text-muted" />
             </Link>
           )))}
-          {group("o", tr("سفارش‌ها"), (res?.orders ?? []).map((o) => {
-            const c = data.customers.find((x) => x.id === o.customerId);
-            return (
-              <Link key={o.number} href={`/orders/${o.number}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
-                <span className="min-w-0 flex-1">
-                  <span className="block font-semibold">{tr("سفارش")} <bdi>{fmt.id(o.number)}</bdi></span>
-                  <span className="block truncate text-sm text-muted">{c?.name ?? tr("بدون مشتری")}<Sep />{fmt.date(o.date)}</span>
-                </span>
-                <span className="flex flex-col items-end gap-1"><span className="font-semibold"><Money v={orderTotals(o).total} /></span><StatusTag status={o.status} /></span>
-              </Link>
-            );
-          }))}
+          {group("c", tr("مشتریان"), (res?.customers ?? []).map((c) => (
+            <Link key={c.id} href={`/customers/view/?id=${c.id}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
+              <Thumb name={c.name} size={44} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{c.name}</span>
+                <span className="block text-sm text-muted">{c.phone ? <Digits v={c.phone} /> : tr("بدون تلفن")}</span>
+              </span>
+              <Icon name="chevron" size={18} className="text-muted" />
+            </Link>
+          )))}
+          {group("o", tr("سفارش‌ها"), (res?.orders ?? []).map((o) => (
+            <Link key={o.number} href={`/orders/view/?n=${o.number}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{tr("سفارش")} <bdi>{fmt.id(o.number)}</bdi></span>
+                <span className="block truncate text-sm text-muted">{o.customerName ?? tr("بدون مشتری")}</span>
+              </span>
+              <StatusTag status={o.status as "new" | "delivered" | "cancelled"} />
+            </Link>
+          )))}
         </>
       )}
     </Screen>

@@ -1,20 +1,20 @@
 "use client";
 import { Sheet } from "@/components/Sheet";
 import { Button, Notice } from "@/components/ui";
-import { useActions } from "@/lib/data/store";
+import { useRun } from "@/lib/data/provider";
 import { isNative } from "@/lib/native/platform";
 import { shareText } from "@/lib/native/share";
 import { useSession } from "@/lib/session";
-import type { Customer } from "@/lib/types";
+type Customer = { id: string; name: string; phone?: string };
 
-export type ReminderRow = { orderNumber: number; n: number; amount: number; due: string; overdue: boolean };
+export type ReminderRow = { orderNumber: number; n: number; amount: number; due: string; overdue: boolean; installmentId?: string };
 
 export function ReminderSheet({ customer, row, onClose, noWhatsapp }: { customer: Customer; row: ReminderRow; onClose: () => void; noWhatsapp?: boolean }) {
   const { tr, fmt, toast, settings } = useSession();
-  const actions = useActions();
+  const run = useRun();
   const first = customer.name.split(" ")[0];
   // i18n:keep message to the customer, always Persian
-  const text = `سلام ${first} جان، قسط ${fmt.id(row.n)} سفارش ${fmt.id(row.orderNumber)} به مبلغ ${fmt.money(row.amount)} در تاریخ ${fmt.date(row.due)} ${row.overdue ? "سررسید شده بود" : "سررسید می‌شود"}. ${settings.shopName}`;
+  const text = `سلام ${first} جان، قسط ${fmt.id(row.n)} سفارش ${fmt.id(row.orderNumber)} به مبلغ ${fmt.money(row.amount)} در تاریخ ${fmt.dateI(row.due)} ${row.overdue ? "سررسید شده بود" : "سررسید می‌شود"}. ${settings.shopName}`;
   return (
     <Sheet open onClose={onClose} title={tr("یادآوری واتساپ")}
       footer={
@@ -22,12 +22,12 @@ export function ReminderSheet({ customer, row, onClose, noWhatsapp }: { customer
           if (isNative()) {
             // Real Android share sheet: the owner picks WhatsApp (or anything else) and presses send.
             if (!(await shareText(text, tr("یادآوری واتساپ")))) { onClose(); return; }
-            actions.markReminder(customer.id);
+            await run((r) => r.parties.markReminder(customer.id, row.installmentId));
             toast(tr("پیام آماده شد؛ ارسال با خود شماست"));
             onClose();
             return;
           }
-          actions.markReminder(customer.id);
+          await run((r) => r.parties.markReminder(customer.id, row.installmentId));
           toast(noWhatsapp ? tr("متن کپی شد؛ از منوی اشتراک‌گذاری بفرستید") : tr("پیام آماده شد؛ ارسال با خود شماست"));
           onClose();
         }}>{noWhatsapp ? tr("اشتراک‌گذاری متن") : tr("باز کردن واتساپ")}</Button>

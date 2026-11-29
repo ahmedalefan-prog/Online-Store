@@ -2,18 +2,21 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { useActions } from "@/lib/data/store";
+import { useDataControl, useIsNativeData } from "@/lib/data/provider";
 import { useSession } from "@/lib/session";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
 import { Button, Chip, IconButton, Segmented, Switch } from "./ui";
+
+/** The demo database (web preview only, lib/db/seed.ts) is created with this privacy PIN. */
+const DEMO_PIN = "1234";
 
 export function DemoBanner() {
   const { t, setDemoOpen } = useSession();
   return (
     <div
       onClick={() => setDemoOpen(true)}
-      className="glass fixed inset-x-0 top-0 z-[60] flex h-[var(--banner-h)] items-end justify-center pb-1 text-center text-xs font-semibold text-ink"
+      className="demo-banner glass fixed inset-x-0 top-0 z-[60] flex h-[var(--banner-h)] items-end justify-center pb-1 text-center text-xs font-semibold text-ink"
       style={{ paddingTop: "var(--inset-top)" }}
     >
       <span className="px-3">{t("demo.banner")}</span>
@@ -22,8 +25,9 @@ export function DemoBanner() {
 }
 
 export function DemoPanel() {
-  const { tr, t, fmt, demoOpen, setDemoOpen, lang, setLang, privacy, setPrivacy, toast, bumpReset, settings, setAppUnlocked } = useSession();
-  const actions = useActions();
+  const { tr, t, fmt, demoOpen, setDemoOpen, lang, setLang, privacy, setPrivacy, toast, settings, setAppUnlocked } = useSession();
+  const { resetDemo } = useDataControl();
+  const native = useIsNativeData();
   const router = useRouter();
   const mins = settings.lockMinutes;
   return (
@@ -34,11 +38,11 @@ export function DemoPanel() {
           <Segmented label={t("demo.lang")} value={lang} onChange={setLang} options={[{ value: "fa", label: "فارسی" }, { value: "ar", label: tr("العربية") }]} />
         </div>
         <Switch checked={!privacy} onChange={(v) => setPrivacy(!v)} label={t("demo.privacy")} />
-        <p className="text-sm text-muted">{t("demo.pin", { pin: fmt.digits(settings.pin) })}</p>
+        {native ? null : <p className="text-sm text-muted">{t("demo.pin", { pin: fmt.digits(DEMO_PIN) })}</p>}
         <div className="flex flex-col gap-2">
           <Button variant="secondary" icon="lock" onClick={() => { setDemoOpen(false); if (mins === null) { toast(t("demo.backgroundNone"), "warn"); return; } setPrivacy(true); toast(t("demo.backgroundDone", { n: fmt.id(mins) })); }}>{t("demo.background", { n: mins === null ? "—" : fmt.id(mins) })}</Button>
           <Button variant="secondary" icon="fingerprint" onClick={() => { setDemoOpen(false); if (!settings.appLock) { toast(tr("قفل هنگام باز کردن برنامه در تنظیمات خاموش است"), "warn"); return; } setAppUnlocked(false); router.push("/lock/"); }}>{t("demo.lockApp")}</Button>
-          <Button variant="secondary" icon="refresh" onClick={() => { actions.reset(); bumpReset(); setDemoOpen(false); toast(t("demo.resetDone")); }}>{t("demo.reset")}</Button>
+          {native ? null : <Button variant="secondary" icon="refresh" onClick={() => { resetDemo(); setDemoOpen(false); toast(t("demo.resetDone")); }}>{t("demo.reset")}</Button>}
         </div>
       </div>
     </Sheet>

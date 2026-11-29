@@ -1,40 +1,36 @@
 "use client";
 import { useState } from "react";
-import { available, findVariant } from "@/lib/data/products";
-import { useData } from "@/lib/data/store";
 import { useSession } from "@/lib/session";
-import type { OrderLine } from "@/lib/types";
 import { Icon } from "./Icon";
 import { DiscountEditor } from "./Pickers";
 import { IconButton, Money, Notice, Stepper, Switch, Thumb, Sep } from "./ui";
 
-export const lineTotal = (l: OrderLine) => l.qty * l.unitPrice - l.discount;
+/** One row of a cart / order form: the variant's names and stock are copied in when it is added, so the list needs no table snapshot. */
+export type CartLine = { variantId: string; productName: string; size: string; color: string; qty: number; unitPrice: number; discount: number; available: number; avgCost: number };
+export const lineTotal = (l: Pick<CartLine, "qty" | "unitPrice" | "discount">) => l.qty * l.unitPrice - l.discount;
 
-export function CartLines({ lines, onChange, allowNegative, onAllowNegative, flash }: { lines: OrderLine[]; onChange: (l: OrderLine[]) => void; allowNegative: boolean; onAllowNegative: (v: boolean) => void; flash?: { id: string; n: number } | null }) {
+export function CartLines({ lines, onChange, allowNegative, onAllowNegative, flash }: { lines: CartLine[]; onChange: (l: CartLine[]) => void; allowNegative: boolean; onAllowNegative: (v: boolean) => void; flash?: { id: string; n: number } | null }) {
   const { tr, fmt } = useSession();
-  const { products } = useData();
   const [editing, setEditing] = useState<number | null>(null);
-  const set = (i: number, patch: Partial<OrderLine>) => onChange(lines.map((l, k) => (k === i ? { ...l, ...patch } : l)));
+  const set = (i: number, patch: Partial<CartLine>) => onChange(lines.map((l, k) => (k === i ? { ...l, ...patch } : l)));
   return (
     <>
       <ul className="space-y-2">
         {lines.map((l, i) => {
-          const f = findVariant(products, l.variantId);
-          if (!f) return null;
-          const av = available(f.variant);
+          const av = l.available;
           const over = l.qty > av;
           return (
             <li key={`${l.variantId}-${flash?.id === l.variantId ? flash.n : 0}`} className={`card p-3 ${flash?.id === l.variantId ? "animate-flash" : ""}`}>
               <div className="flex items-start gap-3">
-                <Thumb name={f.product.name} />
+                <Thumb name={l.productName} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{f.product.name}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}<Sep /><Money v={l.unitPrice} /></p>
+                  <p className="truncate font-semibold">{l.productName}</p>
+                  <p className="text-sm text-muted"><bdi>{fmt.id(l.size)}</bdi><Sep />{l.color}<Sep /><Money v={l.unitPrice} /></p>
                 </div>
-                <IconButton icon="trash" label={tr("حذف {name}", { name: f.product.name })} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
+                <IconButton icon="trash" label={tr("حذف {name}", { name: l.productName })} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-                <Stepper label={tr("تعداد {name}", { name: f.product.name })} value={l.qty} min={1} onChange={(v) => set(i, { qty: v })} />
+                <Stepper label={tr("تعداد {name}", { name: l.productName })} value={l.qty} min={1} onChange={(v) => set(i, { qty: v })} />
                 <div className="text-end">
                   {l.discount > 0 ? <p className="text-xs text-muted">{tr("تخفیف:")} <Money v={l.discount} /></p> : null}
                   <p className="font-semibold"><Money v={lineTotal(l)} /></p>

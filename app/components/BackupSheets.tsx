@@ -1,96 +1,145 @@
 "use client";
-import { useState } from "react";
+// Backup (change #1: full and quick) and restore (change #2: Settings and the first-run screen) flows.
+import { useCallback, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
-import { Button, Notice } from "@/components/ui";
-import { SHOP } from "@/lib/fixtures/shop";
-import { TODAY } from "@/lib/jalali";
+import { useErrorText } from "@/components/errors";
+import { Button, KV, Notice, Panel } from "@/components/ui";
+import { getBackupPhotos } from "@/lib/data/photoStore";
+import { useDataControl, useDb, useRepo } from "@/lib/data/provider";
+import { buildBackup, restoreBackup, validateBackup, type BackupKind, type BackupPreview, type RestoreResult } from "@/lib/db/backup";
+import { DomainError } from "@/lib/domain/errors";
+import { pickBackupFile, shareBackup } from "@/lib/native/backup-files";
+import { saveSafetySnapshot } from "@/lib/native/snapshots";
 import { useSession } from "@/lib/session";
 
-export const backupFileName = (date: string) => `boutique-yas-${date.replace(/\//g, "-")}.backup`;
+export type BackupPhase = "idle" | "running" | "ok" | "failed" | "cancelled";
+export type BackupOutcome = { kind: BackupKind; fileName: string; sizeBytes: number } | null;
 
-// i18n:tr (rendered through tr(x.name))
-const TARGETS: { name: string; icon: string }[] = [
-  { name: "واتساپ", icon: "chat" },
-  { name: "تلگرام", icon: "share" },
-  { name: "گوگل درایو", icon: "file" },
-  { name: "ایمیل", icon: "chat" },
-  { name: "ذخیره در فایل‌های گوشی", icon: "download" },
-  { name: "کپی", icon: "copy" },
-];
-
-/** Mock of the phone's own share sheet showing the backup file. The owner picks any app; nothing is uploaded by this app. */
-export function ShareBackupSheet({ open, onClose, onShared }: { open: boolean; onClose: () => void; onShared: (target: string) => void }) {
-  const { fmt, tr } = useSession();
-  return (
-    <Sheet open={open} onClose={onClose} title={tr("ارسال فایل پشتیبان")}>
-      <div className="space-y-3 pt-2">
-        <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
-          <Icon name="archive" size={28} className="text-ink" />
-          <div className="min-w-0">
-            <p className="truncate font-semibold" dir="ltr">{backupFileName(TODAY)}</p>
-            <p className="text-sm text-muted">{fmt.id(SHOP.backupSizeMb)} {tr("مگابایت")}</p>
-          </div>
-        </div>
-        <ul className="grid grid-cols-3 gap-1">
-          {TARGETS.map((x) => (
-            <li key={x.name}>
-              <button type="button" onClick={() => onShared(tr(x.name))} className="flex min-h-20 w-full flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-semibold hover:bg-soft active:bg-line">
-                <Icon name={x.icon} size={26} className="text-ink" />
-                <span>{tr(x.name)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm text-muted">{tr("فایل پشتیبان رمزگذاری نشده است؛ آن را فقط برای خودتان یا جایی امن بفرستید.")}</p>
-      </div>
-    </Sheet>
-  );
+/**
+ * buildBackup -> share sheet -> recordBackupShared (only after the share succeeded; a dismissed sheet records nothing, FR-67).
+ * One state per screen: `phase` and the running kind drive the two buttons.
+ */
+export function useBackup() {
+  const { tr, toast } = useSession();
+  const repo = useRepo();
+  const { bump } = useDataControl();
+  const [phase, setPhase] = useState<BackupPhase>("idle");
+  const [kind, setKind] = useState<BackupKind>("full");
+  const [outcome, setOutcome] = useState<BackupOutcome>(null);
+  const [problem, setProblem] = useState("");
+  const start = useCallback(async (k: BackupKind) => {
+    if (phase === "running") return;
+    setKind(k);
+    setPhase("running");
+    setProblem("");
+    setOutcome(null);
+    let built;
+    try {
+      built = await buildBackup(repo.ctx, k, await getBackupPhotos(), { appVersion: "0.1.0" });
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : String(e));
+      setPhase("failed");
+      await repo.settings.recordBackupFailed(k, e instanceof Error ? e.message : String(e)).catch(() => {});
+      return;
+    }
+    let shared = false;
+    try {
+      shared = await shareBackup(built.bytes, built.fileName, tr("ارسال فایل پشتیبان"));
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : String(e));
+      setPhase("failed");
+      return;
+    }
+    if (!shared) { setPhase("cancelled"); return; }
+    try {
+      await repo.settings.recordBackupShared(k, { fileName: built.fileName, sizeBytes: built.bytes.length, photoCount: built.manifest.photos.count });
+      bump();
+    } catch { /* the file was shared; only the reminder bookkeeping failed */ }
+    setOutcome({ kind: k, fileName: built.fileName, sizeBytes: built.bytes.length });
+    setPhase("ok");
+    toast(tr("فایل پشتیبان آماده شد"), "ok");
+  }, [phase, repo, bump, toast, tr]);
+  return { phase, kind, outcome, problem, start, reset: () => setPhase("idle"), setPhase, setKind };
 }
 
-const FILES = [
-  { date: "1405/09/03", mb: 178 },
-  { date: "1405/08/26", mb: 171 },
-  { date: "1405/08/19", mb: 166 },
-];
+type Step = { s: "pick" } | { s: "preview"; bytes: Uint8Array; preview: BackupPreview } | { s: "running" };
 
-/** Mock of the phone's file picker for restoring. Restoring replaces today's data, so it asks first. */
-export function RestoreSheet({ open, onClose, onRestored }: { open: boolean; onClose: () => void; onRestored: (file: string) => void }) {
-  const { fmt, tr } = useSession();
-  const [picked, setPicked] = useState<string | null>(null);
-  const close = () => { setPicked(null); onClose(); };
+/**
+ * Restore: pick a file, show what is inside (validateBackup(...).preview), confirm, restoreBackup(... onSnapshot).
+ * `replacing` is false on the first-run screen (nothing to replace, so no warning and no snapshot is made by restoreBackup).
+ */
+export function RestoreSheet({ open, onClose, onRestored, replacing }: { open: boolean; onClose: () => void; onRestored: (r: RestoreResult) => void; replacing: boolean }) {
+  const { tr, fmt } = useSession();
+  const db = useDb();
+  const { bump } = useDataControl();
+  const errorText = useErrorText();
+  const [step, setStep] = useState<Step>({ s: "pick" });
+  const [problem, setProblem] = useState("");
+  const [busy, setBusy] = useState(false);
+  const close = () => { if (step.s === "running") return; setStep({ s: "pick" }); setProblem(""); onClose(); };
+
+  async function choose() {
+    setProblem("");
+    setBusy(true);
+    try {
+      const bytes = await pickBackupFile();
+      if (!bytes) return;
+      const parsed = await validateBackup(bytes);
+      setStep({ s: "preview", bytes, preview: parsed.preview });
+    } catch (e) {
+      setProblem(e instanceof DomainError ? errorText(e) : tr("فایل خوانده نشد؛ دوباره تلاش کنید"));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function confirm() {
+    if (step.s !== "preview") return;
+    const bytes = step.bytes;
+    setStep({ s: "running" });
+    try {
+      const result = await restoreBackup(db, bytes, await getBackupPhotos(), { onSnapshot: (snap) => saveSafetySnapshot(snap.fileName, snap.bytes) });
+      bump();
+      setStep({ s: "pick" });
+      onRestored(result);
+    } catch (e) {
+      setStep({ s: "pick" });
+      setProblem(e instanceof DomainError ? errorText(e) : tr("بازیابی انجام نشد؛ اطلاعات فعلی دست‌نخورده ماند"));
+    }
+  }
+
+  const p = step.s === "preview" ? step.preview : null;
   return (
-    <Sheet open={open} onClose={close} title={picked ? tr("بازیابی از این فایل؟") : tr("انتخاب فایل پشتیبان")}
-      footer={picked ? (
+    <Sheet open={open} onClose={close} title={step.s === "running" ? tr("در حال بازیابی…") : p ? tr("بازیابی از این فایل؟") : tr("بازیابی از نسخهٔ پشتیبان")}
+      footer={p ? (
         <div className="grid grid-cols-2 gap-2">
-          <Button variant="secondary" onClick={() => setPicked(null)}>{tr("انصراف")}</Button>
-          <Button variant="danger" onClick={() => { const f = picked; setPicked(null); onRestored(f); }}>{tr("جایگزینی و بازیابی")}</Button>
+          <Button variant="secondary" onClick={() => setStep({ s: "pick" })}>{tr("انصراف")}</Button>
+          <Button variant={replacing ? "danger" : "primary"} onClick={() => void confirm()}>{replacing ? tr("جایگزینی و بازیابی") : tr("بازیابی این نسخه")}</Button>
         </div>
       ) : undefined}>
-      {picked ? (
+      {step.s === "running" ? (
+        <div className="flex flex-col items-center gap-3 py-8 text-center" role="status" aria-busy="true">
+          <span className="size-8 animate-spin rounded-full border-[3px] border-line border-t-ink" aria-hidden="true" />
+          <p className="text-sm text-muted">{tr("در حال بازیابی…")}</p>
+        </div>
+      ) : p ? (
         <div className="space-y-3 pt-2">
-          <p className="font-semibold" dir="ltr">{picked}</p>
-          <Notice tone="warn">{tr("اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد.")}</Notice>
+          <Panel className="space-y-1 p-4">
+            <p className="flex items-center gap-2 font-semibold"><Icon name="archive" size={20} />{tr("نسخهٔ پشتیبان {date}", { date: fmt.digits(p.createdSolar) })}<span className="text-muted">{p.kind === "full" ? tr("کامل") : tr("سریع، بدون عکس")}</span></p>
+            {p.shopName ? <KV k={tr("فروشگاه")} v={p.shopName} /> : null}
+            <KV k={tr("محصول")} v={<bdi>{fmt.id(p.counts.product ?? 0)}</bdi>} />
+            <KV k={tr("سفارش")} v={<bdi>{fmt.id(p.counts.orders ?? 0)}</bdi>} />
+            <KV k={tr("مشتری")} v={<bdi>{fmt.id(p.counts.customer ?? 0)}</bdi>} />
+            {p.kind === "full" ? <KV k={tr("عکس")} v={<bdi>{fmt.id(p.photoCount)}</bdi>} /> : null}
+          </Panel>
+          {p.kind === "data_only" ? <p className="text-sm text-muted">{replacing ? tr("عکس‌ها در این فایل نیستند؛ عکس‌های فعلی گوشی حفظ می‌شوند") : tr("عکس‌ها در این فایل نیستند؛ بعداً می‌توانید عکس اضافه کنید")}</p> : null}
+          {replacing ? <Notice tone="warn">{tr("اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد.")}</Notice> : null}
         </div>
       ) : (
-        <div className="space-y-2 pt-2">
-          <p className="text-sm text-muted">{tr("پوشهٔ دانلودها در گوشی")}</p>
-          <ul className="space-y-1">
-            {FILES.map((f) => {
-              const name = backupFileName(f.date);
-              return (
-                <li key={name}>
-                  <button type="button" onClick={() => setPicked(name)} className="flex min-h-14 w-full items-center gap-3 rounded-lg px-2 text-start hover:bg-soft active:bg-line">
-                    <Icon name="archive" className="text-ink" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold" dir="ltr">{name}</span>
-                      <span className="block text-sm text-muted">{fmt.id(f.mb)} {tr("مگابایت")}</span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        <div className="space-y-3 pt-2">
+          <p className="text-sm text-muted">{tr("فایل پشتیبانی را که قبلاً ساخته‌اید انتخاب کنید (پسوند zip).")}</p>
+          {problem ? <Notice tone="danger">{problem}</Notice> : null}
+          <Button full size="lg" icon="file" loading={busy} onClick={() => void choose()}>{tr("انتخاب فایل پشتیبان")}</Button>
         </div>
       )}
     </Sheet>

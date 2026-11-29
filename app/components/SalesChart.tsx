@@ -1,7 +1,7 @@
 "use client";
 // 7/30-day sales area chart. Flat tint (no gradient), dashed average, today's point ringed.
 // Gaps (null = shop closed) break the line: nothing is drawn across a day without data.
-import type { SalesPoint } from "@/lib/data/sales";
+export type SalesPoint = { label: string; v: number | null };
 
 const W = 342;
 const H = 120;

@@ -107,7 +107,7 @@ export function Field({ label, error, hint, children, id }: { label: string; err
         className: `block min-h-11 w-full rounded-lg border bg-panel px-3 text-base text-ink disabled:bg-surface disabled:text-muted ${error ? "border-danger border-2" : "border-line"}`,
       })}
       {error ? (
-        <p id={msgId} className="flex items-center gap-1 text-sm font-medium text-danger"><Icon name="alert" size={16} />{error}</p>
+        <p id={msgId} className="flex items-center gap-1 text-sm font-fig text-danger"><Icon name="alert" size={16} />{error}</p>
       ) : hint ? (
         <p id={msgId} className="text-sm text-muted">{hint}</p>
       ) : null}
@@ -154,7 +154,7 @@ export function Stepper({ value, onChange, min = 0, max = 99, label }: { value: 
   return (
     <div className="inline-flex items-center rounded-full border border-line bg-panel" role="group" aria-label={label}>
       <button type="button" aria-label={tr("افزایش {label}", { label })} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-11 items-center justify-center rounded-s-full hover:bg-soft active:bg-line disabled:text-muted"><Icon name="plus" size={18} /></button>
-      <span className="min-w-9 text-center font-bold" aria-live="polite"><bdi>{fmt.id(value)}</bdi></span>
+      <span className="min-w-9 text-center font-semibold" aria-live="polite"><bdi>{fmt.id(value)}</bdi></span>
       <button type="button" aria-label={tr("کاهش {label}", { label })} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-11 items-center justify-center rounded-e-full hover:bg-soft active:bg-line disabled:text-muted"><Icon name="minus" size={18} /></button>
     </div>
   );
@@ -196,7 +196,7 @@ export function Notice({ tone = "info", icon, children, action }: { tone?: "info
   return (
     <div role={tone === "info" ? "status" : "alert"} className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${tones[tone]}`}>
       <Icon name={ic} size={20} className="mt-0.5" />
-      <div className="min-w-0 flex-1 font-medium">{children}</div>
+      <div className="min-w-0 flex-1 font-fig">{children}</div>
       {action}
     </div>
   );
@@ -217,7 +217,7 @@ export function Section({ title, children, action, className = "" }: { title?: s
     <section className={`px-4 py-3 ${className}`}>
       {title || action ? (
         <div className="mb-2 flex min-h-8 items-center justify-between gap-2">
-          {title ? <h2 className="text-sm font-bold text-muted">{title}</h2> : <span />}
+          {title ? <h2 className="text-sm font-semibold text-muted">{title}</h2> : <span />}
           {action}
         </div>
       ) : null}
@@ -235,7 +235,7 @@ export function Row({ href, onClick, children, icon, end, danger, disabled }: { 
   const inner = (
     <>
       {icon ? <Icon name={icon} className="text-muted" /> : null}
-      <span className="min-w-0 flex-1 font-medium">{children}</span>
+      <span className="min-w-0 flex-1 font-fig">{children}</span>
       {end ? <span className="flex items-center gap-2 text-sm text-muted">{end}</span> : null}
       {href || onClick ? <Icon name="chevron" size={18} className="text-muted" /> : null}
     </>
@@ -251,7 +251,7 @@ export function Divided({ children }: { children: ReactNode }) {
 
 export function KV({ k, v, strong, className = "" }: { k: ReactNode; v: ReactNode; strong?: boolean; className?: string }) {
   return (
-    <div className={`flex items-center justify-between gap-3 py-1.5 ${strong ? "text-base font-bold" : "text-sm"} ${className}`}>
+    <div className={`flex items-center justify-between gap-3 py-1.5 ${strong ? "text-base font-semibold" : "text-sm"} ${className}`}>
       <span className={strong ? "" : "text-muted"}>{k}</span>
       <span className="font-semibold">{v}</span>
     </div>
@@ -261,7 +261,7 @@ export function KV({ k, v, strong, className = "" }: { k: ReactNode; v: ReactNod
 /** Product photo placeholder: initial letter + colour swatch label (no real images in the prototype). */
 export function Thumb({ name, size = 48 }: { name: string; size?: number }) {
   return (
-    <span className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-soft text-lg font-bold text-muted" style={{ width: size, height: size }} aria-hidden="true">
+    <span className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-soft text-lg font-semibold text-muted" style={{ width: size, height: size }} aria-hidden="true">
       {name.trim().charAt(0)}
     </span>
   );

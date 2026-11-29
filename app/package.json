@@ -6,8 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint && node scripts/check-fonts.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
+    "check:fonts": "node scripts/check-fonts.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "gen:migrations": "node scripts/gen-migrations.mjs"

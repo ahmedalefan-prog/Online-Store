@@ -1,13 +1,6 @@
 import { isNative } from "./platform";
 
-// TODO(phase5): once app/lib/db/driver.ts exists (backend developer), replace this local declaration with
-// `import type { SqlDriver } from "@/lib/db/driver";` and delete the interface below. Shape must stay identical.
-export interface SqlDriver {
-  exec(sql: string, params?: unknown[]): Promise<void>;
-  query<T>(sql: string, params?: unknown[]): Promise<T[]>;
-  transaction<T>(fn: (tx: SqlDriver) => Promise<T>): Promise<T>;
-  close(): Promise<void>;
-}
+import type { SqlDriver } from "../db/driver";
 
 /**
  * The plugin appends "SQLite.db" to the name, so the file on the phone is databases/boutiqueSQLite.db.

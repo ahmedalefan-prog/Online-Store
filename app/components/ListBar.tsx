@@ -62,7 +62,7 @@ export function ListHeader({ title, backHref, add, search, filter }: {
             <Icon name="sliders" />
             {labelled ? <span>{tr("فیلتر")}</span> : null}
             {n ? (
-              <span aria-hidden="true" className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-xs font-bold text-accent-ink ${labelled ? "" : "absolute -end-0.5 -top-0.5"}`}>
+              <span aria-hidden="true" className={`inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-accent px-1 text-xs font-semibold text-accent-ink ${labelled ? "" : "absolute -end-0.5 -top-0.5"}`}>
                 <bdi>{fmt.id(n)}</bdi>
               </span>
             ) : null}
@@ -90,7 +90,7 @@ export function FilterSheet({ open, onClose, groups, resultCount, activeCount, o
       <div className="space-y-4 pt-1">
         {groups.map((g) => (
           <div key={g.id} role="group" aria-label={g.label} className="space-y-2">
-            <h3 className="text-sm font-bold text-muted-strong">{g.label}</h3>
+            <h3 className="text-sm font-semibold text-muted-strong">{g.label}</h3>
             <div className="flex flex-wrap gap-2">
               {g.options.map((o) => <Chip key={o.value} selected={g.value === o.value} onClick={() => g.onChange(g.value === o.value ? null : o.value)}>{o.label}</Chip>)}
             </div>

@@ -118,7 +118,7 @@ function NewCustomerForm({ onClose, toast }: { onClose: () => void; toast: (m: s
     <div className="space-y-3 pt-2">
       <TextField label={tr("نام مشتری")} value={f.name} onChange={(v) => setF({ ...f, name: v })} error={nameErr} />
       <TextField label={tr("تلفن همراه (اختیاری)")} value={f.phone} onChange={(v) => setF({ ...f, phone: v })} type="tel" inputMode="tel" dir="ltr" error={phoneErr} hint={tr("برای ارسال یادآوری واتساپ لازم است.")} />
-      {dup ? <p className="rounded-lg bg-warn-soft p-3 text-sm font-medium text-warn"><Icon name="alert" size={16} className="me-1 inline" />{tr("این شماره برای «{name}» ثبت شده است.", { name: dup.name })} <Link href={`/customers/${dup.id}`} className="font-semibold underline">{tr("باز کردن مشتری")}</Link></p> : null}
+      {dup ? <p className="rounded-lg bg-warn-soft p-3 text-sm font-fig text-warn"><Icon name="alert" size={16} className="me-1 inline" />{tr("این شماره برای «{name}» ثبت شده است.", { name: dup.name })} <Link href={`/customers/${dup.id}`} className="font-semibold underline">{tr("باز کردن مشتری")}</Link></p> : null}
       <TextField label={tr("شهر (اختیاری)")} value={f.city} onChange={(v) => setF({ ...f, city: v })} />
       <div className="flex gap-2 pt-1">
         <Button full size="lg" onClick={save}>{tr("افزودن مشتری")}</Button>

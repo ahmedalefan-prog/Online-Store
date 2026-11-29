@@ -131,7 +131,7 @@ function ImportTab() {
                     <span className="block truncate font-semibold">{r.name}</span>
                     <span className="block text-sm text-muted">{r.category}<Sep />{fmt.id(r.size)} {r.color}<Sep />{t("c.piece", { n: fmt.id(r.qty) })}</span>
                     <span className="block text-sm">{r.price ? <Money v={r.price} /> : <span className="text-danger">—</span>}{r.barcode ? <><Sep /><Digits v={r.barcode} className="text-muted" /></> : null}</span>
-                    {r.error ? <span className="mt-1 flex items-start gap-1 text-sm font-medium text-danger"><Icon name="alert" size={16} className="mt-1 shrink-0" />{errorText(r, tr, fmt.id)}</span> : null}
+                    {r.error ? <span className="mt-1 flex items-start gap-1 text-sm font-fig text-danger"><Icon name="alert" size={16} className="mt-1 shrink-0" />{errorText(r, tr, fmt.id)}</span> : null}
                   </span>
                   <span className="self-start">{r.error ? <Tag tone="danger" icon="x">{tr("وارد نمی‌شود")}</Tag> : <Tag tone="ok" icon="check">{tr("درست")}</Tag>}</span>
                 </li>

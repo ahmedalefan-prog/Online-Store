@@ -118,30 +118,36 @@ Persian is the default text. Arabic equivalents go in the i18n file.
 - **Purpose:** get a fresh install ready in under 2 minutes (FR-61).
 - **Entry:** first launch; More footer link "نمایش راه‌اندازی اولیه". Full-screen, no tab bar, step counter "مرحلهٔ n از ۵" with a progress strip.
 - **Steps:**
-  1. **مشخصات فروشگاه**: logo (optional, printed on the invoice), shop name (required), phone (LTR), address.
+  1. **مشخصات فروشگاه**: logo (optional, printed on the invoice), shop name (required), phone (LTR), address. Below the form, a secondary (outlined) action **بازیابی از نسخهٔ پشتیبان** with the line "اگر از قبل فایل پشتیبان دارید (گوشی جدید یا نصب دوباره)" (change #2, FR-71).
   2. **زبان و واحد پول**: فارسی | العربية (note "فاکتور همیشه فارسی چاپ می‌شود"); تومان | ریال with a sample amount.
-  3. **رمز حریم خصوصی**: new PIN + repeat (must match); one line saying a forgotten PIN is reset with the phone's lock; **قفل خودکار حریم خصوصی** chips ۱ · ۵ (default) · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره»; hint that any minute value can be typed later in S31.
-  4. **قفل و پشتیبان‌گیری**: switch «قفل هنگام باز کردن برنامه» (default on; "با اثر انگشت یا قفل صفحهٔ گوشی…"); **یادآوری پشتیبان‌گیری** chips هفتگی (default) · ماهانه, with the line "پشتیبان یک فایل است که خودتان با واتساپ، تلگرام یا هر برنامهٔ دیگر می‌فرستید. فایل رمزگذاری نشده است." **No backup password.**
+  3. **رمز حریم خصوصی**: new **4-digit** PIN + repeat (must match; exactly 4 dots, SEC-01); one line saying a forgotten PIN is reset with the phone's lock; **قفل خودکار حریم خصوصی** chips ۱ · ۵ (default) · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره»; hint that any minute value can be typed later in S31.
+  4. **قفل و پشتیبان‌گیری**: switch «قفل هنگام باز کردن برنامه» (default on; "با اثر انگشت یا قفل صفحهٔ گوشی. هر اثر انگشتی که روی این گوشی ثبت شده باشد برنامه را باز می‌کند."); **یادآوری پشتیبان‌گیری** chips هفتگی · ماهانه (**default ماهانه**), with the line "پشتیبان یک فایل است که خودتان با واتساپ، تلگرام یا هر برنامهٔ دیگر می‌فرستید. فایل رمزگذاری نشده است. فقط یادآوری می‌کنیم، اجباری نیست." **No backup password.**
   5. **آماده‌اید**: summary of every choice (PIN shown as ••••) and a note that everything can be changed in Settings and products can be imported from Excel (S29).
-- **Primary action:** «بعدی» per step; last step **ورود به برنامه** → Home with a success toast. «قبلی» from step 2.
-- **States:** `?step=1..5`, `filled` (fixture values), `pin-mismatch` (step 3: "دو رمز یکسان نیستند", next disabled), step 1 with empty name (next disabled, reason "برای ادامه نام فروشگاه را وارد کنید").
-- **Notes:** restore is not offered inside S01 in v5; on a new phone the owner finishes setup, then uses S31 «بازیابی از فایل» (F8). Adding a restore entry to S01 would be a `/change`.
+- **Restore path (from step 1, F8 "Restore at first run"):**
+  - R1 phone file picker (mock sheet listing two files: `store-backup-2026-11-24.zip` full, and a quick one; the quick file name is set by the architect in ADR-004, the prototype uses `store-backup-data-2026-11-28.zip`).
+  - R2 **preview**: "نسخهٔ پشتیبان ۱۴۰۵/۰۹/۰۳ · کامل" (or "· سریع، بدون عکس"); counts: محصول ۴۰ · سفارش ۲۵ · مشتری ۴۸۰; for a quick backup the line "عکس‌ها در این فایل نیستند؛ بعداً می‌توانید عکس اضافه کنید"; buttons **بازیابی این نسخه** and «انصراف» (back to step 1).
+  - R3 progress "در حال بازیابی…" with the size, no cancel once started.
+  - Then only the steps still needed, counter "مرحلهٔ n از ۲": **رمز حریم خصوصی** (step 3 content; auto-lock chips preselected from the file) → **قفل برنامه** (only the app-open lock switch, default on; the reminder interval comes from the file and is shown as a read-only line "یادآوری: ماهانه، از نسخهٔ پشتیبان"). Last button **ورود به برنامه** → Home with the toast "اطلاعات بازیابی شد".
+  - Shop profile, language and currency are taken from the file and not asked.
+- **Primary action:** «بعدی» per step; last step **ورود به برنامه** → Home with a success toast. «قبلی» from step 2 (in the restore path, «قبلی» never returns to the preview: data is already restored).
+- **States:** `?step=1..5`, `filled` (fixture values), `pin-mismatch` (step 3: "دو رمز یکسان نیستند", next disabled), `pin-short` (fewer than 4 digits: next disabled, "رمز باید ۴ رقم باشد"), step 1 with empty name (next disabled, reason "برای ادامه نام فروشگاه را وارد کنید"; the restore action stays enabled), `restore-picker`, `restore-preview` (full), `restore-preview-quick`, `restore-invalid` ("این فایل نسخهٔ پشتیبان این برنامه نیست" / "فایل آسیب دیده است" / "ابتدا برنامه را به‌روز کنید"; back to step 1), `restore-running`, `restore-pin` (`?step=restore-pin`: PIN step after restore, also the resume state after a kill, E8), `restore-lock` (app-lock step after restore).
+- **Notes:** restore inside S01 was added by `/change` #2 (2026-11-29). The S31 «بازیابی از فایل» path stays for a phone in use. Home stays unreachable until the PIN is set (FR-71).
 
 ### S02 Home — P1 — `/`
 
 - **Purpose:** in 5 seconds: how the day is going, and what needs doing now.
 - **Entry:** tab 1; app start.
 - **Content, in order:**
-  1. Backup banner (only when overdue): "آخرین پشتیبان‌گیری ۱۰ روز پیش بود" + button "ساخت فایل پشتیبان" → builds the file and opens the share sheet (same as the S31 backup card).
+  1. Backup banner (only when overdue; a reminder, never blocking): "آخرین پشتیبان‌گیری ۱۰ روز پیش بود" + button "پشتیبان‌گیری" → small sheet with the two S31 actions: **پشتیبان کامل (داده + عکس)** with its size and **پشتیبان سریع (فقط داده، حدود ۱۰ مگابایت)**; each builds the file and opens the share sheet (FR-67).
   2. **Today's sales** (net, large) and **gross profit** beside it (profit shows "••••" in privacy). Subline: "۳ فروش امروز · ۴ سفارش ثبت‌شده" and today's Solar date.
   3. Attention cards, each one tappable, with a count: سفارش‌های جدید (3) → S04 filtered "جدید"; بدهی‌های امروز و معوق (۳ قسط · ۱٬۴۰۰٬۰۰۰ تومان) → S20; کمبود موجودی (۷ مورد) → S12 low filter.
   4. Quick actions row: **سفارش جدید**, **فروش سریع** (two large buttons).
   5. Last orders (3 rows: number, customer, total, status chips) with "همه سفارش‌ها".
-  6. Footer line: "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳".
+  6. Footer line: "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳ · کامل" (or "· سریع").
   7. Link "بستن حساب امروز" → S26 (also shows if yesterday is not closed: "حساب دیروز بسته نشده").
 - **Primary action:** سفارش جدید (S05). (Quick sale is a tab.)
 - **Secondary:** privacy eye, search, each attention card, close the day.
-- **States:** `normal` (default). `privacy` is default (profit hidden); `?privacy=off` shows profit. `backup-overdue` (banner on, last backup 1405/08/28). `empty` (fresh install: zeros, cards hidden, one line "هنوز فروشی ثبت نشده" + buttons "افزودن محصول" and "ثبت اولین سفارش"). `day-closed` (card replaced by "حساب امروز بسته شد، ساعت ۲۱:۴۰").
+- **States:** `normal` (default). `privacy` is default (profit hidden); `?privacy=off` shows profit. `backup-overdue` (banner on, last backup 1405/08/28, fixture interval weekly), `backup-choice` (banner sheet open with full/quick). `empty` (fresh install: zeros, cards hidden, one line "هنوز فروشی ثبت نشده" + buttons "افزودن محصول" and "ثبت اولین سفارش"). `day-closed` (card replaced by "حساب امروز بسته شد، ساعت ۲۱:۴۰").
 - **Fixtures:** section 4.1 constants.
 - **Notes:** no chart in the prototype. Attention cards disappear when their count is zero.
 
@@ -376,25 +382,25 @@ Persian is the default text. Arabic equivalents go in the i18n file.
 - **Purpose:** shop profile, language, currency, privacy, printer, and the backup summary.
 - **Entry:** More.
 - **Content, in order (grouped list):**
-  1. **Backup card** (the S30 summary): overdue notice when due; "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳، موفق"; after a share, the file name (LTR) and "فرستاده‌شده به <app>"; **یادآوری پشتیبان‌گیری** chips هفتگی · ماهانه; one button **ساخت فایل پشتیبان و ارسال** (builds the unencrypted file, then the phone's share sheet: واتساپ، تلگرام، گوگل درایو، ایمیل، ذخیره در فایل‌های گوشی…); help line "…با منوی اشتراک‌گذاری گوشی… می‌فرستید. فایل رمزگذاری نشده است."; secondary button **بازیابی از فایل** (phone file picker → confirmation "اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد." → «جایگزینی و بازیابی»). No password anywhere, no cloud service.
+  1. **Backup card** (the S30 summary): overdue notice when due (reminder only); "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳ · کامل"; when the latest is quick, a second line "آخرین پشتیبان کامل: ۱۴۰۵/۰۸/۲۰" (or "هنوز پشتیبان کامل نگرفته‌اید"); after a share, the file name (LTR) and "فرستاده‌شده به <app>"; **یادآوری پشتیبان‌گیری** chips هفتگی · ماهانه (default ماهانه). Two actions, same visual weight order: **پشتیبان کامل و ارسال** (subline "داده‌ها و عکس‌ها · حدود ۴۱۰ مگابایت") as the primary button, and **پشتیبان سریع و ارسال** (subline "فقط داده‌ها، بدون عکس · حدود ۱۰ مگابایت") as the secondary button (change #1, FR-70). Sizes are estimates from the current data. Both build an unencrypted file, then open the phone's share sheet (واتساپ، تلگرام، گوگل درایو، ایمیل، ذخیره در فایل‌های گوشی…). Help line "…با منوی اشتراک‌گذاری گوشی… می‌فرستید. فایل رمزگذاری نشده است. هیچ‌کدام اجباری نیست." Then the text button **بازیابی از فایل** (phone file picker → preview with date, kind and counts → confirmation "اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد." → «جایگزینی و بازیابی»; for a quick file the preview adds "عکس‌ها در این فایل نیستند؛ عکس‌های فعلی گوشی حفظ می‌شوند", FR-72). No password anywhere, no cloud service.
   2. **Language**: فارسی | العربية (switches the whole UI at once, preview of a sample line).
   3. **Theme**: مطابق گوشی | روشن | تاریک (added in v5).
   4. **Currency**: تومان | ریال (preview "۲۵۰٬۰۰۰ تومان" ↔ "۲٬۵۰۰٬۰۰۰ ریال").
   5. **Digits**: محلی (Persian/Arabic) | لاتین.
-  6. **Privacy**: change PIN (opens S32 flow, needs current PIN); **قفل خودکار حریم خصوصی** chips ۱ · ۵ · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره», plus a «دقیقهٔ دلخواه» field (1–1,440, error outside the range) and a line explaining the current choice (FR-63); switch **قفل هنگام باز کردن برنامه** ("با اثر انگشت یا قفل صفحهٔ گوشی", SEC-10).
+  6. **Privacy**: change PIN (opens S32 flow, needs current PIN; new PIN exactly 4 digits); **قفل خودکار حریم خصوصی** chips ۱ · ۵ · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره», plus a «دقیقهٔ دلخواه» field (1–1,440, error outside the range) and a line explaining the current choice (FR-63); switch **قفل هنگام باز کردن برنامه** (default on; "با اثر انگشت یا قفل صفحهٔ گوشی", SEC-10) with the note line under it "هر اثر انگشتی که روی این گوشی ثبت شده باشد برنامه را باز می‌کند."
   7. **Printer**: paired printer row with "جفت‌کردن چاپگر" (mock list of 2 devices).
   8. **Shop profile**: name, phone, address, invoice footer, «ذخیرهٔ مشخصات فروشگاه».
   9. Low-stock default (2).
 - **Primary action:** each control saves immediately with a toast. The backup button is the one prominent button.
-- **States:** `normal`, `backup-running` (button shows "در حال ساخت فایل (۱۸۰ مگابایت)…" with fixed width), `backup-share` (share sheet open with the file name and size), `backup-ok` (file name + "فرستاده‌شده به واتساپ"), `backup-cancelled` (share sheet closed: "فایل ارسال نشد؛ پشتیبان‌گیری ثبت نشد"), `backup-failed` (`?state=backup-failed`: "ساخت فایل پشتیبان انجام نشد: فضای خالی گوشی کافی نیست"), `backup-overdue`, `restore-picker` (file picker sheet open), `auto-lock-invalid` (custom minutes empty or out of range), `pin-change` (needs current PIN, then new PIN twice), `language-ar` (whole page flips to Arabic). Privacy: PIN change is allowed only after PIN entry.
+- **States:** `normal`, `backup-running` (pressed button shows "در حال ساخت فایل (۱۸۰ مگابایت)…" with fixed width; the other backup button is disabled), `backup-quick-running` ("در حال ساخت فایل سریع (۹ مگابایت)…"), `backup-share` (share sheet open with the file name and size), `backup-ok` (file name + "فرستاده‌شده به واتساپ", last line "· کامل"), `backup-quick-ok` (last line "· سریع" + the "آخرین پشتیبان کامل" line), `backup-cancelled` (share sheet closed: "فایل ارسال نشد؛ پشتیبان‌گیری ثبت نشد"), `backup-failed` (`?state=backup-failed`: "ساخت فایل پشتیبان انجام نشد: فضای خالی گوشی کافی نیست" + hint "پشتیبان سریع جای کمتری لازم دارد"), `backup-overdue`, `restore-picker` (file picker sheet open), `restore-preview` / `restore-preview-quick` (date, kind, counts; quick adds the photos line), `auto-lock-invalid` (custom minutes empty or out of range), `pin-change` (needs current PIN, then new PIN twice), `language-ar` (whole page flips to Arabic). Privacy: PIN change is allowed only after PIN entry.
 - **Fixtures:** shop profile and printer (4.1).
 
 ### S32 PIN prompt — P1 sheet — `?sheet=pin`
 
 - **Purpose:** turn privacy off, or open a locked screen (F9).
 - **Entry:** header eye (when privacy on), S23, S24, S31 PIN change.
-- **Content:** title "رمز حریم خصوصی را وارد کنید"; line saying why ("برای دیدن بهای تمام‌شده و سود"); 4–6 dots; numeric pad (digits follow the digit setting, input accepts all three); "رمز را فراموش کرده‌اید؟" link → phone screen-lock check, then a new PIN (SEC-04, settled 2026-11-29).
-- **Primary action:** **نمایش اطلاعات مالی** (when opened from the eye) / **باز کردن خرید** (from S23): label names what opens. The prototype also auto-submits at 4 digits.
+- **Content:** title "رمز حریم خصوصی را وارد کنید"; line saying why ("برای دیدن بهای تمام‌شده و سود"); exactly 4 dots (SEC-01); numeric pad (digits follow the digit setting, input accepts all three); "رمز را فراموش کرده‌اید؟" link → phone screen-lock check, then a new PIN (SEC-04, settled 2026-11-29).
+- **Primary action:** **نمایش اطلاعات مالی** (when opened from the eye) / **باز کردن خرید** (from S23): label names what opens. The PIN is always 4 digits, so the sheet submits automatically at the 4th digit (the app too, not only the prototype).
 - **States:** `entry`, `wrong` (dots shake and text "رمز اشتباه است · ۴ تلاش باقی مانده"), `locked-out` (`?state=locked`: "۳۰ ثانیه صبر کنید" with countdown, pad disabled), `success` (sheet closes, header eye changes to the "visible" icon, toast "حریم خصوصی خاموش شد، با یک ضربه دوباره روشن می‌شود").
 - **Fixtures:** PIN `1234`.
 
@@ -421,7 +427,7 @@ All text Persian, numbers stored as integers (Toman). Digits are rendered per th
 ### 4.1 Shop, constants, today
 
 - Shop: **بوتیک یاس**, phone 021-88001234, address "تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک ۱۲۸", footer "کالای فروخته‌شده تا ۷ روز با فاکتور قابل تعویض است." Printer: Xprinter XP-365B (fixture name only).
-- Today: 1405/09/08, 14:30. Weekly backup, last success 1405/09/03 (variant `backup-overdue`: 1405/08/28). PIN 1234. Opening cash 1,000,000.
+- Today: 1405/09/08, 14:30. Backup reminder in the fixtures set to **weekly** (the shipped default is monthly, FR-65; weekly is used so the overdue state is reachable with these dates); last backup 1405/09/03, kind full (variant `backup-overdue`: 1405/08/28; variant `backup-quick-ok`: last quick 1405/09/08, last full 1405/08/20). Estimated sizes: full 410 MB, quick 9 MB. PIN 1234. Opening cash 1,000,000.
 - **Home constants:** net sales today **5,850,000**; gross profit today **2,700,000**; sales count 3; orders registered today 4; new orders waiting **3** (#1047, #1048, #1052); low stock **7**; due today + overdue **3 installments, 1,400,000**; next-7-days 1 installment 350,000.
 
 ### 4.2 Products (40 in total: the 14 below plus 26 generated variations of the same shape across the same 7 categories)
@@ -563,7 +569,7 @@ Past closes list: 1405/09/07 expected 3,100,000 counted 3,100,000; 09/06 differe
 | F5 Installment and reminder | **Full** | Home card → S20 → S09 pre-filled → balance updates; reminder sheet (mock WhatsApp); setup via S06 → S10. Customer list S18 is a placeholder, so the customer is reached from S20, S06 or the S12-like search stub only. |
 | F6 Close the day | **Full** | Home or More → S26 → counted cash → difference note → confirm → closed state and share mock. |
 | F7 Print labels | **Full** | S13 or S23 or More → S28 with all printer states mocked. Pairing opens S31 printer row (mock list). |
-| F8 Backup and restore | **Full (mocked native parts)** | Home banner or S31 → build file → mock share sheet (shared / cancelled / not enough space) → last backup updated; reminder interval chips; S31 «بازیابی از فایل» → mock file picker → replace confirmation. No password, no cloud. |
+| F8 Backup and restore | **Full (mocked native parts)** | Home banner (full/quick sheet) or S31 (full or quick button) → build file → mock share sheet (shared / cancelled / not enough space) → last backup updated with kind; reminder interval chips (default monthly); S31 «بازیابی از فایل» → mock file picker → preview with kind → replace confirmation; S01 step 1 «بازیابی از نسخهٔ پشتیبان» → picker → preview → restore → PIN → app lock → Home. No password, no cloud. |
 | F9 App lock and privacy mode | **Full** | App opens private; eye → S32 → wrong PIN, lockout, success → values appear (S02, S06, S13, S26, S12) → eye again turns it back on; S23 locked; "N minutes in background" (the configured auto-lock time) and "close and reopen the app" are simulated by buttons in the demo-banner panel. |
 
 ---
@@ -588,3 +594,4 @@ Past closes list: 1405/09/07 expected 3,100,000 counted 3,100,000; 09/06 differe
 ## 7. Revision log
 - Rev 1 (2026-11-29): first version from sitemap, flows, data model, requirements.
 - Revision 2026-11-29 (alignment with settled decisions and prototype v5; no new scope): section 0 offline rule (no network at all); S01 promoted to P1 with a spec matching v5 (no backup password, auto-lock chips, app-open lock switch, reminder interval); S02 banner button label; S31 backup card (one "build file and send" action, restore from file, unencrypted note, new states), theme row, privacy auto-lock 1–1,440 / "only on restart" replacing the fixed 5 min, app-open lock switch; S32 forgot-PIN settled; section 5 F8/F9 rows; section 6 item 12 resolved.
+- Revision 2026-11-29 (changes #1, #2): S01 step 1 restore action and full restore path (R1–R3, then PIN and app-lock steps only), new states `pin-short`, `restore-*`; PIN exactly 4 digits (S01 step 3, S31, S32 auto-submit at 4); reminder default monthly (S01 step 4, S31); app-open lock note "any enrolled fingerprint opens the app" (S01, S31); S02 banner opens full/quick sheet, footer shows kind, `backup-choice` state; S31 backup card with full + quick actions, size estimates, last full backup line, quick states, restore preview with kind; fixtures 4.1 (weekly kept for fixtures only, kinds, sizes); section 5 F8 row.

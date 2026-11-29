@@ -1,6 +1,6 @@
 # Architecture — Online Store (store-management back office)
 
-Status: **proposal for the Phase 3 gate** (not yet approved). Author: system-architect. Date: 2026-11-29.
+Status: **approved** at the Phase 3 gate (2026-11-29, PR #2). Amended 2026-11-29 for `/change` #1 (data-only quick backup), `/change` #2 (restore at first run, S01) and the owner's security decisions (4-digit PIN, switchable app-open lock, auto-lock range, screenshot/recents protection). Author: system-architect.
 Inputs: `PROJECT_STATE.md` (settled decisions), `docs/product-brief.md`, `docs/requirements.md`, `docs/data-model.md`, `docs/user-flows.md`, `docs/screens.md`, `hardware/label-printer.md`, the approved prototype in `app/`.
 Decisions: `docs/adr/001`–`010` (index at the end).
 
@@ -15,11 +15,11 @@ Decisions: `docs/adr/001`–`010` (index at the end).
 | Where data lives | On the phone only. No server, no accounts, no Supabase, no network needed for any feature | 001 |
 | Database | SQLite inside the Android app through `@capacitor-community/sqlite` 8.1.x; `sql.js` (same SQL) for the web preview and Node tests | 002 |
 | Data access | Pure domain functions + repository functions, one SQLite transaction per user action; stock as movements with cached totals; integer Toman; UTC instants + stored Tehran business date | 003 |
-| Backup | One `.zip` file: `manifest.json` + data as NDJSON per table + photos. Unencrypted (owner's decision). Shared through the share sheet. Restore = replace everything in one transaction | 004 |
+| Backup | One `.zip` format, two kinds: **full** (`manifest.json` + data as NDJSON per table + photos) and **data_only** quick backup (no photos, ≈ 10 MB). Unencrypted (owner's decision). Shared through the share sheet; reminder default monthly, never forced. Restore = replace everything in one transaction, also offered on the first S01 screen of a fresh install | 004 |
 | Photos | JPEG files in app-private storage, ≤ 1,200 px and ≤ 300 KB, compressed in the WebView; the DB stores only metadata | 005 |
 | Invoice | Real PDF with selectable Persian text: the invoice HTML is printed to PDF by an offscreen Android WebView (small in-house plugin). PNG stays as the fallback | 006 |
 | Labels | 320 × 240 1-bit bitmap drawn in the WebView, sent as TSPL `BITMAP` over Bluetooth Classic SPP by a small in-house Kotlin plugin. Bench test gates the driver | 007 |
-| Security | App-open lock with the phone's fingerprint/screen lock (`@aparajita/capacitor-biometric-auth`); privacy PIN as PBKDF2 hash stored outside the backup; data at rest relies on Android file-based encryption | 008 |
+| Security | App-open lock with the phone's biometrics/screen lock via `BiometricPrompt` (`@aparajita/capacitor-biometric-auth`), on by default, switchable in S31; privacy PIN exactly 4 digits as PBKDF2 hash with lockout, stored outside the backup; auto-lock 1–1,440 min or "only on app restart"; Overview thumbnail hidden (Android 13+ recents API, `FLAG_SECURE` while privacy is off on 10–12), owner's screenshots allowed; data at rest relies on Android file-based encryption | 008 |
 | Testing | Vitest in Node for domain + DB layer (sql.js), property tests for stock and money, backup round trip, Playwright on the web build, PDF golden check in Chromium, real-device list | 009 |
 | Release | CI-built, release-signed APK attached to a GitHub Release, sideloaded by the owner. No Google Play in v1. No in-app update check in v1 | 010 |
 
@@ -98,7 +98,8 @@ flowchart TB
   subgraph Kotlin[app/android/app/src/main/java/.../plugins/*.kt — in-house]
     KP[LabelPrinterPlugin<br/>SPP connect/write]
     KD[PdfRenderPlugin<br/>offscreen WebView to PDF]
-    KA[BackupArchivePlugin<br/>zip/unzip, sha256, pick file, free space]
+    KA[BackupArchivePlugin<br/>zip/unzip, sha256, pick file, free space, list photos]
+    KM[MainActivity<br/>recents screenshot off API 33+, FLAG_SECURE API 29–32]
   end
   subgraph ThirdParty[Third-party Capacitor plugins]
     T1[@capacitor-community/sqlite]
@@ -122,6 +123,7 @@ flowchart TB
   S --> SCAN --> T3
   S --> SHR --> T4
   S --> LCK --> T2
+  LCK --> KM
   S --> PHO --> T4
 ```
 
@@ -131,6 +133,7 @@ Rules:
 - `repo/` is the only code that writes SQL. Each exported action is one transaction (ADR-003).
 - Every native wrapper checks `isNative()` and has a web fallback (prototype pattern), so the Vercel preview and Playwright keep working.
 - Kotlin plugins move bytes only (Bluetooth, PDF, zip). Label bytes, invoice HTML and backup content are built in TypeScript, where they are unit-tested.
+- Kotlin source of every in-house plugin lives under `app/android/app/src/main/java/<appId path>/plugins/` and is registered in `MainActivity`; `app/lib/native/` holds only the TypeScript wrappers.
 
 ---
 
@@ -163,19 +166,35 @@ Sizes are per action at the expected volume. "Bridge" = the Capacitor JS↔nativ
 3. **Confirm** → `repo.closeDay()` transaction: insert `day_close` with `totals_snapshot` JSON (≈ 2 KB), `closed_at`. Unique index on `business_date` makes a second close impossible; records written later carry the next business date (FR-46: `business_date` is assigned at write time as `max(tehranDate(now), lastClosedDate + 1)`).
 4. Share as PDF (same pipeline as the invoice) or Excel (`render/xlsx`, ≈ 20 KB) through the share sheet (FR-48).
 
-### 4.5 Backup and restore (F8 as amended by settled decisions; FR-66–FR-68, SEC-09)
-**Backup (manual, or prompted by the overdue banner):**
+### 4.5 Backup and restore (F8 as amended by settled decisions and `/change` #1, #2; FR-65–FR-72, SEC-05, SEC-09)
+Two kinds, one format (ADR-004): **full** (data + photos, ≈ 310–610 MB) and **data_only** quick backup (data only, ≈ 6–10 MB at the expected volume). Both are optional; the reminder (default monthly) only shows a banner, never forces anything.
+
+**Backup (S31 or the Home overdue banner; "Back up now" = full, "Quick backup" = data_only):**
 1. `archive.freeSpace()` checks room in app storage (needs ≈ data size + 10 %; photos are not copied, they are zipped from where they are).
 2. `repo.exportNdjson()` reads each table in pages of 5,000 rows and appends NDJSON parts (`data/<table>.<nnnn>.ndjson`, ≤ 10,000 rows each) to a staging dir through `Filesystem.appendFile`. Full data set (20,000 orders): ≈ 275,000 rows, ≈ 55 MB raw.
-3. `manifest.json`: format id and version, schema version, app version, created_at (UTC + Solar date), counts per table, photo count and bytes, sha256 of every entry.
-4. `BackupArchivePlugin.zip()` streams staging + `photos/` into `store-backup-<yyyy-mm-dd>.zip` in the cache dir (JSON deflated ≈ 6–10 MB; JPEG stored, not recompressed). Total ≈ 300–600 MB for 2,000 photos (ADR-004 estimate).
-5. `Share.share()` → owner picks WhatsApp/Telegram/Drive/Files. On success (not dismissed), `settings.last_backup_at` = now and a `backup_log` row; the staging dir and the zip are deleted after sharing.
-**Restore:**
+3. `manifest.json`: format id and version, **`kind` (`full` | `data_only`)**, schema version, app version, created_at (UTC + Solar date), shop name, counts per table, photo count and bytes (0 for data_only), sha256 of every entry.
+4. `BackupArchivePlugin.zip({ includePhotos })` streams staging (+ `photos/` for full) into the cache dir under the name from `domain.backupFileName()`: `<prefix>-full-YYYY-MM-DD-HHmm.zip` or `<prefix>-data-YYYY-MM-DD-HHmm.zip` (Gregorian Tehran date and time, Latin digits; prefix = Latin shop-name slug or `store`; e.g. `boutique-yas-full-2026-11-29-1430.zip`). **The frontend must use this function; restore never parses the name.** JSON deflated ≈ 6–10 MB; JPEG stored, not recompressed.
+5. Share step shows the "this file is not encrypted" line (SEC-05) → `Share.share()` → owner picks WhatsApp/Telegram/Drive/Files. On success (not dismissed): `settings.last_backup_at` = now (either kind), `settings.last_full_backup_at` = now (full only), a `backup_log` row with the kind; the staging dir and the zip are deleted (FR-69). Either kind clears the overdue reminder (30-day default); the Home banner has one **Back up** button opening a full/quick choice sheet with a live size estimate per kind (ADR-004); S31 also shows the last **full** backup date.
+6. FR-70 ceiling: quick file ≤ 15 MB at the expected volume. Estimate 6–10 MB (UNVERIFIED), 30–50 MB at the design limit; measured in Phase 5 (ADR-004 measurement task).
+
+**Restore (S31 over existing data, or S01 screen 1 on a fresh install):**
 1. `BackupArchivePlugin.pick()` (system file picker) copies the file into `Data/restore-staging/`, unzips it, verifies every sha256 natively, returns the manifest. Big bytes never cross the bridge.
-2. JS checks format, `format_version`, `schema_version ≤ current` (newer → refuse, SEC-09), shows date and counts, asks for confirmation naming the action.
-3. `repo.importNdjson()` in **one SQLite transaction**: drop app tables → run migrations 1..K (K = the file's schema version) → insert rows in batches → run migrations K+1..N → `PRAGMA foreign_key_check` and stock integrity check → write a `restore_pending` marker → commit. A kill before commit leaves the old data intact (FR-68).
-4. After commit: move restored photos into `photos/` (filenames are photo ids), delete unreferenced photo files, clear the marker. If killed here, the marker resumes step 4 on the next start.
-5. The privacy PIN is not in the file (SEC-01): after restore the owner keeps the current PIN, or sets one on a fresh install (S01).
+2. JS checks format, `format_version`, `kind`, `schema_version ≤ current` (newer → refuse, SEC-09), photo entries consistent with the kind; shows kind, Solar date, shop name and counts, and asks for confirmation naming the action. For data_only it says photos are not in the file.
+3. Over existing data only: data-only safety snapshot of the current data (kept 7 days).
+4. `archive.listPhotos()` returns the `photo_id`s whose file is on disk. `repo.importNdjson()` in **one SQLite transaction**: drop app tables → run migrations 1..K (K = the file's schema version) → insert rows in batches (a data_only file still carries every `PRODUCT_PHOTO` record) → run migrations K+1..N → set `PRODUCT_PHOTO.absent` (full: false for ids in the archive; data_only: false for ids already on disk; true otherwise) → `PRAGMA foreign_key_check` and stock integrity check → `last_backup_at` = the file's `created_at` → write a `restore_pending` marker → commit. A kill before commit leaves the old data, or the empty first-run database, intact (FR-68).
+5. After commit: full → move restored photos into the photos dir (`<photo_id>.jpg`); both kinds → orphan cleanup deletes only files whose `photo_id` is **not referenced** by any committed `PRODUCT_PHOTO` row (a referenced photo is never deleted), clear the marker, delete staging. If killed here, the marker resumes step 5 on the next start (idempotent).
+6. data_only result (FR-72): rows with `absent = true` show the "no photo" placeholder (also on any image load error); a one-time notice gives the count. A new photo in the editor or a later full restore fixes them.
+7. The privacy PIN, `app_lock_enabled` and printer pairing are in `DEVICE_LOCAL` and never in the file (SEC-01): over existing data they stay as they are.
+
+**Restore at first run (S01, FR-71) — restore first, then the PIN:** the **Restore from backup** button is on S01 screen 1 and only exists while `DEVICE_LOCAL.setup_complete = false` and no business data exists. Setup completion is device-local because `SETTINGS` travels in backups. No PIN is asked before the restore.
+1. Fresh install → S01 screen 1 (language, default Persian) → **Restore from backup** → steps 1, 2, 4, 5, 6 above (no snapshot, no "will be replaced" warning: there is nothing to replace).
+2. The file's settings apply (shop profile, logo, language, currency, digits, auto-lock time, reminder interval); the S01 screens for them are skipped and stay editable in S31.
+3. **PIN setup**: enter and confirm a 4-digit privacy PIN (required; the PIN is device-local and never in backups, ADR-008).
+4. **App-open lock** on (default) / off, with the no-screen-lock warning where it applies.
+5. `DEVICE_LOCAL.setup_complete = true` → Home with privacy on. Printer pairing happens later from S31 → Printer at the first label print.
+6. Start-up routing: `setup_complete = false` + no business data → S01 screen 1; `setup_complete = false` + business data (killed after the restore commit) → finish the marker, open at the PIN step (never at Home without a PIN); `setup_complete = true` → normal start.
+
+The normal S01 path (no restore) is unchanged and ends in the same PIN and app-lock steps, then sets `setup_complete = true`.
 
 ### 4.6 Label print (F7, FR-51–FR-53, HW-01–HW-02, NFR-09)
 1. S28 → for each selected variant `render.labelBitmap(variant, shop, currency)`: an offscreen canvas of exactly 320 × 240 px; Persian text with the bundled Vazirmatn; price with Persian digits; Code 128 drawn with integer 2-dot modules; Latin digits under the bars; threshold to 1 bit. Packed to 9,600 bytes per label.
@@ -207,8 +226,12 @@ Sizes are per action at the expected volume. "Bridge" = the Capacitor JS↔nativ
 | **Migration fails after an app update** | Migration runs in one transaction; on error it rolls back, the app shows a blocking screen "update could not convert the data; your data is unchanged" with **Export backup** (works on the old schema) and the error stored in `app_log`. Fix is shipped forward in a new APK (Android does not allow downgrade installs). A data-only snapshot is taken before each migration and kept (last 2) | ADR-003, 010 |
 | **Printer offline / out of paper / Bluetooth off** | Connect timeout 5 s → "printer not reachable — turn it on and keep it within 5 m" with retry from the next unprinted job; Bluetooth off → system prompt to enable; permission denied → rationale + open settings; no printer → PDF sheet | ADR-007 |
 | **Camera denied** | Rationale before the system prompt (prototype `scanner.ts`); denied → manual search and "open settings" (F2-E2). Quick sale stays usable without the camera | kept prototype |
-| **Phone lost or stolen** | App-open lock with the phone's fingerprint/screen lock; data in app-private storage, encrypted at rest by Android when the phone is locked or off (FBE). Data since the last backup is lost; the overdue banner limits the gap. Anyone holding a backup file can read it (unencrypted by the owner's choice) | ADR-008, 004 |
-| **Phone replaced / app reinstalled** | Fresh install → S01 → restore from the backup file | ADR-004 |
+| **Phone lost or stolen** | App-open lock (on by default) with the phone's biometrics/screen lock — any biometric enrolled on the phone opens it; Overview thumbnail hidden; data in app-private storage, encrypted at rest by Android when the phone is locked or off (FBE). Data since the last backup is lost; the overdue banner and the ≈ 10 MB quick backup limit the gap. Anyone holding a backup file can read it (unencrypted by the owner's choice) | ADR-008, 004 |
+| **Phone replaced / app reinstalled** | Fresh install → S01 screen 1 → **Restore from backup** (before any data exists) → new 4-digit PIN → app-lock choice → Home. Printer paired later | ADR-004, 008 |
+| **First-run restore killed or file refused** | Before commit: database still empty, S01 screen 1 again. After commit: `DEVICE_LOCAL.setup_complete = false` with data present → photo step resumes, app opens at the PIN step, never at Home without a PIN. Wrong/newer/corrupted file → refused with the reason; the owner can retry or continue normal setup | ADR-004 |
+| **Quick (data_only) restore** | Photo files of referenced `photo_id`s already on the phone are kept; orphan cleanup never deletes a referenced file; rows without a file get `PRODUCT_PHOTO.absent` and show a placeholder, with a one-time count notice. Photos added after the file was made are lost (their rows are not in the file) | ADR-004 |
+| **Only quick backups for a long time** | Not forced; S31 shows the last full backup date next to the last backup date, so the missing photos stay visible | ADR-004 |
+| **Wrong PIN guessing** | 4 digits; 5 failures → 30 s, doubling to a 15-min cap, survives restart; reset only through the phone's screen lock | ADR-008 |
 | **Release key lost** | New APK cannot install over the old one → uninstall → restore from backup. Mitigated by storing the keystore in GitHub secrets **and** an offline copy kept by the owner | ADR-010 |
 | **WebView storage eviction** | Not applicable: no business data in IndexedDB/localStorage; SQLite file and photos live in app-private files | ADR-002 |
 | **Clock wrong or phone in another time zone** | Business day computed in Asia/Tehran (fixed UTC+03:30 implementation, tested), not from the phone zone (FR-58). Wrong phone clock shifts dates; Home shows today's Solar date so the owner can notice | ADR-003 |
@@ -223,7 +246,7 @@ The app is single-user on one phone; "scale" means data volume, not users.
 
 | Volume | What changes |
 |---|---|
-| Expected (1,000 products, 6,000 variants, 500 customers, 20,000 orders, 2,000 photos) | Nothing special. DB ≈ 50–80 MB, photos ≈ 300–600 MB, backup file ≈ 300–600 MB (photos dominate) |
+| Expected (1,000 products, 6,000 variants, 500 customers, 20,000 orders, 2,000 photos) | Nothing special. DB ≈ 50–80 MB, photos ≈ 300–600 MB, full backup file ≈ 310–610 MB (photos dominate), quick backup ≈ 6–10 MB (FR-70 ceiling 15 MB, measured in Phase 5) |
 | Design limit (2,000 products, 15,000 variants, 5,000 customers, 100,000 orders, 5,000 photos) | Lists are paged (keyset pagination, 50 rows); reports aggregate in SQL by `business_date`; never load whole tables into JS. DB ≈ 300–400 MB, photos ≤ 1.5 GB, total ≤ 2 GB (NFR-16). Data export ≈ 1.5 M rows → measure NFR-10-style time on the reference phone |
 | A second phone or a staff member (not in v1) | Would need sync, which this design does not have. IDs are UUIDs and every change is an append-only movement/payment row, so a later sync layer is possible, but it is a new project (`/change`, new ADR) |
 
@@ -256,7 +279,7 @@ The app is single-user on one phone; "scale" means data volume, not users.
 | OTA from day one, rollback | App updates = new signed APK installed over the old one (ADR-010). No downgrade on Android, so safety comes from transactional migrations + pre-migration snapshot + export-backup escape hatch (section 6) |
 | Remote logs | **Not allowed** by SEC-07 (no data leaves the phone). Replaced by a local `app_log` table (errors, migrations, restores; last 5,000 rows) that travels inside the backup file. A "share diagnostics" button is a possible later `/change` |
 | Simulation in CI | No firmware. CI runs Vitest (domain + DB), Playwright on the web build, the PDF golden check, lint, type-check, `npm run build`, `cap sync`, and the APK build (ADR-009) |
-| First flash documented | Becomes `docs/first-install.md` (Arabic): allow unknown apps, install the APK, first-run setup, pair the printer, restore |
+| First flash documented | Becomes `docs/first-install.md` (Arabic): allow unknown apps, install the APK, first-run setup — either new shop or **restore from backup on S01 screen 1**, then the 4-digit PIN and app-lock choice — then pair the printer |
 | Config without reflashing | All settings in the app (S31) |
 | Offline behaviour defined | Everything works offline (NFR-03); sharing hands files to other apps, which queue them |
 
@@ -298,13 +321,16 @@ Component legend: **UI** screens; **DOM** `lib/domain`; **REPO** `lib/repo`; **D
 | FR-54–FR-55 | XLS, REPO | import is one transaction |
 | FR-56–FR-59 | UI (i18n, `arabic-rtl-ui`), DOM | Tehran date in DOM |
 | FR-60 | REPO, DOM, DB | normalised `search_text` columns + indexes |
-| FR-61 | UI, LCK, ARC | backup password **removed** (settled decision) |
-| FR-62–FR-64 | UI, LCK | values not rendered; exports filtered in REPO/XLS/PDF |
-| FR-65 | UI, REPO | **Superseded**: no scheduled upload; interval drives the overdue banner only |
-| FR-66 | ARC, SHR | one action "back up to file" via share sheet; **unencrypted** |
-| FR-67 | REPO, UI | `last_backup_at` set when the share completes |
-| FR-68 | ARC, REPO | one transaction; no password |
-| FR-69 | — | **Superseded**: the app keeps no remote copies; the owner's chosen destination holds them |
+| FR-61 | UI, LCK, ARC | first-run setup; no backup password; restore entry on screen 1 (FR-71); `DEVICE_LOCAL.setup_complete` |
+| FR-62–FR-64 | UI, LCK | values not rendered; exports filtered in REPO/XLS/PDF; auto-lock 1–1,440 min or "only on app restart", no 0 (ADR-008) |
+| FR-65 | UI, REPO, DOM | reminder interval weekly/monthly, **default monthly**; drives the overdue banner only; never forced; either backup kind clears it (ADR-004) |
+| FR-66 | ARC, SHR, UI | full backup file via share sheet; **unencrypted**; name from `domain.backupFileName()` |
+| FR-67 | REPO, UI | `last_backup_at` set when the share completes; banner "Back up" → full/quick choice sheet |
+| FR-68 | ARC, REPO | one transaction; no password; device-local PIN/app lock kept |
+| FR-69 | ARC | zip and staging deleted when the share sheet closes; internal data-only safety snapshots are not user backups (ADR-004) |
+| FR-70 | ARC, SHR, UI, REPO | quick backup = manifest `kind: data_only`, no photos; ≤ 15 MB at expected volume (Phase 5 measurement); live size estimate |
+| FR-71 | UI, ARC, LCK | restore on S01 screen 1 before any data exists → then 4-digit PIN → app-lock choice; start-up routing by `DEVICE_LOCAL.setup_complete` |
+| FR-72 | ARC, REPO, PHO, UI | quick restore keeps referenced photo files by `photo_id`; orphan cleanup never deletes a referenced file; `PRODUCT_PHOTO.absent` → placeholder |
 | NFR-01–NFR-02 | UI, REPO | timed on device |
 | NFR-03 | all | no network anywhere |
 | NFR-04 | SCAN, PRN | bench test on printed labels |
@@ -313,7 +339,7 @@ Component legend: **UI** screens; **DOM** `lib/domain`; **REPO** `lib/repo`; **D
 | NFR-07 | REPO, DB | `business_date` indexes |
 | NFR-08 | PDF | |
 | NFR-09 | PRN | bench test |
-| NFR-10 | ARC | **Restate**: building the file ≤ 10 min; upload time belongs to WhatsApp/Telegram, not the app |
+| NFR-10 | ARC | full file build ≤ 10 min and restore ≤ 10 min on the reference phone; upload time belongs to WhatsApp/Telegram, not the app |
 | NFR-11 | DB, REPO | commit before success |
 | NFR-12 | REPO, DB | integrity query + property test |
 | NFR-13 | DOM | integers only, largest-remainder splits |
@@ -324,24 +350,27 @@ Component legend: **UI** screens; **DOM** `lib/domain`; **REPO** `lib/repo`; **D
 | HW-01 | PRN | XP-365B BT, ADR-007 |
 | HW-02 | PRN | bonded MAC, no discovery |
 | HW-03 | SCAN | |
-| SEC-01 | LCK | PBKDF2 hash in `device_local`, excluded from backup |
-| SEC-02 | LCK | back-off state in `device_local` |
-| SEC-03 | UI, LCK | not rendered; recents thumbnail protection (ADR-008) |
+| SEC-01 | LCK | exactly 4 digits; PBKDF2 hash + salt in `DEVICE_LOCAL`, excluded from backup |
+| SEC-02 | LCK | 5 failures → 30 s, doubling to 15 min; state in `DEVICE_LOCAL` |
+| SEC-03 | UI, LCK | not rendered; Overview thumbnail: `setRecentsScreenshotEnabled(false)` on Android 13+, `FLAG_SECURE` while privacy is off on 10–12 (ADR-008) |
 | SEC-04 | LCK | reset via phone credential |
-| SEC-05 | — | **Superseded**: backups unencrypted (owner's decision) |
+| SEC-05 | ARC, UI | unencrypted by the owner's decision; `DEVICE_LOCAL` excluded; "not encrypted" line in S31 and the share step |
 | SEC-06 | CI | only the release keystore secrets; no service credentials exist |
 | SEC-07 | all | no network calls; Android `allowBackup=false` |
 | SEC-08 | DB, PHO | app-private storage |
-| SEC-09 | ARC | manifest + sha256 + version checks |
+| SEC-09 | ARC | manifest (`format`, `format_version`, `kind`, `schema_version`) + sha256 checks, both kinds |
+| SEC-10 | LCK, UI | `BiometricPrompt` + device credential, any enrolled biometric opens it; `DEVICE_LOCAL.app_lock_enabled`, default on, switch in S31; cold start and return after the auto-lock time; lock cover before the prompt |
 
-### Requirements to update (for the requirements analyst, via the orchestrator)
-`docs/requirements.md`, `docs/user-flows.md` F8, `docs/data-model.md` and `docs/product-brief.md` A16 still describe a cloud backup with a password. The settled decisions (2026-11-29) replace them. Items affected: FR-61 (no backup password), FR-65, FR-66, FR-68, FR-69, NFR-03 (no exception needed), NFR-10, NFR-18, SEC-05, SEC-06, SEC-07 (no backup service), F8 E1/E2, `BACKUP_LOG.target`, `SETTINGS` (no backup password). FR-63 default "5 min" stays as the default of the now freely configurable value. This document already follows the settled decisions.
+**Totals:** FR 72 · NFR 18 · HW 3 · SEC 10 = **103 IDs, all mapped** to at least one component (none superseded any more: FR-65, FR-69 and SEC-05 were rewritten by the analyst and are mapped above). Counts follow the analyst's revision of 2026-11-29 (FR-70, FR-71, FR-72 added); recheck if `docs/requirements.md` changes again.
+
+### Items for the data model / requirements (via the orchestrator)
+Names used here that `docs/data-model.md` must carry: `PRODUCT_PHOTO.absent`, `BACKUP_LOG.kind`, `SETTINGS.last_full_backup_at`, `SETTINGS.privacy_rehide_minutes` (1–1,440 or `"restart"`), `DEVICE_LOCAL.setup_complete`, `DEVICE_LOCAL.app_lock_enabled` (device-local by decision, ADR-008). SEC-03 acceptance "app switcher screenshot shows masked values" should read "shows no app content (Android 13+) / no cost or profit (Android 10–12)". FR-69 may mention that internal data-only safety snapshots (pre-migration, pre-restore) are not user backups.
 
 ---
 
 ## 11. Top risks
 
-1. **Backup size and discipline.** Photos make the file 300–600 MB at the expected volume; some share targets or slow links may struggle, and an owner who does not back up loses everything with the phone. Mitigation: overdue banner, small JPEGs (ADR-005), and a proposed `/change` for a data-only quick backup (≈ 10 MB) alongside the full one.
+1. **Backup size and discipline.** Photos make the file 300–600 MB at the expected volume; some share targets or slow links may struggle, and an owner who does not back up loses everything with the phone. Mitigation: overdue banner (monthly default, never forced), small JPEGs (ADR-005), and the data-only quick backup (≈ 6–10 MB, `/change` #1, ADR-004) that can be sent daily; residual risk: an owner who only makes quick backups loses photos with the phone.
 2. **Printer unknowns.** Classic vs BLE, `BITMAP` polarity and label offset on the XP-365B are unverified until the bench test. The driver interface and the PDF-sheet fallback keep the rest of the app independent.
 3. **Distribution outside Google Play.** Sideloading works today, but Google's developer verification expands globally in 2027 and the release key is the app's permanent identity. Mitigation in ADR-010 (key custody, limited-distribution registration, advanced install flow).
 

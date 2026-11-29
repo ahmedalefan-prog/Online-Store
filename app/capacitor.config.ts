@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
     SystemBars: {
       insetsHandling: "css", // injects --safe-area-inset-* (works on old Android WebViews too)
       initialViewportFitValueHint: "cover",
-      style: "LIGHT", // dark icons on the light app background
+      style: "DEFAULT", // icons follow light/dark; lib/theme.ts sets it explicitly when the owner overrides the theme
     },
   },
 };

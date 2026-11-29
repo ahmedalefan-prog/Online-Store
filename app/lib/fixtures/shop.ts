@@ -63,3 +63,19 @@ export const SCAN_CHIPS = [
 
 export const PRINTERS = ["Xprinter XP-365B", "Gprinter GP-1524D"];
 export const CUSTOMER_COUNT = 480;
+
+/** Daily net sales (Toman), oldest first, ending today (1405/09/08). null = shop closed that day (a gap, never a zero). */
+export const SALES_30D: (number | null)[] = [
+  2_900_000, 3_500_000, 4_200_000, null, 3_100_000, 2_700_000, 3_900_000, 4_800_000, 5_100_000, 3_300_000,
+  null, 2_600_000, 3_700_000, 4_400_000, 5_600_000, 3_900_000, 3_000_000, 4_100_000, 4_700_000, 5_300_000,
+  3_600_000, 2_900_000, 3_800_000,
+  // last 7 days: 2 to 8 Azar; the 8th is today's HOME.netSales
+  3_240_000, 4_110_000, 2_830_000, 6_380_000, 5_240_000, 4_600_000, 5_850_000,
+];
+/** Today's running total by hour (09 to 14:30), Toman. */
+export const SALES_TODAY_CUMULATIVE: { hour: string; v: number }[] = [
+  { hour: "09:00", v: 0 }, { hour: "10:00", v: 650_000 }, { hour: "11:00", v: 1_450_000 },
+  { hour: "12:00", v: 3_100_000 }, { hour: "13:00", v: 4_200_000 }, { hour: "14:30", v: 5_850_000 },
+];
+/** Yesterday's total (for "more than yesterday"). */
+export const SALES_YESTERDAY = 4_600_000;

@@ -5,7 +5,7 @@ import { DueTag } from "@/components/DueBits";
 import { PaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet, type ReminderRow } from "@/components/ReminderSheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Empty, Money, Notice, Panel, Section, Sep } from "@/components/ui";
+import { BigFigure, BigMoney, StripCard, Button, Empty, Money, Notice, Section, Sep } from "@/components/ui";
 import { dueRows, type DueRow } from "@/lib/data/orders";
 import { useData } from "@/lib/data/store";
 import { useQ, useSession } from "@/lib/session";
@@ -34,13 +34,13 @@ export function DebtsScreen() {
             const c = data.customers.find((x) => x.id === r.customerId);
             const noPhone = !c?.phone || (state === "no-phone" && r === rows[0]);
             return (
-              <li key={`${r.orderNumber}-${r.n}`} className="rounded-xl border border-line bg-panel p-3">
+              <li key={`${r.orderNumber}-${r.n}`} className="card p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <Link href={`/customers/${r.customerId}`} className="inline-flex min-h-11 items-center font-bold text-accent underline">{c?.name}</Link>
+                    <Link href={`/customers/${r.customerId}`} className="inline-flex min-h-11 items-center font-semibold text-blue-text underline">{c?.name}</Link>
                     <p className="text-sm text-muted">{tr("سفارش")} <bdi>{fmt.id(r.orderNumber)}</bdi><Sep />{tr("قسط")} <bdi>{fmt.id(r.n)}</bdi>  {tr("از")} <bdi>{fmt.id(r.of)}</bdi><Sep /><bdi>{fmt.date(r.due)}</bdi></p>
                   </div>
-                  <div className="text-end"><p className="font-bold"><Money v={r.amount - r.paid} /></p><DueTag days={r.days} /></div>
+                  <div className="text-end"><p className="font-semibold"><Money v={r.amount - r.paid} /></p><DueTag days={r.days} /></div>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" onClick={() => setPay(r)}>{tr("ثبت پرداخت {paid}", { paid: fmt.money(r.amount - r.paid) })}</Button>
@@ -63,11 +63,10 @@ export function DebtsScreen() {
       ) : (
         <>
           <Section>
-            <Panel className="p-4">
-              <p className="text-sm font-bold text-muted">{tr("سررسید امروز و معوق")}</p>
-              <p className="text-2xl font-bold"><Money v={sum} /></p>
-              <p className="text-sm text-muted">{fmt.id(owing.length)}  {tr("قسط")}{soon.length ? <><Sep />{fmt.id(soon.length)}  {tr("قسط تا ۷ روز آینده")}</> : null}</p>
-            </Panel>
+            <StripCard strip="orange" pad="px-4 pt-3 pb-4">
+              <BigFigure caption={tr("سررسید امروز و معوق")}><BigMoney v={sum} /></BigFigure>
+              <p className="mt-1 text-center text-sm text-muted">{fmt.id(owing.length)}  {tr("قسط")}{soon.length ? <><Sep />{fmt.id(soon.length)}  {tr("قسط تا ۷ روز آینده")}</> : null}</p>
+            </StripCard>
           </Section>
           {group(tr("سررسید امروز"), today)}
           {group(tr("معوق"), overdue)}

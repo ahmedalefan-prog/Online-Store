@@ -26,7 +26,7 @@ export function PurchaseScreen() {
       <Screen header={<WorkHeader title={tr("دریافت کالا / خرید")} closeHref="/more" />}>
         <div className="flex flex-col items-center gap-3 px-6 py-20 text-center">
           <span className="flex size-14 items-center justify-center rounded-full bg-soft text-muted"><Icon name="lock" size={28} /></span>
-          <p className="text-base font-bold">{tr("برای ثبت خرید، رمز حریم خصوصی لازم است")}</p>
+          <p className="text-base font-semibold">{tr("برای ثبت خرید، رمز حریم خصوصی لازم است")}</p>
           <Button variant="secondary" href="/more">{tr("بازگشت")}</Button>
         </div>
         <PinSheet open req={{ reason: tr("برای ثبت خرید، رمز حریم خصوصی لازم است"), action: tr("باز کردن خرید"), onSuccess: () => setUnlocked(true), onCancel: () => (window.history.length > 1 ? router.back() : router.push("/more")) }} onClose={() => {}} />
@@ -84,14 +84,14 @@ function Form() {
   return (
     <Screen header={<DetailHeader title={tr("دریافت کالا / خرید")} backHref="/more" />}
       bar={<div className="space-y-2">
-        <div className="flex items-center justify-between"><span className="text-sm font-bold text-muted">{tr("جمع کل خرید")}</span><span className="text-xl font-bold"><Money v={total} /></span></div>
+        <div className="flex items-center justify-between"><span className="text-sm font-semibold text-muted">{tr("جمع کل خرید")}</span><span className="text-base font-semibold"><Money v={total} /></span></div>
         <Button full size="lg" disabled={!!reason} onClick={save}>{tr("ثبت خرید و افزایش موجودی")}</Button>
-        {reason ? <p className="text-center text-sm font-medium text-muted" role="status">{reason}</p> : null}
+        {reason ? <p className="text-center text-sm font-normal text-muted" role="status">{reason}</p> : null}
       </div>} barHeight="12rem">
       <Section title={tr("تأمین‌کننده")}>
-        <button type="button" onClick={() => setSupOpen(true)} className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-line bg-panel px-4 text-start hover:bg-soft">
+        <button type="button" onClick={() => setSupOpen(true)} className="flex min-h-14 w-full items-center gap-3 card px-4 text-start hover:bg-soft">
           <Icon name="truck" className="text-muted" />
-          <span className="flex-1 font-bold">{supplier ? supplier.name : tr("انتخاب تأمین‌کننده")}</span>
+          <span className="flex-1 font-semibold">{supplier ? supplier.name : tr("انتخاب تأمین‌کننده")}</span>
           <Icon name="chevron" size={18} className="text-muted" />
         </button>
       </Section>
@@ -107,21 +107,21 @@ function Form() {
               const above = (l.cost ?? 0) > f.product.price;
               const err = tried && !l.cost ? tr("بهای واحد را وارد کنید") : "";
               return (
-                <li key={l.variantId} className="space-y-2 rounded-xl border border-line bg-panel p-3">
+                <li key={l.variantId} className="space-y-2 card p-3">
                   <div className="flex items-start gap-3">
                     <Thumb name={f.product.name} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-bold">{f.product.name}</p>
+                      <p className="truncate font-semibold">{f.product.name}</p>
                       <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}</p>
                     </div>
                     <button type="button" aria-label={tr("حذف {name}", { name: f.product.name })} onClick={() => setLines(lines.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
                   </div>
                   <div className="flex items-end gap-3">
-                    <div className="shrink-0"><p className="mb-1 text-sm font-bold">{tr("تعداد")}</p><Stepper label={tr("تعداد خرید {name}", { name: f.product.name })} value={l.qty} min={1} onChange={(v) => setLines(lines.map((x, k) => (k === i ? { ...x, qty: v } : x)))} /></div>
+                    <div className="shrink-0"><p className="mb-1 text-sm font-semibold">{tr("تعداد")}</p><Stepper label={tr("تعداد خرید {name}", { name: f.product.name })} value={l.qty} min={1} onChange={(v) => setLines(lines.map((x, k) => (k === i ? { ...x, qty: v } : x)))} /></div>
                     <div className="min-w-0 flex-1"><NumberField label={tr("بهای واحد")} value={l.cost} unit error={err} onChange={(v) => setLines(lines.map((x, k) => (k === i ? { ...x, cost: v } : x)))} /></div>
                   </div>
                   <p className="text-sm text-muted">{tr("میانگین فعلی")} <Money v={f.product.avgCost} />{newCost ? <>  {tr("← جدید")} <Money v={newCost} /></> : null}</p>
-                  <div className="flex items-center justify-between"><span className="text-sm text-muted">{tr("جمع ردیف")}</span><span className="font-bold"><Money v={l.qty * (l.cost ?? 0)} /></span></div>
+                  <div className="flex items-center justify-between"><span className="text-sm text-muted">{tr("جمع ردیف")}</span><span className="font-semibold"><Money v={l.qty * (l.cost ?? 0)} /></span></div>
                   {above ? <Tag icon="alert" tone="warn">{tr("بها از قیمت فروش (")}<Money v={f.product.price} />{tr(") بیشتر است")}</Tag> : null}
                 </li>
               );
@@ -153,7 +153,7 @@ function Form() {
 
       <Sheet open={supOpen} onClose={() => setSupOpen(false)} title={tr("انتخاب تأمین‌کننده")}>
         <ul className="divide-y divide-line pt-2">
-          {suppliers.map((s) => <li key={s.id}><button type="button" onClick={() => { setSupplierId(s.id); setSupOpen(false); }} className="flex min-h-14 w-full flex-col items-start justify-center py-2 text-start hover:bg-soft"><span className="font-bold">{s.name}</span><span className="text-sm text-muted">{s.focus}</span></button></li>)}
+          {suppliers.map((s) => <li key={s.id}><button type="button" onClick={() => { setSupplierId(s.id); setSupOpen(false); }} className="flex min-h-14 w-full flex-col items-start justify-center py-2 text-start hover:bg-soft"><span className="font-semibold">{s.name}</span><span className="text-sm text-muted">{s.focus}</span></button></li>)}
         </ul>
         <p className="py-2 text-sm text-muted">{tr("افزودن تأمین‌کنندهٔ جدید در نسخهٔ نهایی ساخته می‌شود.")}</p>
       </Sheet>

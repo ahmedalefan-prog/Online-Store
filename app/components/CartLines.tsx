@@ -24,11 +24,11 @@ export function CartLines({ lines, onChange, allowNegative, onAllowNegative, fla
           const av = available(f.variant);
           const over = l.qty > av;
           return (
-            <li key={`${l.variantId}-${flash?.id === l.variantId ? flash.n : 0}`} className={`rounded-xl border border-line bg-panel p-3 ${flash?.id === l.variantId ? "animate-flash" : ""}`}>
+            <li key={`${l.variantId}-${flash?.id === l.variantId ? flash.n : 0}`} className={`card p-3 ${flash?.id === l.variantId ? "animate-flash" : ""}`}>
               <div className="flex items-start gap-3">
                 <Thumb name={f.product.name} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-bold">{f.product.name}</p>
+                  <p className="truncate font-semibold">{f.product.name}</p>
                   <p className="text-sm text-muted"><bdi>{fmt.id(f.variant.size)}</bdi><Sep />{f.variant.color}<Sep /><Money v={l.unitPrice} /></p>
                 </div>
                 <IconButton icon="trash" label={tr("حذف {name}", { name: f.product.name })} onClick={() => onChange(lines.filter((_, k) => k !== i))} />
@@ -37,10 +37,10 @@ export function CartLines({ lines, onChange, allowNegative, onAllowNegative, fla
                 <Stepper label={tr("تعداد {name}", { name: f.product.name })} value={l.qty} min={1} onChange={(v) => set(i, { qty: v })} />
                 <div className="text-end">
                   {l.discount > 0 ? <p className="text-xs text-muted">{tr("تخفیف:")} <Money v={l.discount} /></p> : null}
-                  <p className="font-bold"><Money v={lineTotal(l)} /></p>
+                  <p className="font-semibold"><Money v={lineTotal(l)} /></p>
                 </div>
               </div>
-              <button type="button" onClick={() => setEditing(i)} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-bold text-accent"><Icon name="tag" size={16} />{l.discount > 0 ? tr("ویرایش تخفیف") : tr("تخفیف")}</button>
+              <button type="button" onClick={() => setEditing(i)} className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-blue-text"><Icon name="tag" size={16} />{l.discount > 0 ? tr("ویرایش تخفیف") : tr("تخفیف")}</button>
               {over ? (
                 <div className="mt-1 space-y-1">
                   <Notice tone="warn">{tr("فقط")} <bdi>{fmt.id(Math.max(av, 0))}</bdi>  {tr("عدد موجود است")}</Notice>

@@ -26,17 +26,17 @@ export function ShareBackupSheet({ open, onClose, onShared }: { open: boolean; o
     <Sheet open={open} onClose={onClose} title={tr("ارسال فایل پشتیبان")}>
       <div className="space-y-3 pt-2">
         <div className="flex items-center gap-3 rounded-lg border border-line bg-surface p-3">
-          <Icon name="archive" size={28} className="text-accent" />
+          <Icon name="archive" size={28} className="text-ink" />
           <div className="min-w-0">
-            <p className="truncate font-bold" dir="ltr">{backupFileName(TODAY)}</p>
+            <p className="truncate font-semibold" dir="ltr">{backupFileName(TODAY)}</p>
             <p className="text-sm text-muted">{fmt.id(SHOP.backupSizeMb)} {tr("مگابایت")}</p>
           </div>
         </div>
         <ul className="grid grid-cols-3 gap-1">
           {TARGETS.map((x) => (
             <li key={x.name}>
-              <button type="button" onClick={() => onShared(tr(x.name))} className="flex min-h-20 w-full flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-bold hover:bg-soft active:bg-line">
-                <Icon name={x.icon} size={26} className="text-accent" />
+              <button type="button" onClick={() => onShared(tr(x.name))} className="flex min-h-20 w-full flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-semibold hover:bg-soft active:bg-line">
+                <Icon name={x.icon} size={26} className="text-ink" />
                 <span>{tr(x.name)}</span>
               </button>
             </li>
@@ -69,7 +69,7 @@ export function RestoreSheet({ open, onClose, onRestored }: { open: boolean; onC
       ) : undefined}>
       {picked ? (
         <div className="space-y-3 pt-2">
-          <p className="font-bold" dir="ltr">{picked}</p>
+          <p className="font-semibold" dir="ltr">{picked}</p>
           <Notice tone="warn">{tr("اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد.")}</Notice>
         </div>
       ) : (
@@ -81,9 +81,9 @@ export function RestoreSheet({ open, onClose, onRestored }: { open: boolean; onC
               return (
                 <li key={name}>
                   <button type="button" onClick={() => setPicked(name)} className="flex min-h-14 w-full items-center gap-3 rounded-lg px-2 text-start hover:bg-soft active:bg-line">
-                    <Icon name="archive" className="text-accent" />
+                    <Icon name="archive" className="text-ink" />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-bold" dir="ltr">{name}</span>
+                      <span className="block truncate font-semibold" dir="ltr">{name}</span>
                       <span className="block text-sm text-muted">{fmt.id(f.mb)} {tr("مگابایت")}</span>
                     </span>
                   </button>

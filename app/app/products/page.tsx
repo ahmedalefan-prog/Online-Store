@@ -36,7 +36,7 @@ export default function ProductsPage() {
         <div className="relative">
           <Icon name="search" size={20} className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
           <input id="prod-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={tr("نام محصول یا بارکد")}
-            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-[15px] placeholder:text-muted" />
+            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-base placeholder:text-muted" />
         </div>
       </div>
       <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
@@ -53,15 +53,15 @@ export default function ProductsPage() {
         ) : (
           <div className="space-y-3 px-4">
             <Button full variant="secondary" icon="truck" href="/purchases/new?from=low">{tr("افزودن همه به خرید")}</Button>
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+            <ul className="divide-y divide-line overflow-hidden card">
               {low.map((v) => {
                 const p = data.products.find((x) => x.id === v.productId)!;
                 return (
                   <li key={v.id} className="flex items-center gap-3 px-3 py-2">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-bold">{p.name}</p>
+                      <p className="truncate font-semibold">{p.name}</p>
                       <p className="text-sm text-muted"><bdi>{fmt.id(v.size)}</bdi><Sep />{v.color}</p>
-                      <p className="text-sm font-bold text-warn"><Icon name="alert" size={14} className="me-1 inline" />{tr("موجود")} <bdi>{fmt.id(available(v))}</bdi>  {tr("از حداقل")} <bdi>{fmt.id(v.threshold)}</bdi></p>
+                      <p className="text-sm font-semibold text-warn"><Icon name="alert" size={14} className="me-1 inline" />{tr("موجود")} <bdi>{fmt.id(available(v))}</bdi>  {tr("از حداقل")} <bdi>{fmt.id(v.threshold)}</bdi></p>
                     </div>
                     <Button size="sm" variant="secondary" href={`/purchases/new?from=low&only=${encodeURIComponent(v.id)}`}>{tr("افزودن {split} {size} به خرید", { split: p.name.split(" ")[0], size: fmt.id(v.size) })}</Button>
                   </li>
@@ -79,7 +79,7 @@ export default function ProductsPage() {
           <Empty icon="search" text={tr("محصولی پیدا نشد")} action={<Button variant="secondary" onClick={() => { setText(""); setCat(null); setFilter("all"); }}>{t("c.clearFilters")}</Button>} />
         )
       ) : (
-        <ul className="mx-4 divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+        <ul className="mx-4 divide-y divide-line overflow-hidden card">
           {list.map((p) => {
             const cname = cats.find((c) => c.id === p.categoryId)?.name;
             const stock = totalStock(p);
@@ -88,12 +88,12 @@ export default function ProductsPage() {
                 <Link href={`/products/${p.id}`} className="flex min-h-16 items-center gap-3 px-3 py-2 hover:bg-soft active:bg-line">
                   <Thumb name={p.name} size={52} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-bold">{p.name}</span>
+                    <span className="block truncate font-semibold">{p.name}</span>
                     <span className="block text-sm text-muted">{cname}<Sep /><Money v={p.price} /></span>
                     {!privacy ? <span className="block text-xs text-muted">{tr("میانگین بها:")} <Money v={p.avgCost} /></span> : null}
                   </span>
                   <span className="flex flex-col items-end gap-1">
-                    <span className="font-bold">{t("c.piece", { n: fmt.id(stock) })}</span>
+                    <span className="font-semibold">{t("c.piece", { n: fmt.id(stock) })}</span>
                     {hasLow(p) ? <Tag tone="warn" icon="alert">{tr("کم")}</Tag> : null}
                     {filter === "archived" ? <Tag icon="archive">{tr("بایگانی‌شده")}</Tag> : null}
                   </span>

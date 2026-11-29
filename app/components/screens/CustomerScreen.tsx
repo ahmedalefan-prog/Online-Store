@@ -8,7 +8,7 @@ import { PaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet, type ReminderRow } from "@/components/ReminderSheet";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Digits, Empty, Money, Panel, Section, TextField, Sep } from "@/components/ui";
+import { BigFigure, BigMoney, StripCard, Button, Digits, Empty, Money, Panel, Section, TextField, Sep } from "@/components/ui";
 import { customerView, orderTotals, payStatus } from "@/lib/data/orders";
 import { useActions, useData } from "@/lib/data/store";
 import { diffDays, TODAY } from "@/lib/jalali";
@@ -51,22 +51,19 @@ export function CustomerScreen({ id }: { id: string }) {
         <Panel className="space-y-1 p-4">
           <p className="flex items-center gap-2">
             <Icon name="phone" size={18} className="text-muted" />
-            {customer.phone ? <><Digits v={customer.phone} className="font-bold" /><a href={`tel:${customer.phone}`} aria-label={tr("تماس با {name}", { name: customer.name })} className="inline-flex size-11 items-center justify-center rounded-full text-accent hover:bg-accent-soft"><Icon name="phone" /></a></> : <span className="text-muted">{tr("شماره‌ای ثبت نشده")}</span>}
+            {customer.phone ? <><Digits v={customer.phone} className="font-semibold" /><a href={`tel:${customer.phone}`} aria-label={tr("تماس با {name}", { name: customer.name })} className="inline-flex size-11 items-center justify-center rounded-full text-blue-text hover:bg-accent-soft"><Icon name="phone" /></a></> : <span className="text-muted">{tr("شماره‌ای ثبت نشده")}</span>}
           </p>
           <p className="flex items-center gap-2 text-sm text-muted"><Icon name="info" size={18} />{customer.city}</p>
         </Panel>
       </Section>
 
       <Section>
-        <Panel className="p-4">
+        <StripCard strip={v.debt > 0 ? "orange" : undefined} pad="px-4 pt-3 pb-4">
           {v.debt > 0 ? (
-            <>
-              <p className="text-sm font-bold text-muted">{tr("بدهی")}</p>
-              <p className="text-3xl font-bold text-warn"><Money v={v.debt} /></p>
-            </>
-          ) : <p className="flex items-center gap-2 text-lg font-bold"><Icon name="check" />{tr("بدهی ندارد")}</p>}
-          <p className="mt-1 text-sm text-muted">{tr("اعتبار:")} <Money v={customer.credit} /></p>
-        </Panel>
+            <BigFigure caption={tr("بدهی")}><BigMoney v={v.debt} /></BigFigure>
+          ) : <p className="flex items-center justify-center gap-2 py-2 text-base font-semibold text-green-text"><Icon name="check" />{tr("بدهی ندارد")}</p>}
+          <p className="mt-1 text-center text-sm text-muted">{tr("اعتبار:")} <Money v={customer.credit} /></p>
+        </StripCard>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <Button variant="secondary" icon="orders" href={`/orders/new?customer=${customer.id}`}>{tr("سفارش جدید")}</Button>
           <Button variant="secondary" icon="chat" disabled={noPhone || !oldest} onClick={() => oldest && setRemind(toRow(oldest))}>{tr("یادآوری واتساپ")}</Button>
@@ -77,12 +74,12 @@ export function CustomerScreen({ id }: { id: string }) {
 
       <Section title={tr("اقساط")}>
         {v.installments.length === 0 ? <p className="rounded-xl border border-dashed border-line bg-panel py-5 text-center text-muted">{tr("قسطی ندارد")}</p> : (
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="divide-y divide-line overflow-hidden card">
             {v.installments.map((i) => (
               <li key={`${i.orderNumber}-${i.n}`} className="space-y-2 p-3">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="font-bold">{tr("قسط")} <bdi>{fmt.id(i.n)}</bdi>  {tr("از")} <bdi>{fmt.id(i.of)}</bdi><Sep />{tr("سفارش")} <bdi>{fmt.id(i.orderNumber)}</bdi></p>
+                    <p className="font-semibold">{tr("قسط")} <bdi>{fmt.id(i.n)}</bdi>  {tr("از")} <bdi>{fmt.id(i.of)}</bdi><Sep />{tr("سفارش")} <bdi>{fmt.id(i.orderNumber)}</bdi></p>
                     <p className="text-sm text-muted"><bdi>{fmt.date(i.due)}</bdi><Sep /><Money v={i.amount} />{i.paid > 0 ? <><Sep />{tr("پرداخت‌شده")} <Money v={i.paid} /></> : null}</p>
                   </div>
                   <DueTag days={diffDays(i.due, TODAY)} />
@@ -103,12 +100,12 @@ export function CustomerScreen({ id }: { id: string }) {
         {v.orders.length === 0 ? (
           <Empty icon="orders" text={tr("هنوز سفارشی ندارد")} action={<Button href={`/orders/new?customer=${customer.id}`}>{tr("سفارش جدید")}</Button>} />
         ) : (
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="divide-y divide-line overflow-hidden card">
             {v.orders.map((o) => (
               <li key={o.number}>
                 <Link href={`/orders/${o.number}`} className="flex min-h-14 items-center gap-3 px-3 py-2 hover:bg-soft">
                   <span className="min-w-0 flex-1">
-                    <span className="block font-bold">{t("orders.number", { n: fmt.id(o.number) })}<Sep /><Money v={orderTotals(o).total} /></span>
+                    <span className="block font-semibold">{t("orders.number", { n: fmt.id(o.number) })}<Sep /><Money v={orderTotals(o).total} /></span>
                     <span className="mt-1 flex flex-wrap gap-1 text-sm text-muted"><bdi>{fmt.date(o.date)}</bdi><StatusTag status={o.status} /><PayTag status={payStatus(o)} /></span>
                   </span>
                   <Icon name="chevron" size={18} className="text-muted" />
@@ -121,16 +118,16 @@ export function CustomerScreen({ id }: { id: string }) {
 
       {v.payments.length > 0 ? (
         <Section title={tr("پرداخت‌ها")}>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="divide-y divide-line overflow-hidden card">
             {v.payments.slice(0, 6).map((p) => (
-              <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}</span><span className="font-bold"><Money v={p.amount} /></span></li>
+              <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}</span><span className="font-semibold"><Money v={p.amount} /></span></li>
             ))}
           </ul>
         </Section>
       ) : null}
 
       <Section title={tr("نشانی و یادداشت")}>
-        <p className="rounded-xl border border-line bg-panel p-3 text-sm leading-7">{customer.address ?? tr("نشانی ثبت نشده")}{customer.notes ? <><br />{customer.notes}</> : null}</p>
+        <p className="card p-3 text-sm leading-7">{customer.address ?? tr("نشانی ثبت نشده")}{customer.notes ? <><br />{customer.notes}</> : null}</p>
       </Section>
 
       {payFor && payOrder ? <PaymentSheet order={payOrder} initialAmount={payFor.amount} onClose={() => setPayFor(null)} /> : null}

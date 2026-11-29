@@ -54,9 +54,9 @@ export default function MorePage() {
         </Divided>
       </Section>
       <Section className="space-y-1 text-center">
-        <Link href="/setup" className="inline-flex min-h-11 items-center font-bold text-accent underline">{t("more.firstRun")}</Link>
+        <Link href="/setup" className="inline-flex min-h-11 items-center font-semibold text-blue-text underline">{t("more.firstRun")}</Link>
         <p className="text-sm text-muted">{t("more.version")}</p>
-        <button type="button" onClick={() => setDemoOpen(true)} className="inline-flex min-h-11 items-center px-3 text-sm font-bold text-accent underline">{t("demo.title")}</button>
+        <button type="button" onClick={() => setDemoOpen(true)} className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-blue-text underline">{t("demo.title")}</button>
       </Section>
     </Screen>
   );

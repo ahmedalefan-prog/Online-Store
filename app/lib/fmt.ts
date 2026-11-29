@@ -8,6 +8,8 @@ export function makeFmt(cfg: LocaleConfig) {
   return {
     cfg,
     money: (n: number) => formatMoney(n, cfg),
+    /** The money number alone (the big figures show the unit beside it, smaller). */
+    amount: (n: number) => formatNumber(n * cfg.money.factor, cfg.money.fractionDigits, cfg),
     /** Number with unit but no grouping surprises: whole numbers only. */
     num: (n: number) => formatNumber(n, 0, cfg),
     /** Ids, order numbers, sizes: digits only, no thousands separator. */

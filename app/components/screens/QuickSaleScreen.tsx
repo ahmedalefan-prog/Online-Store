@@ -99,9 +99,9 @@ export function QuickSaleScreen() {
       header={<WorkHeader title={t("nav.quick")} closeHref="/" />}
       bar={
         <div className="space-y-2">
-          <div className="flex items-center justify-between"><span className="text-sm font-bold text-muted">{tr("جمع کل")}</span><span className="text-xl font-bold"><Money v={total} /></span></div>
+          <div className="flex items-center justify-between"><span className="text-sm font-semibold text-muted">{tr("جمع کل")}</span><span className="text-base font-semibold"><Money v={total} /></span></div>
           <Button full size="lg" disabled={!!reason} onClick={save}>{tr("ثبت فروش")}</Button>
-          {reason ? <p className="text-center text-sm font-medium text-muted" role="status">{reason}</p> : null}
+          {reason ? <p className="text-center text-sm font-normal text-muted" role="status">{reason}</p> : null}
         </div>
       }
       barHeight="12rem"
@@ -125,7 +125,7 @@ export function QuickSaleScreen() {
               <KV k={tr("جمع کالاها")} v={<Money v={subtotal} />} />
               <div className="flex items-center justify-between gap-2 py-1 text-sm">
                 <span className="text-muted">{tr("تخفیف")}</span>
-                <button type="button" onClick={() => setDiscOpen(true)} className="inline-flex min-h-11 items-center gap-1 font-bold text-accent"><Icon name="tag" size={16} />{discount ? <Money v={-discount} /> : tr("افزودن تخفیف")}</button>
+                <button type="button" onClick={() => setDiscOpen(true)} className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-text"><Icon name="tag" size={16} />{discount ? <Money v={-discount} /> : tr("افزودن تخفیف")}</button>
               </div>
               <div className="border-t border-line pt-2"><KV strong k={tr("جمع کل")} v={<Money v={total} />} /></div>
             </Panel>
@@ -134,7 +134,7 @@ export function QuickSaleScreen() {
           <Section title={tr("پرداخت")}>
             <div className="space-y-3">
               {rows.map((r, i) => (
-                <div key={i} className="space-y-2 rounded-xl border border-line bg-panel p-3">
+                <div key={i} className="space-y-2 card p-3">
                   <div role="radiogroup" aria-label={tr("روش پرداخت {i}", { i: fmt.id(i + 1) })} className="flex flex-wrap items-center gap-2">
                     {(["cash", "card", "transfer"] as Method[]).map((m) => <Chip key={m} selected={r.method === m} onClick={() => setRows(rows.map((x, k) => (k === i ? { ...x, method: m } : x)))}>{t(`m.${m}` as Key)}</Chip>)}
                     {i > 0 ? <button type="button" aria-label={tr("حذف ردیف پرداخت")} onClick={() => setRows(rows.filter((_, k) => k !== i))} className="ms-auto inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button> : null}
@@ -143,12 +143,12 @@ export function QuickSaleScreen() {
                 </div>
               ))}
               {rows.length < 3 ? <Button variant="secondary" icon="plus" onClick={() => setRows([...rows, { method: "card", amount: null }])}>{tr("تقسیم پرداخت")}</Button> : null}
-              <p className={`text-sm font-bold ${remaining > 0 ? "text-warn" : "text-muted"}`} role="status">{tr("باقی‌مانده:")} <Money v={remaining} /></p>
+              <p className={`text-sm font-semibold ${remaining > 0 ? "text-warn" : "text-muted"}`} role="status">{tr("باقی‌مانده:")} <Money v={remaining} /></p>
               {remaining > 0 ? (
                 <div className="space-y-1">
                   <button type="button" onClick={() => setCustOpen(true)} className={`flex min-h-14 w-full items-center gap-3 rounded-xl border bg-panel px-4 text-start hover:bg-soft ${!customerId ? "border-2 border-warn" : "border-line"}`}>
                     <Icon name="user" className="text-muted" />
-                    <span className="flex-1 font-bold">{customer ? customer.name : tr("انتخاب مشتری")}</span>
+                    <span className="flex-1 font-semibold">{customer ? customer.name : tr("انتخاب مشتری")}</span>
                     <Icon name="chevron" size={18} className="text-muted" />
                   </button>
                   {!customerId ? <Notice tone="warn">{tr("برای فروش نسیه، مشتری را انتخاب کنید.")}</Notice> : null}
@@ -168,7 +168,7 @@ export function QuickSaleScreen() {
           <Button href={`/products/new?barcode=${notFound}`} size="lg">{tr("ساخت محصول با این بارکد")}</Button>
           <Button variant="secondary" onClick={() => { setNotFound(null); setManual(true); }}>{tr("جستجو با نام")}</Button>
         </div>}>
-        <p className="py-3">{tr("این بارکد")} <bdi dir="ltr" className="font-bold">{notFound}</bdi>  {tr("در محصولات ثبت نشده است.")}</p>
+        <p className="py-3">{tr("این بارکد")} <bdi dir="ltr" className="font-semibold">{notFound}</bdi>  {tr("در محصولات ثبت نشده است.")}</p>
       </Sheet>
 
       <Sheet open={done !== null} onClose={() => setDone(null)} title={tr("فروش {doneN} ثبت شد", { doneN: fmt.id(doneN) })}

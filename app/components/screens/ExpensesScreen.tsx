@@ -3,7 +3,7 @@ import { useState } from "react";
 import { DateField } from "@/components/DateField";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Tag, TextField, Sep } from "@/components/ui";
+import { BigFigure, BigMoney, Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Tag, TextField, Sep } from "@/components/ui";
 import { useActions, useData } from "@/lib/data/store";
 import { EXPENSE_CATEGORIES } from "@/lib/fixtures/expenses";
 import { monthOf, TODAY } from "@/lib/jalali";
@@ -51,9 +51,8 @@ export function ExpensesScreen() {
     <Screen header={<DetailHeader title={t("more.expenses")} backHref="/more" />} bar={<Button full size="lg" icon="plus" onClick={() => setOpen(true)}>{tr("افزودن هزینه")}</Button>} barHeight="6.5rem">
       {closed ? <div className="px-4 pt-3"><Notice>{tr("ثبت جدید به فردا اضافه می‌شود؛ حساب امروز بسته شده است.")}</Notice></div> : null}
       <Section>
-        <Panel className="p-4">
-          <p className="text-sm font-bold text-muted">{period === "month" ? `${fmt.monthName(month)} ${fmt.digits(1405)}` : tr("امروز، {TODAY}", { TODAY: fmt.date(TODAY) })}</p>
-          <p className="text-3xl font-bold"><Money v={total} /></p>
+        <Panel className="px-4 py-4">
+          <BigFigure caption={period === "month" ? `${fmt.monthName(month)} ${fmt.digits(1405)}` : tr("امروز، {TODAY}", { TODAY: fmt.date(TODAY) })}><BigMoney v={total} /></BigFigure>
         </Panel>
         <div className="mt-2 flex gap-2" role="group" aria-label={tr("دورهٔ گزارش")}>
           <Chip selected={period === "today"} onClick={() => setPeriod("today")}>{tr("امروز")}</Chip>
@@ -62,7 +61,7 @@ export function ExpensesScreen() {
       </Section>
       <Section title={tr("جمع هر دسته")}>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          {byCat.map(({ c, v }) => <div key={c} className="min-w-28 shrink-0 rounded-xl border border-line bg-panel p-3"><p className="text-sm text-muted">{c}</p><p className="font-bold"><Money v={v} /></p></div>)}
+          {byCat.map(({ c, v }) => <div key={c} className="min-w-28 shrink-0 card p-3"><p className="text-sm text-muted">{c}</p><p className="font-semibold"><Money v={v} /></p></div>)}
         </div>
       </Section>
       {shown.length === 0 ? (
@@ -70,11 +69,11 @@ export function ExpensesScreen() {
       ) : (
         dates.map((d) => (
           <Section key={d} title={tr("{d}، {d2}", { d: fmt.date(d), d2: fmt.weekday(d) })}>
-            <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+            <ul className="divide-y divide-line overflow-hidden card">
               {shown.filter((e) => e.date === d).map((e) => (
                 <li key={e.id} className="flex items-center gap-3 px-3 py-2">
                   <div className={`min-w-0 flex-1 ${e.void ? "line-through text-muted" : ""}`}>
-                    <p className="font-bold">{e.category}<Sep /><Money v={e.amount} /></p>
+                    <p className="font-semibold">{e.category}<Sep /><Money v={e.amount} /></p>
                     <p className="text-sm text-muted">{e.note}<Sep />{t(`m.${e.method}` as Key)}</p>
                   </div>
                   {e.void ? <Tag tone="danger" icon="x">{tr("باطل: {void}", { void: e.void })}</Tag> : <Button size="sm" variant="ghost" onClick={() => setVoidId(e.id)}>{tr("ابطال {category}", { category: e.category })}</Button>}

@@ -23,9 +23,9 @@ export function LockScreen() {
 
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-var(--banner-h))] w-full max-w-lg flex-col items-center justify-center gap-6 px-6 py-10 text-center">
-      <span className="flex size-20 items-center justify-center rounded-full border border-line bg-panel text-3xl font-bold text-accent" aria-hidden="true">ی</span>
+      <span className="flex size-20 items-center justify-center rounded-full border border-line bg-panel text-2xl font-semibold text-ink" aria-hidden="true">ی</span>
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold">{settings.shopName}</h1>
+        <h1 className="text-2xl font-semibold">{settings.shopName}</h1>
         <p className="flex items-center justify-center gap-2 text-muted"><Icon name="lock" size={18} />{tr("برنامه قفل است")}</p>
       </div>
       {failed ? <div className="w-full"><Notice tone="danger">{tr("تأیید انجام نشد. دوباره تلاش کنید.")}</Notice></div> : null}

@@ -64,13 +64,13 @@ export function SetupScreen() {
         <div className="mt-1 flex gap-1" role="img" aria-label={`${fmt.id(step)} / ${fmt.id(STEPS)}`}>
           {Array.from({ length: STEPS }, (_, i) => <span key={i} className={`h-1.5 flex-1 rounded-full ${i < step ? "bg-accent" : "bg-line"}`} />)}
         </div>
-        <h2 className="mt-3 text-xl font-bold">{title}</h2>
+        <h2 className="mt-3 text-base font-semibold">{title}</h2>
       </div>
 
       {step === 1 ? (
         <Section className="space-y-3">
           <div className="flex items-center gap-3">
-            <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-line bg-panel text-2xl font-bold text-muted" aria-hidden="true">{logo ? (name.trim()[0] ?? "ی") : <Icon name="image" size={26} />}</span>
+            <span className="flex size-16 shrink-0 items-center justify-center rounded-full border border-line bg-panel text-2xl font-semibold text-muted" aria-hidden="true">{logo ? (name.trim()[0] ?? "ی") : <Icon name="image" size={26} />}</span>
             <div className="min-w-0 flex-1">
               <Button variant="secondary" icon="image" onClick={() => setLogo(true)}>{logo ? tr("تغییر لوگو") : tr("انتخاب لوگو")}</Button>
               <p className="mt-1 text-sm text-muted">{logo ? tr("لوگو انتخاب شد (نمونهٔ شبیه‌سازی‌شده)") : tr("اختیاری؛ روی فاکتور چاپ می‌شود")}</p>

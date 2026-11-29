@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, KV, Money, Notice, NumberField, Panel, Section, TextField, Sep } from "@/components/ui";
+import { Button, KV, Money, Notice, NumberField, Panel, Section, StripCard, TextField, Sep } from "@/components/ui";
 import { useActions, useData } from "@/lib/data/store";
 import { DAY } from "@/lib/fixtures/shop";
 import { TODAY, YESTERDAY } from "@/lib/jalali";
@@ -45,8 +45,8 @@ export function CloseDayScreen() {
     return (
       <Screen header={<DetailHeader title={tr("حساب بسته شد")} backHref="/" />}>
         <div className="space-y-3 px-4 py-10 text-center">
-          <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-accent-soft text-accent"><Icon name="check" size={30} /></span>
-          <p className="text-lg font-bold">{tr("حساب {TODAY} بسته شد", { TODAY: fmt.date(TODAY) })}</p>
+          <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-green-soft text-green-text"><Icon name="check" size={30} /></span>
+          <p className="text-base font-semibold">{tr("حساب {TODAY} بسته شد", { TODAY: fmt.date(TODAY) })}</p>
           <p className="text-muted">{tr("ساعت")} <bdi>{closedAt}</bdi><Sep />{diffWord || tr("مطابق")}</p>
           <div className="flex flex-col gap-2 pt-2">
             <Button icon="share" size="lg" onClick={() => toast(tr("PDF گزارش روز آماده شد؛ ارسال با خود شماست"))}>{tr("اشتراک‌گذاری PDF")}</Button>
@@ -62,7 +62,7 @@ export function CloseDayScreen() {
     <Screen header={<DetailHeader title={tr("حساب {TODAY}", { TODAY: fmt.date(TODAY) })} sub={tr("{TODAY}، امروز", { TODAY: fmt.weekday(TODAY) })} backHref="/" />}
       bar={closed ? undefined : <div className="space-y-1">
         <Button full size="lg" disabled={!!reason} onClick={() => setConfirm(true)}>{tr("بستن حساب {TODAY}", { TODAY: fmt.date(TODAY) })}</Button>
-        {reason ? <p className="text-center text-sm font-medium text-muted" role="status">{reason}</p> : null}
+        {reason ? <p className="text-center text-sm font-normal text-muted" role="status">{reason}</p> : null}
       </div>} barHeight="8.5rem">
       {closed ? <div className="px-4 pt-3"><Notice icon="lock">{tr("این حساب ساعت {closedAt} بسته شد؛ مقادیر ثابت‌اند.", { closedAt })}</Notice></div> : null}
       {prevOpen && !closed ? (
@@ -72,22 +72,22 @@ export function CloseDayScreen() {
       ) : null}
 
       <Section title={tr("فروش")}>
-        <Panel className="p-4">
+        <StripCard strip="green" pad="p-4">
           <KV k={tr("فروش ناخالص (پیش از تخفیف)")} v={<Money v={DAY.grossSales} />} />
           <KV k={tr("تخفیف‌ها")} v={<Money v={-DAY.discounts} />} />
           <KV k={tr("مرجوعی‌ها")} v={<Money v={-DAY.returns} />} />
           <div className="border-t border-line pt-2"><KV strong k={tr("فروش خالص")} v={<Money v={DAY.netSales} />} /></div>
           <KV k={tr("هزینهٔ ارسال (جدا)")} v={<Money v={DAY.deliveryFees} />} />
-        </Panel>
+        </StripCard>
       </Section>
 
       <Section title={tr("دریافتی‌ها به تفکیک روش")}>
-        <Panel className="p-4">
+        <StripCard strip="green" pad="p-4">
           <KV k={tr("نقد")} v={<Money v={DAY.inCash} />} />
           <KV k={tr("کارت")} v={<Money v={DAY.inCard} />} />
           <KV k={tr("انتقال")} v={<Money v={DAY.inTransfer} />} />
           <div className="border-t border-line pt-2"><KV k={tr("بازپرداخت نقد")} v={<Money v={-DAY.refundCash} />} /></div>
-        </Panel>
+        </StripCard>
       </Section>
 
       <Section title={tr("هزینه‌ها")}>
@@ -102,11 +102,11 @@ export function CloseDayScreen() {
         <Panel className="space-y-3 p-4">
           <KV k={tr("موجودی ابتدای روز")} v={<Money v={DAY.openingCash} />} />
           <KV strong k={tr("نقد مورد انتظار")} v={<Money v={DAY.expectedCash} />} />
-          <button type="button" aria-expanded={how} onClick={() => setHow(!how)} className="inline-flex min-h-11 items-center gap-1 font-bold text-accent underline">{tr("چطور محاسبه شد؟")}</button>
+          <button type="button" aria-expanded={how} onClick={() => setHow(!how)} className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-text underline">{tr("چطور محاسبه شد؟")}</button>
           {how ? <p className="rounded-lg bg-surface p-3 text-sm leading-7">{tr("ابتدای روز + نقد دریافتی − بازپرداخت نقد − هزینهٔ نقد − پرداخت نقد به تأمین‌کننده")}<br /><bdi>{`${fmt.money(DAY.openingCash)} + ${fmt.money(DAY.inCash)} − ${fmt.money(DAY.refundCash)} − ${fmt.money(DAY.expenses)} = ${fmt.money(DAY.expectedCash)}`}</bdi></p> : null}
           <NumberField label={tr("نقد شمارش‌شده")} value={counted} onChange={setCounted} unit disabled={closed} />
           {diff !== null ? (
-            <p className={`flex items-center gap-2 text-lg font-bold ${diff === 0 ? "" : "text-warn"}`} role="status">
+            <p className={`flex items-center gap-2 text-base font-semibold ${diff === 0 ? "" : "text-warn"}`} role="status">
               <Icon name={diff === 0 ? "check" : "alert"} size={20} />{diffWord}{diff !== 0 ? <><Sep /><Money v={Math.abs(diff)} /></> : null}
             </p>
           ) : null}
@@ -119,12 +119,12 @@ export function CloseDayScreen() {
       <Section><Notice icon="info">{tr("{newOrders} سفارش جدید هنوز تحویل نشده (بسته شدن حساب را مانع نمی‌شود)", { newOrders: fmt.id(newOrders) })}</Notice></Section>
 
       <Section>
-        <button type="button" aria-expanded={past} onClick={() => setPast(!past)} className="inline-flex min-h-11 items-center gap-1 font-bold text-accent underline">{tr("حساب‌های بسته‌شدهٔ قبلی")}</button>
+        <button type="button" aria-expanded={past} onClick={() => setPast(!past)} className="inline-flex min-h-11 items-center gap-1 font-semibold text-blue-text underline">{tr("حساب‌های بسته‌شدهٔ قبلی")}</button>
         {past ? (
-          <ul className="mt-2 divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="mt-2 divide-y divide-line overflow-hidden card">
             {data.closes.slice(0, 6).map((c) => {
               const d = c.counted - c.expected;
-              return <li key={c.date} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(c.date)}</bdi>{c.note ? tr("، {note}", { note: c.note }) : ""}</span><span className="font-bold">{d === 0 ? tr("مطابق") : <>{d < 0 ? tr("کسری") : tr("اضافی")} <Money v={Math.abs(d)} /></>}</span></li>;
+              return <li key={c.date} className="flex items-center justify-between gap-2 px-3 py-2 text-sm"><span><bdi>{fmt.date(c.date)}</bdi>{c.note ? tr("، {note}", { note: c.note }) : ""}</span><span className="font-semibold">{d === 0 ? tr("مطابق") : <>{d < 0 ? tr("کسری") : tr("اضافی")} <Money v={Math.abs(d)} /></>}</span></li>;
             })}
           </ul>
         ) : null}

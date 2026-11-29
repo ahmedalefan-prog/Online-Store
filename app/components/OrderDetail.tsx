@@ -7,7 +7,7 @@ import { PaymentSheet, VoidPaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet } from "@/components/ReminderSheet";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Empty, KV, Money, Notice, Panel, Section, Tag, Thumb, Sep } from "@/components/ui";
+import { Badge, BigFigure, BigMoney, Button, Empty, InfoCard, KV, Money, Notice, Section, StripCard, Tag, Sep } from "@/components/ui";
 import { orderTotals, payStatus } from "@/lib/data/orders";
 import { findVariant } from "@/lib/data/products";
 import { useActions, useData } from "@/lib/data/store";
@@ -33,6 +33,7 @@ export function OrderDetail({ number }: { number: number }) {
     );
   }
   const tot = orderTotals(order);
+  const paidPct = tot.total > 0 ? Math.max(0, Math.min(100, Math.round((tot.paid / tot.total) * 100))) : 0;
   const customer = data.customers.find((c) => c.id === order.customerId);
   const ps = payStatus(order);
   const nextInst = order.installments.filter((i) => i.paid < i.amount).sort((a, b) => a.n - b.n)[0];
@@ -58,44 +59,32 @@ export function OrderDetail({ number }: { number: number }) {
 
   return (
     <Screen header={<DetailHeader title={t("orders.number", { n: fmt.id(order.number) })} backHref="/orders" sub={<bdi>{fmt.date(order.date)}<Sep />{fmt.weekday(order.date)}</bdi>} />} bar={bar} barHeight="6.5rem">
-      <Section>
-        <div className="flex flex-wrap items-center gap-2">
-          <StatusTag status={order.status} /><PayTag status={ps} />
-          {order.returns.length ? <Tag icon="undo">{t("st.returned")}</Tag> : null}
-        </div>
-        <div className="mt-3 space-y-1 text-sm">
-          <p className="flex items-center gap-2"><Icon name="user" size={18} className="text-muted" />
-            {customer ? <Link href={`/customers/${customer.id}`} className="inline-flex min-h-11 items-center font-bold text-accent underline">{customer.name}</Link> : <span className="text-muted">{t("c.noCustomer")}</span>}
-          </p>
-          <p className="flex items-center gap-2 text-muted"><Icon name="chat" size={18} />{t(sourceKey(order))}</p>
-        </div>
-      </Section>
-
       {cancelled ? (
         <Section><Notice tone="danger" icon="x">{tr("این سفارش لغو شده و فقط‌خواندنی است. دلیل:")} {order.cancelReason}</Notice></Section>
       ) : (
-        <Section>
-          <Panel className="p-4">
-            <KV k={tr("جمع سفارش")} v={<Money v={tot.total} />} />
-            <KV k={tr("پرداخت‌شده")} v={<Money v={tot.paid} />} />
-            <div className="mt-1 border-t border-line pt-2">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="font-bold">{tr("باقی‌مانده")}</span>
-                <span className={tot.remaining > 0 ? "text-2xl font-bold text-warn" : "text-lg font-bold"}><Money v={tot.remaining} /></span>
-              </div>
+        <div className="px-4 pt-3">
+          <StripCard strip={tot.remaining > 0 ? "orange" : "green"} pad="px-4 pt-3.5 pb-4 text-center">
+            <BigFigure caption={tot.remaining > 0 ? tr("باقی‌مانده برای پرداخت") : tr("جمع سفارش")}><BigMoney v={tot.remaining > 0 ? tot.remaining : tot.total} /></BigFigure>
+            <div className="mt-1.5 flex justify-center"><PayTag status={ps} /></div>
+            <div className="mt-3 h-3 overflow-hidden rounded-full bg-line" role="img" aria-label={tr("{p}٪ از جمع سفارش پرداخت شده", { p: fmt.id(paidPct) })}>
+              <div className="h-full rounded-full bg-green-line" style={{ width: `${paidPct}%` }} />
+            </div>
+            <div className="mt-1.5 flex justify-between text-xs text-muted">
+              <span className="font-semibold text-green-text">{tr("پرداخت‌شده")} <Money v={tot.paid} /></span>
+              <span>{tr("از")} <Money v={tot.total} /></span>
             </div>
             {order.installments.length > 0 && nextInst ? (
-              <p className="mt-2 flex items-start gap-1 text-sm text-muted"><Icon name="calendar" size={18} className="mt-0.5" />
-                {fmt.id(order.installments.length)}  {tr("قسط")}<Sep />{tr("قسط بعدی")} <bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} />
+              <p className="mt-2 flex items-start justify-center gap-1 text-start text-xs text-muted"><Icon name="calendar" size={16} className="mt-0.5" />
+                <span>{fmt.id(order.installments.length)}  {tr("قسط")}<Sep />{tr("قسط بعدی")} <bdi>{fmt.date(nextInst.due)}</bdi><Sep /><Money v={nextInst.amount - nextInst.paid} /></span>
               </p>
             ) : null}
-          </Panel>
-        </Section>
+          </StripCard>
+        </div>
       )}
 
       {!cancelled ? (
-        <Section title={tr("عملیات")}>
-          <div className="grid grid-cols-2 gap-2">
+        <Section>
+          <div className="grid grid-cols-2 gap-3">
             {order.status === "new" && tot.remaining > 0 ? <Button variant="secondary" icon="wallet" onClick={() => setSheet("payment")}>{tr("ثبت پرداخت")}</Button> : null}
             {order.status === "delivered" && tot.remaining > 0 ? <Button variant="secondary" icon="wallet" onClick={() => setSheet("payment")}>{tr("ثبت پرداخت")}</Button> : null}
             <Button variant="secondary" icon="share" href={`/orders/${order.number}/invoice`}>{tr("ارسال فاکتور")}</Button>
@@ -109,46 +98,55 @@ export function OrderDetail({ number }: { number: number }) {
         </Section>
       ) : null}
 
-      <Section title={tr("کالاها")}>
-        <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+      <div className="space-y-3 px-4 py-1">
+        <InfoCard title={tr("مشخصات")}>
+          <KV k={tr("وضعیت تحویل")} v={<StatusTag status={order.status} />} />
+          {ps ? <KV k={tr("وضعیت پرداخت")} v={<PayTag status={ps} />} /> : null}
+          <KV k={tr("مشتری")} v={customer ? <Link href={`/customers/${customer.id}`} className="inline-flex min-h-11 items-center font-semibold text-blue-text underline">{customer.name}</Link> : <span className="font-normal text-muted">{t("c.noCustomer")}</span>} />
+          <KV k={tr("منبع سفارش")} v={<span className="inline-flex items-center gap-1.5"><Icon name="chat" size={16} className="text-muted" />{t(sourceKey(order))}</span>} />
+          {order.returns.length ? <KV k={tr("مرجوعی")} v={<Tag icon="undo">{t("st.returned")}</Tag>} /> : null}
+        </InfoCard>
+
+        <InfoCard title={tr("کالاها")} meta={t("c.items", { n: fmt.id(order.lines.reduce((n, l) => n + l.qty, 0)) })} flush>
           {order.lines.map((l, i) => {
             const f = findVariant(data.products, l.variantId);
             return (
-              <li key={`${l.variantId}-${i}`} className="flex items-start gap-3 p-3">
-                <Thumb name={f?.product.name ?? tr("؟")} />
-                <div className="min-w-0 flex-1">
-                  <p className="font-bold">{f?.product.name}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}</p>
-                  <p className="text-sm"><bdi>{fmt.id(l.qty)}</bdi> × <Money v={l.unitPrice} />{l.discount > 0 ? <><Sep />{tr("تخفیف")} <Money v={l.discount} /></> : null}</p>
-                  {l.returnedQty ? <p className="text-sm font-bold text-warn"><bdi>{fmt.id(l.returnedQty)}</bdi>  {tr("مرجوع شد")}</p> : null}
+              <div key={`${l.variantId}-${i}`} className="flex items-start justify-between gap-3 px-4 py-2.5">
+                <div className="min-w-0">
+                  <p className="font-semibold leading-snug">{f?.product.name}</p>
+                  <p className="text-xs text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}</p>
+                  {l.discount > 0 ? <p className="text-xs text-muted">{tr("تخفیف")} <Money v={l.discount} /></p> : null}
+                  {l.returnedQty ? <p className="text-xs font-semibold text-orange-text"><bdi>{fmt.id(l.returnedQty)}</bdi>  {tr("مرجوع شد")}</p> : null}
                   {!privacy && f ? <p className="text-xs text-muted">{tr("بهای تمام‌شده:")} <Money v={f.product.avgCost * l.qty} /><Sep />{tr("حاشیه:")} <Money v={l.qty * l.unitPrice - l.discount - f.product.avgCost * l.qty} /></p> : null}
                 </div>
-                <span className="font-bold"><Money v={l.qty * l.unitPrice - l.discount} /></span>
-              </li>
+                <div className="shrink-0 text-end">
+                  <p className="font-semibold"><Money v={l.qty * l.unitPrice - l.discount} /></p>
+                  <p className="text-xs text-muted"><bdi>{fmt.id(l.qty)}</bdi> × <Money v={l.unitPrice} /></p>
+                </div>
+              </div>
             );
           })}
-        </ul>
-      </Section>
+        </InfoCard>
 
-      <Section title={tr("پرداخت‌ها")}>
-        {order.payments.length === 0 ? <p className="rounded-xl border border-dashed border-line bg-panel py-5 text-center text-muted">{tr("هنوز پرداختی ثبت نشده")}</p> : (
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+        {order.payments.length === 0 ? (
+          <InfoCard title={tr("پرداخت‌ها")}><p className="py-3 text-center text-muted">{tr("هنوز پرداختی ثبت نشده")}</p></InfoCard>
+        ) : (
+          <InfoCard title={tr("پرداخت‌ها")} strip="green" meta={<Money v={tot.paid} />} flush>
             {order.payments.map((p) => (
-              <li key={p.id} className="flex items-center gap-3 px-3 py-2">
-                <div className={`min-w-0 flex-1 ${p.void ? "line-through text-muted" : ""}`}>
-                  <p className="font-bold"><Money v={p.amount} />{p.refund ? tr(" (بازپرداخت)") : ""}</p>
-                  <p className="text-sm text-muted"><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}{p.ref ? <><Sep />{tr("پیگیری")} <bdi dir="ltr">{fmt.digits(p.ref)}</bdi></> : null}{p.note ? `<Sep />${p.note}` : ""}</p>
-                  {p.void ? <p className="text-sm font-medium text-danger no-underline">{tr("باطل شد:")} {p.void.reason}</p> : null}
+              <div key={p.id} className="flex items-center gap-3 px-4 py-2">
+                <Badge icon={p.refund ? "arrowUp" : "arrowDown"} tone={p.refund ? "neutral" : "green"} size={32} />
+                <div className={`min-w-0 flex-1 ${p.void ? "text-muted line-through" : ""}`}>
+                  <p className="font-semibold"><Money v={p.amount} />{p.refund ? tr(" (بازپرداخت)") : ""}</p>
+                  <p className="text-xs text-muted"><bdi>{fmt.date(p.date)}</bdi><Sep />{t(`m.${p.method}` as Key)}{p.ref ? <><Sep />{tr("پیگیری")} <bdi dir="ltr">{fmt.digits(p.ref)}</bdi></> : null}{p.note ? <><Sep />{p.note}</> : null}</p>
+                  {p.void ? <p className="text-xs font-semibold text-danger no-underline">{tr("باطل شد:")} {p.void.reason}</p> : null}
                 </div>
-                {!p.void && !p.refund && !cancelled ? <Button size="sm" variant="ghost" onClick={() => setVoidId(p.id)}>{tr("ابطال {p}", { p: fmt.dayMonth(p.date) })}</Button> : null}
-              </li>
+                {!p.void && !p.refund && !cancelled ? <button type="button" onClick={() => setVoidId(p.id)} aria-label={tr("ابطال {p}", { p: fmt.dayMonth(p.date) })} className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm font-semibold text-danger underline active:bg-danger-soft">{tr("ابطال")}</button> : null}
+              </div>
             ))}
-          </ul>
+          </InfoCard>
         )}
-      </Section>
 
-      <Section title={tr("جمع‌بندی")}>
-        <Panel className="p-4">
+        <InfoCard title={tr("جمع‌بندی")}>
           <KV k={tr("جمع کالاها")} v={<Money v={tot.subtotal} />} />
           {tot.lineDiscount > 0 ? <KV k={tr("تخفیف کالاها")} v={<Money v={-tot.lineDiscount} />} /> : null}
           {order.invoiceDiscount > 0 ? <KV k={tr("تخفیف فاکتور")} v={<Money v={-order.invoiceDiscount} />} /> : null}
@@ -161,18 +159,18 @@ export function OrderDetail({ number }: { number: number }) {
               <KV k={tr("سود ناخالص")} v={<Money v={revenue - returnedValue - cost} />} />
             </div>
           ) : null}
-        </Panel>
-      </Section>
+        </InfoCard>
 
-      <Section title={tr("یادداشت و سابقه")}>
-        {order.notes ? <p className="mb-2 rounded-lg bg-panel p-3 text-sm">{order.notes}</p> : null}
-        <ol className="space-y-1 text-sm text-muted">
-          <li className="flex items-center gap-2"><Icon name="check" size={16} />{tr("ثبت")}<Sep /><bdi>{fmt.date(order.date)}</bdi></li>
-          {order.deliveredAt ? <li className="flex items-center gap-2"><Icon name="check" size={16} />{tr("تحویل")}<Sep /><bdi>{fmt.date(order.deliveredAt)}</bdi></li> : null}
-          {order.returns.map((r, i) => <li key={i} className="flex items-center gap-2"><Icon name="undo" size={16} />{tr("مرجوعی")}<Sep /><bdi>{fmt.date(r.date)}</bdi></li>)}
-          {cancelled ? <li className="flex items-center gap-2"><Icon name="x" size={16} />{tr("لغو")}<Sep />{order.cancelReason}</li> : null}
-        </ol>
-      </Section>
+        <InfoCard title={tr("یادداشت و سابقه")}>
+          {order.notes ? <p className="mb-2 rounded-lg bg-surface p-3 text-sm">{order.notes}</p> : null}
+          <ol className="space-y-1 text-sm text-muted">
+            <li className="flex items-center gap-2"><Icon name="check" size={16} />{tr("ثبت")}<Sep /><bdi>{fmt.date(order.date)}</bdi></li>
+            {order.deliveredAt ? <li className="flex items-center gap-2"><Icon name="check" size={16} />{tr("تحویل")}<Sep /><bdi>{fmt.date(order.deliveredAt)}</bdi></li> : null}
+            {order.returns.map((r, i) => <li key={i} className="flex items-center gap-2"><Icon name="undo" size={16} />{tr("مرجوعی")}<Sep /><bdi>{fmt.date(r.date)}</bdi></li>)}
+            {cancelled ? <li className="flex items-center gap-2"><Icon name="x" size={16} />{tr("لغو")}<Sep />{order.cancelReason}</li> : null}
+          </ol>
+        </InfoCard>
+      </div>
 
       {sheet === "payment" ? <PaymentSheet order={order} onClose={() => setSheet(null)} uiState={q.get("sheet") === "payment" ? uiState : null} /> : null}
       {voidId ? <VoidPaymentSheet order={order} paymentId={voidId} onClose={() => setVoidId(null)} /> : null}
@@ -187,3 +185,4 @@ export function OrderDetail({ number }: { number: number }) {
     </Screen>
   );
 }
+

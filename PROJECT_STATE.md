@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file shared via share sheet, app-open lock, forgot-PIN, first-run setup, full Arabic UI, invoice fix). Three visual directions sent (A ویترین, B دفتر کل, C میز کار; designer recommends B). Waiting for the owner's pick. Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
+Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file shared via share sheet, app-open lock, forgot-PIN, first-run setup, full Arabic UI, invoice fix). Three visual directions sent (A ویترین, B دفتر کل, C میز کار; designer recommends B). Owner picked D + glass. Applied to the whole prototype (v3): D tokens light/dark with a Light/Dark/System setting, glass on chrome only, Home sales chart, Home create pill hidden until the action row scrolls away. Waiting for the owner to check v3 → design freeze. Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -89,6 +89,8 @@ Phase 2 — Concept revision 1 done (auto-lock setting, unencrypted backup file 
 | 2026-11-29 | App-open lock: yes (in addition to privacy PIN) | Owner ticked the phone-loss risk | concept review |
 | 2026-11-29 | Forgotten PIN reset via the phone's screen lock (fingerprint/pattern) | Owner ticked | concept review |
 | 2026-11-29 | No undo for "delivered"; correct via a return | Owner accepted | A11 |
+| 2026-11-29 | Visual direction **D (Cooin-style, "ویترین روشن")** approved, with the orchestrator's three list-density rules | Owner's choice after seeing A–D | `docs/visual-direction-options.md` section D |
+| 2026-11-29 | **Glass effect added at the owner's request** (overrides the ui-quality "glassmorphism" ban for this project): on chrome only — sticky header, tab bar, "ایجاد" button, sheets/dialogs, sticky action bars. Content cards with numbers stay solid | Owner's request; readability and performance on mid-range Android | concept review |
 | 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
 
 ## Protected contracts

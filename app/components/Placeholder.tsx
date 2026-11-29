@@ -12,7 +12,7 @@ export function Placeholder({ title, purpose, bullets, back = "/more", children 
     <Screen header={<DetailHeader title={tr(title)} backHref={back} />}>
       <Section>
         <Panel className="space-y-3 p-4">
-          <p className="flex items-start gap-2 font-bold"><Icon name="info" className="mt-1 text-muted" />{tr("این صفحه در نسخهٔ نهایی ساخته می‌شود")}</p>
+          <p className="flex items-start gap-2 font-semibold"><Icon name="info" className="mt-1 text-muted" />{tr("این صفحه در نسخهٔ نهایی ساخته می‌شود")}</p>
           <p>{tr(purpose)}</p>
           <ul className="list-disc space-y-1 ps-5 text-sm text-muted">{bullets.map((b) => <li key={b}>{tr(b)}</li>)}</ul>
           <p className="text-sm text-muted">{tr("صفحهٔ نمونه، در مرحلهٔ بعد ساخته می‌شود.")}</p>

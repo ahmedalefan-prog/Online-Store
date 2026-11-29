@@ -33,7 +33,7 @@ From the ISA-101 standard for process control displays:
 ## 3. Banned patterns (the code reviewer and ui-reviewer treat these as MAJOR)
 
 - Component-library defaults shipped unchanged (default shadcn/MUI look, default Tailwind blue as the only colour).
-- Decorative gradients, glassmorphism, glow, neon, background blobs, purple-to-blue anything.
+- Decorative gradients, glassmorphism, glow, neon, background blobs, purple-to-blue anything. (The owner may override this per project — record it as a decision. Glass then goes on chrome only: headers, tab bars, sheets, sticky action bars; cards that carry numbers stay solid; sheets need a stronger opacity (~0.86) to keep muted text ≥ 4.5:1; always add an `@supports not (backdrop-filter)` solid fallback.)
 - Emoji used as icons. Mixed icon sets. Icons without labels for actions.
 - Every element in an identical rounded card with the same shadow; cards inside cards.
 - Huge hero headings or marketing sections inside an operational app; pricing anywhere.
@@ -74,6 +74,8 @@ node ../.claude/skills/ui-quality/scripts/screenshots.mjs \
 - images without `alt`, icon buttons without accessible name
 - console errors
 - styles actually loaded (fewer than 100 CSS rules = unstyled build)
+
+Options: `--query "lock=off"` appends parameters to every path (gates such as an app-open lock); `--viewport-only` captures the visible screen — use it whenever fixed bars, sheets or glass surfaces are being judged, because full-page shots draw fixed bars mid-page. Pages capture only the first viewport unless they set `"allViewports": true`. Set `"colorSchemes": ["light", "dark"]` when the app supports dark mode. Add `playwright` to `app/` devDependencies and run the script from `app/` so the module resolves.
 
 It writes PNGs, `checks.json`, and `reports/screenshots/index.md` (images embedded, viewable on GitHub from a phone). Exit code 1 if any check fails.
 

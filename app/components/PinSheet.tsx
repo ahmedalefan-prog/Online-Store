@@ -63,17 +63,17 @@ function PinBody({ req, onClose, setMode }: { req: PinRequest; onClose: () => vo
       </p>
       <div className="mx-auto grid max-w-64 grid-cols-3 gap-2" dir="ltr">
         {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((d) => (
-          <button key={d} type="button" disabled={locked} onClick={() => press(d)} className="min-h-14 rounded-xl border border-line bg-panel text-xl font-bold hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface">
+          <button key={d} type="button" disabled={locked} onClick={() => press(d)} className="min-h-14 card text-base font-semibold hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface">
             {fmt.digits(d)}
           </button>
         ))}
         <span />
-        <button type="button" disabled={locked} onClick={() => press("0")} className="min-h-14 rounded-xl border border-line bg-panel text-xl font-bold hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface">{fmt.digits("0")}</button>
-        <button type="button" aria-label={tr("پاک کردن یک رقم")} disabled={locked || value.length === 0} onClick={() => setValue((v) => v.slice(0, -1))} className="flex min-h-14 items-center justify-center rounded-xl border border-line bg-panel hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface"><Icon name="x" /></button>
+        <button type="button" disabled={locked} onClick={() => press("0")} className="min-h-14 card text-base font-semibold hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface">{fmt.digits("0")}</button>
+        <button type="button" aria-label={tr("پاک کردن یک رقم")} disabled={locked || value.length === 0} onClick={() => setValue((v) => v.slice(0, -1))} className="flex min-h-14 items-center justify-center card hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface"><Icon name="x" /></button>
       </div>
       <Button full size="lg" disabled={locked || value.length < 4} onClick={() => submit(value)}>{req.action}</Button>
       <div className="text-center">
-        <button type="button" onClick={() => setMode("forgot")} className="min-h-11 px-3 text-sm font-semibold text-accent underline">{tr("رمز را فراموش کرده‌اید؟")}</button>
+        <button type="button" onClick={() => setMode("forgot")} className="min-h-11 px-3 text-sm font-semibold text-blue-text underline">{tr("رمز را فراموش کرده‌اید؟")}</button>
       </div>
     </div>
   );
@@ -89,7 +89,7 @@ function ForgotBody({ mode, setMode, onClose, onBack }: { mode: "forgot" | "new"
     return (
       <div className="space-y-4 pt-2">
         <p className="text-sm text-muted">{tr("برای تعیین رمز جدید، ابتدا با اثر انگشت یا قفل گوشی تأیید کنید که خودتان هستید.")}</p>
-        <div className="flex justify-center py-2" aria-hidden="true"><span className="flex size-20 items-center justify-center rounded-full border-2 border-line bg-surface text-accent"><Icon name="fingerprint" size={44} /></span></div>
+        <div className="flex justify-center py-2" aria-hidden="true"><span className="flex size-20 items-center justify-center rounded-full border-2 border-line bg-surface text-ink"><Icon name="fingerprint" size={44} /></span></div>
         {failed ? <Notice tone="danger">{tr("تأیید انجام نشد. دوباره تلاش کنید.")}</Notice> : null}
         <Button full size="lg" icon="fingerprint" onClick={() => { setFailed(false); setMode("new"); }}>{tr("تأیید با قفل گوشی")}</Button>
         <Button full variant="secondary" onClick={onBack}>{tr("بازگشت به وارد کردن رمز")}</Button>

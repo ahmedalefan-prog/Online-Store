@@ -61,7 +61,7 @@ export default function OrdersPage() {
         <div className="relative">
           <Icon name="search" size={20} className="pointer-events-none absolute inset-y-0 start-3 my-auto text-muted" />
           <input id="order-search" type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={t("orders.search")}
-            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-[15px] placeholder:text-muted" />
+            className="block min-h-11 w-full rounded-lg border border-line bg-panel ps-10 pe-3 text-base placeholder:text-muted" />
         </div>
       </div>
       <div role="group" aria-label={tr("فیلترها")} className="flex items-center gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none]">
@@ -84,10 +84,10 @@ export default function OrdersPage() {
         <div className="space-y-4 px-4 pb-4">
           {groups.map(([date, rows]) => (
             <section key={date} aria-label={fmt.date(date)}>
-              <h2 className="mb-1 text-sm font-bold text-muted">
+              <h2 className="mb-1 text-sm font-semibold text-muted">
                 {date === TODAY ? tr("{today}، ", { today: t("c.today") }) : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
               </h2>
-              <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+              <div className="divide-y divide-line overflow-hidden card">
                 {rows.map((o) => <OrderRow key={o.number} order={o} customer={data.customers.find((c) => c.id === o.customerId)} />)}
               </div>
             </section>

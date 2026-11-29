@@ -17,14 +17,14 @@ type BtnProps = {
 } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">;
 
 const BASE =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold select-none transition-colors min-h-11 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold select-none transition-colors min-h-11 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed";
 const VARIANT = {
-  primary: "bg-accent text-accent-ink hover:bg-[#174b51] active:bg-[#10393e] disabled:bg-soft disabled:text-muted aria-disabled:bg-soft aria-disabled:text-muted",
-  secondary: "border border-line bg-panel text-ink hover:bg-soft active:bg-line disabled:text-muted disabled:bg-surface",
-  ghost: "text-accent hover:bg-accent-soft active:bg-accent-soft disabled:text-muted",
-  danger: "border border-danger bg-panel text-danger hover:bg-danger-soft active:bg-danger-soft disabled:border-line disabled:text-muted",
+  primary: "bg-accent text-accent-ink hover:bg-accent-hover active:bg-accent-press disabled:bg-soft disabled:text-muted aria-disabled:bg-soft aria-disabled:text-muted",
+  secondary: "border-[1.5px] border-ink text-ink hover:bg-soft active:bg-line disabled:border-line disabled:text-muted",
+  ghost: "text-blue-text hover:bg-blue-soft active:bg-blue-soft disabled:text-muted",
+  danger: "border-[1.5px] border-danger text-danger hover:bg-danger-soft active:bg-danger-soft disabled:border-line disabled:text-muted",
 };
-const SIZE = { sm: "px-3 text-sm", md: "px-4 text-[15px]", lg: "px-5 text-base min-h-12" };
+const SIZE = { sm: "px-4 text-sm", md: "px-5 text-base", lg: "px-6 text-base min-h-[50px]" };
 
 export function Button({ variant = "primary", size = "md", icon, loading, href, full, className = "", children, disabled, ...rest }: BtnProps) {
   const cls = `${BASE} ${VARIANT[variant]} ${SIZE[size]} ${full ? "w-full" : ""} ${className}`;
@@ -49,8 +49,8 @@ export function IconButton({ icon, label, onClick, href, pressed, className = ""
 }
 
 export function Chip({ selected, onClick, children, icon, href, className = "" }: { selected?: boolean; onClick?: () => void; children: ReactNode; icon?: string; href?: string; className?: string }) {
-  const cls = `inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors ${
-    selected ? "border-accent bg-accent-soft text-accent font-bold" : "border-line bg-panel text-ink hover:bg-soft active:bg-line"
+  const cls = `inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-normal transition-colors ${
+    selected ? "border-ink bg-accent-soft text-ink font-semibold" : "border-line bg-panel text-ink hover:bg-soft active:bg-line"
   } ${className}`;
   const inner = (
     <>
@@ -62,15 +62,16 @@ export function Chip({ selected, onClick, children, icon, href, className = "" }
   return <button type="button" aria-pressed={selected} onClick={onClick} className={cls}>{inner}</button>;
 }
 
-export function Tag({ children, icon, tone = "neutral" }: { children: ReactNode; icon?: string; tone?: "neutral" | "warn" | "danger" | "ok" }) {
+export function Tag({ children, icon, tone = "neutral" }: { children: ReactNode; icon?: string; tone?: "neutral" | "warn" | "danger" | "ok" | "info" }) {
   const tones = {
-    neutral: "bg-soft text-ink",
-    ok: "bg-accent-soft text-accent",
-    warn: "bg-warn-soft text-warn",
+    neutral: "bg-soft text-muted-strong",
+    ok: "bg-green-soft text-green-text",
+    warn: "bg-orange-soft text-orange-text",
     danger: "bg-danger-soft text-danger",
+    info: "bg-blue-soft text-blue-text",
   };
   return (
-    <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold ${tones[tone]}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tones[tone]}`}>
       {icon ? <Icon name={icon} size={14} /> : null}
       {children}
     </span>
@@ -103,7 +104,7 @@ export function Field({ label, error, hint, children, id }: { label: string; err
         id: fid,
         "aria-invalid": !!error,
         "aria-describedby": error || hint ? msgId : undefined,
-        className: `block min-h-11 w-full rounded-lg border bg-panel px-3 text-[15px] text-ink placeholder:text-muted disabled:bg-surface disabled:text-muted ${error ? "border-danger border-2" : "border-line"}`,
+        className: `block min-h-11 w-full rounded-lg border bg-panel px-3 text-base text-ink disabled:bg-surface disabled:text-muted ${error ? "border-danger border-2" : "border-line"}`,
       })}
       {error ? (
         <p id={msgId} className="flex items-center gap-1 text-sm font-medium text-danger"><Icon name="alert" size={16} />{error}</p>
@@ -151,22 +152,22 @@ export function NumberField({ label, value, onChange, error, hint, placeholder, 
 export function Stepper({ value, onChange, min = 0, max = 99, label }: { value: number; onChange: (v: number) => void; min?: number; max?: number; label: string }) {
   const { tr, fmt } = useSession();
   return (
-    <div className="inline-flex items-center rounded-lg border border-line bg-panel" role="group" aria-label={label}>
-      <button type="button" aria-label={tr("افزایش {label}", { label })} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-11 items-center justify-center rounded-s-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="plus" size={18} /></button>
+    <div className="inline-flex items-center rounded-full border border-line bg-panel" role="group" aria-label={label}>
+      <button type="button" aria-label={tr("افزایش {label}", { label })} disabled={value >= max} onClick={() => onChange(value + 1)} className="inline-flex size-11 items-center justify-center rounded-s-full hover:bg-soft active:bg-line disabled:text-muted"><Icon name="plus" size={18} /></button>
       <span className="min-w-9 text-center font-bold" aria-live="polite"><bdi>{fmt.id(value)}</bdi></span>
-      <button type="button" aria-label={tr("کاهش {label}", { label })} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-11 items-center justify-center rounded-e-lg hover:bg-soft active:bg-line disabled:text-muted"><Icon name="minus" size={18} /></button>
+      <button type="button" aria-label={tr("کاهش {label}", { label })} disabled={value <= min} onClick={() => onChange(value - 1)} className="inline-flex size-11 items-center justify-center rounded-e-full hover:bg-soft active:bg-line disabled:text-muted"><Icon name="minus" size={18} /></button>
     </div>
   );
 }
 
 export function Segmented<T extends string>({ value, onChange, options, label }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[]; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col rounded-lg border border-line bg-panel p-1">
+    <div role="radiogroup" aria-label={label} className="grid auto-cols-fr grid-flow-col rounded-full border border-line bg-panel p-1">
       {options.map((o) => {
         const on = o.value === value;
         return (
           <button key={o.value} type="button" role="radio" aria-checked={on} onClick={() => onChange(o.value)}
-            className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-md px-3 text-sm font-semibold ${on ? "bg-accent text-accent-ink" : "text-ink hover:bg-soft"}`}>
+            className={`inline-flex min-h-11 items-center justify-center gap-1 rounded-full px-3 text-sm font-semibold ${on ? "bg-accent text-accent-ink" : "text-ink hover:bg-soft"}`}>
             {on ? <Icon name="check" size={16} /> : null}{o.label}
           </button>
         );
@@ -178,9 +179,9 @@ export function Segmented<T extends string>({ value, onChange, options, label }:
 export function Switch({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return (
     <button type="button" role="switch" aria-checked={checked} disabled={disabled} onClick={() => onChange(!checked)} className="flex min-h-11 w-full items-center justify-between gap-3 text-start disabled:text-muted">
-      <span className="text-[15px]">{label}</span>
+      <span className="text-base">{label}</span>
       <span className={`flex h-7 w-12 items-center rounded-full px-1 transition-colors ${checked ? "bg-accent" : "bg-line"}`} aria-hidden="true">
-        <span className={`flex size-5 items-center justify-center rounded-full bg-white transition-transform ${checked ? "-translate-x-5" : ""}`}>
+        <span className={`flex size-5 items-center justify-center rounded-full transition-transform ${checked ? "-translate-x-5 bg-accent-ink" : "bg-white"}`}>
           {checked ? <Icon name="check" size={12} className="text-accent" /> : null}
         </span>
       </span>
@@ -225,7 +226,7 @@ export function Section({ title, children, action, className = "" }: { title?: s
 }
 
 export function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`rounded-xl border border-line bg-panel ${className}`}>{children}</div>;
+  return <div className={`card ${className}`}>{children}</div>;
 }
 
 export function Row({ href, onClick, children, icon, end, danger, disabled }: { href?: string; onClick?: () => void; children: ReactNode; icon?: string; end?: ReactNode; danger?: boolean; disabled?: boolean }) {
@@ -244,12 +245,12 @@ export function Row({ href, onClick, children, icon, end, danger, disabled }: { 
 }
 
 export function Divided({ children }: { children: ReactNode }) {
-  return <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">{children}</div>;
+  return <div className="card divide-y divide-line overflow-hidden">{children}</div>;
 }
 
 export function KV({ k, v, strong, className = "" }: { k: ReactNode; v: ReactNode; strong?: boolean; className?: string }) {
   return (
-    <div className={`flex items-baseline justify-between gap-3 py-1 ${strong ? "text-base font-bold" : "text-sm"} ${className}`}>
+    <div className={`flex items-center justify-between gap-3 py-1.5 ${strong ? "text-base font-bold" : "text-sm"} ${className}`}>
       <span className={strong ? "" : "text-muted"}>{k}</span>
       <span className="font-semibold">{v}</span>
     </div>
@@ -267,5 +268,67 @@ export function Thumb({ name, size = 48 }: { name: string; size?: number }) {
 
 /** Separator between inline facts. A vertical bar cannot be mistaken for the Persian zero the way a middle dot can. */
 export function Sep() {
-  return <span aria-hidden="true" className="mx-1.5 text-line">|</span>;
+  return <span aria-hidden="true" className="mx-1.5 text-muted/60">|</span>;
+}
+
+/** Round badge with a solid meaning colour (orange = needs action, green = money in, blue = orders/info). */
+export function Badge({ icon, tone = "neutral", size = 36 }: { icon: string; tone?: "orange" | "green" | "blue" | "neutral"; size?: number }) {
+  const tones = { orange: "bg-orange text-on-fill", green: "bg-green text-on-fill", blue: "bg-blue text-on-fill", neutral: "bg-line text-muted-strong" };
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-full ${tones[tone]}`} style={{ width: size, height: size }} aria-hidden="true">
+      <Icon name={icon} size={Math.round(size * 0.55)} />
+    </span>
+  );
+}
+
+/** Summary card. A 4 px strip on the top edge appears only when the content needs action (orange) or is money in (green). */
+export function StripCard({ strip, children, className = "", pad = "", href }: { strip?: "orange" | "green"; children: ReactNode; className?: string; pad?: string; href?: string }) {
+  const bar = strip === "orange" ? "bg-orange-strip" : "bg-green-strip";
+  const inner = (
+    <>
+      {strip ? <span className={`block h-1 ${bar}`} aria-hidden="true" /> : null}
+      <div className={pad}>{children}</div>
+    </>
+  );
+  const cls = `card block overflow-hidden ${href ? "hover:bg-soft active:bg-line" : ""} ${className}`;
+  if (href) return <Link href={href} className={cls}>{inner}</Link>;
+  return <div className={cls}>{inner}</div>;
+}
+
+/** The big centred figure: small muted caption above, 44 px figure with the unit beside it. */
+export function BigFigure({ caption, children, unit, size = "hero", className = "" }: { caption?: ReactNode; children: ReactNode; unit?: string; size?: "hero" | "big"; className?: string }) {
+  return (
+    <div className={`text-center ${className}`}>
+      {caption ? <p className="text-xs text-muted">{caption}</p> : null}
+      <p className={`fig leading-tight ${size === "hero" ? "text-hero" : "text-2xl"}`}>
+        {children}
+        {unit ? <small className="ms-1.5 text-sm font-normal tracking-normal text-muted">{unit}</small> : null}
+      </p>
+    </div>
+  );
+}
+
+/** Money as a figure: the number in the figure style, the unit small beside it. Respects privacy for sensitive values. */
+export function BigMoney({ v, sensitive, className = "" }: { v: number; sensitive?: boolean; className?: string }) {
+  const { tr, fmt, privacy } = useSession();
+  if (sensitive && privacy) return <span className={className} aria-label={tr("مخفی")}>••••</span>;
+  return (
+    <bdi className={className}>
+      {v < 0 ? "\u2212" : ""}{fmt.amount(Math.abs(v))}
+      <small className="ms-1.5 text-sm font-normal tracking-normal text-muted">{fmt.unit}</small>
+    </bdi>
+  );
+}
+
+/** Titled solid card: title row inside the card (D style), optional meta at the other end and a meaning strip. */
+export function InfoCard({ title, meta, strip, children, flush, className = "" }: { title: string; meta?: ReactNode; strip?: "orange" | "green"; children: ReactNode; flush?: boolean; className?: string }) {
+  return (
+    <StripCard strip={strip} className={className}>
+      <div className="flex min-h-11 items-center justify-between gap-2 px-4 pt-1.5">
+        <h2 className="font-semibold">{title}</h2>
+        {meta ? <span className="text-xs text-muted">{meta}</span> : null}
+      </div>
+      <div className={flush ? "divide-y divide-line" : "px-4 pb-3.5"}>{children}</div>
+    </StripCard>
+  );
 }

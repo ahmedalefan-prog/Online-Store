@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Phone screenshots + automated UI checks for visual review.
 // Usage: node screenshots.mjs --base http://localhost:3000 --config docs/ui-routes.json --out reports/screenshots
+//        [--query "lock=off"]   appended to every path (e.g. to skip an app-open lock gate)
+//        [--viewport-only]      capture the visible screen instead of the full page (needed to judge fixed/glass bars)
+// Run from a folder where `playwright` resolves (e.g. app/ with playwright in devDependencies).
 import { chromium } from "playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -14,9 +17,14 @@ const base = arg("base", "http://localhost:3000").replace(/\/$/, "");
 const configPath = arg("config", "docs/ui-routes.json");
 const outDir = arg("out", "reports/screenshots");
 const MIN_TARGET = 44;
+const extraQuery = arg("query", "");
+const viewportOnly = process.argv.includes("--viewport-only");
+const withQuery = (p) => (extraQuery ? p + (p.includes("?") ? "&" : "?") + extraQuery : p);
 
 const config = JSON.parse(await fs.readFile(configPath, "utf8"));
-const viewports = config.viewports ?? [{ name: "phone", width: 390, height: 844 }];
+const allViewports = config.viewports ?? [{ name: "phone", width: 390, height: 844 }];
+// Pages capture only the first viewport unless they set "allViewports": true.
+const viewportsFor = (pg) => (pg.allViewports ? allViewports : allViewports.slice(0, 1));
 const schemes = config.colorSchemes ?? ["light"];
 await fs.mkdir(outDir, { recursive: true });
 
@@ -79,7 +87,7 @@ function inspectPage(minTarget) {
 const browser = await chromium.launch();
 const results = [];
 try {
-  for (const vp of viewports) {
+  for (const vp of allViewports) {
     for (const scheme of schemes) {
       const context = await browser.newContext({
         viewport: { width: vp.width, height: vp.height },
@@ -91,6 +99,7 @@ try {
         colorScheme: scheme,
       });
       for (const pg of config.pages) {
+        if (!viewportsFor(pg).includes(vp)) continue;
         const page = await context.newPage();
         const consoleErrors = [];
         page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text().slice(0, 200)));
@@ -98,12 +107,12 @@ try {
         const file = `${pg.name}--${vp.name}--${scheme}.png`;
         const entry = { page: pg.name, path: pg.path, viewport: vp.name, scheme, file, issues: [] };
         try {
-          const resp = await page.goto(base + pg.path, { waitUntil: "networkidle", timeout: 30000 });
+          const resp = await page.goto(base + withQuery(pg.path), { waitUntil: "networkidle", timeout: 30000 });
           if (!resp || resp.status() >= 400) entry.issues.push({ check: "http", detail: `status ${resp ? resp.status() : "none"}` });
           await page.evaluate(() => document.fonts.ready);
           await page.waitForTimeout(300); // let transitions settle
           entry.issues.push(...(await page.evaluate(inspectPage, MIN_TARGET)));
-          await page.screenshot({ path: path.join(outDir, file), fullPage: true, animations: "disabled" });
+          await page.screenshot({ path: path.join(outDir, file), fullPage: !viewportOnly, animations: "disabled" });
         } catch (e) {
           entry.issues.push({ check: "load", detail: String(e).slice(0, 200) });
         }

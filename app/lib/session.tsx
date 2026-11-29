@@ -6,6 +6,7 @@ import { APP_LOCALE, DEFAULT_DIGITS, MONEY_UNITS, type LocaleConfig, type UiLang
 import { makeFmt, type Fmt } from "./fmt";
 import { translate, translateFa, type T, type Tr } from "./i18n";
 import { SHOP } from "./fixtures/shop";
+import { applyTheme } from "./theme";
 
 export type PinRequest = { reason: string; action: string; onSuccess?: () => void; onCancel?: () => void };
 export type Settings = {
@@ -13,6 +14,8 @@ export type Settings = {
   lockMinutes: number | null;
   /** App-open lock with the phone's screen lock or fingerprint. */
   appLock: boolean;
+  /** Colour scheme: follow the phone (default), or force light or dark. */
+  theme: "system" | "light" | "dark";
   pin: string;
   interval: "weekly" | "monthly";
   printer: string | null;
@@ -81,7 +84,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [resetKey, setResetKey] = useState(0);
   const [appUnlocked, setAppUnlocked] = useState<boolean>(() => sp.get("lock") === "off");
   const [settings, setSettingsState] = useState<Settings>({
-    lockMinutes: sp.get("state") === "auto-lock-custom" ? 45 : sp.get("state") === "auto-lock-restart" ? null : 5, appLock: true, pin: SHOP.pin, interval: "weekly", printer: SHOP.printer, lowDefault: 2,
+    lockMinutes: sp.get("state") === "auto-lock-custom" ? 45 : sp.get("state") === "auto-lock-restart" ? null : 5, appLock: true, theme: sp.get("theme") === "dark" ? "dark" : sp.get("theme") === "light" ? "light" : "system", pin: SHOP.pin, interval: "weekly", printer: SHOP.printer, lowDefault: 2,
     shopName: SHOP.name, shopPhone: SHOP.phone, shopAddress: SHOP.address, shopFooter: SHOP.footer,
   });
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -104,6 +107,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+  useEffect(() => applyTheme(settings.theme), [settings.theme]);
   useEffect(() => {
     if (!toastMsg) return;
     toastTimer.current = setTimeout(() => setToastMsg(null), 3000);

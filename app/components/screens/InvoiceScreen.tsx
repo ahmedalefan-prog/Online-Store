@@ -39,7 +39,7 @@ export function InvoiceScreen({ number }: { number: number }) {
   const pages: OrderLine[][] = [];
   for (let i = 0; i < lines.length; i += PAGE_ROWS) pages.push(lines.slice(i, i + PAGE_ROWS));
   const unit = f.unit;
-  const th = "px-1 py-1.5 text-start font-bold";
+  const th = "px-1 py-1.5 text-start font-semibold";
   const td = "px-1 py-1.5 align-top";
 
   const channel = (name: string) => { setShare(false); toast(tr("فاکتور برای «{name}» آماده شد؛ برنامه چیزی را خودکار نمی‌فرستد", { name: tr(name) })); };
@@ -55,9 +55,9 @@ export function InvoiceScreen({ number }: { number: number }) {
           <article key={pi} className="mx-auto w-full rounded-sm border border-line bg-white p-4 text-[12px] leading-6 shadow-sm" aria-label={`صفحهٔ ${f.id(pi + 1)} از ${f.id(pages.length)}`}>
             {pi === 0 ? (
               <header className="mb-3 flex items-start gap-3 border-b border-line pb-3">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-soft text-xl font-bold text-muted" aria-hidden="true">ی</span>
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line bg-soft text-base font-semibold text-muted" aria-hidden="true">ی</span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-base font-bold">{settings.shopName}</p>
+                  <p className="text-base font-semibold">{settings.shopName}</p>
                   <p><bdi dir="ltr">{f.digits(settings.shopPhone)}</bdi></p>
                   <p className="text-muted">{f.digits(settings.shopAddress)}</p>
                 </div>
@@ -66,17 +66,17 @@ export function InvoiceScreen({ number }: { number: number }) {
             {pi === 0 ? (
               <div className="mb-3 flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-sm font-bold">فاکتور شمارهٔ <bdi>{f.id(order.number)}</bdi></p>
+                  <p className="text-sm font-semibold">فاکتور شمارهٔ <bdi>{f.id(order.number)}</bdi></p>
                   <p>تاریخ: <bdi>{f.date(order.date)}</bdi></p>
                 </div>
                 <p>مشتری: <strong>{customer?.name ?? "مشتری حضوری"}</strong></p>
               </div>
             ) : null}
-            <p className="mb-1 text-[11px] text-muted">مبالغ جدول به {unit}</p>
+            <p className="mb-1 text-xs text-muted">مبالغ جدول به {unit}</p>
             <table className="w-full table-fixed border-collapse">
               <caption className="sr-only">اقلام فاکتور</caption>
               <colgroup><col className="w-[26%]" /><col className="w-[20%]" /><col className="w-[8%]" /><col className="w-[16%]" /><col className="w-[12%]" /><col className="w-[18%]" /></colgroup>
-              <thead className="border-b border-ink text-[11px]"><tr>
+              <thead className="border-b border-ink text-xs"><tr>
                 <th scope="col" className={th}>کالا</th><th scope="col" className={th}>سایز | رنگ</th><th scope="col" className={th}>تعداد</th>
                 <th scope="col" className={th}>قیمت واحد</th><th scope="col" className={th}>تخفیف</th><th scope="col" className={th}>مبلغ</th>
               </tr></thead>
@@ -90,7 +90,7 @@ export function InvoiceScreen({ number }: { number: number }) {
                       <td className={td}><bdi>{f.id(l.qty)}</bdi></td>
                       <td className={td}><bdi>{n(l.unitPrice)}</bdi></td>
                       <td className={td}><bdi>{l.discount ? n(l.discount) : "—"}</bdi></td>
-                      <td className={`${td} font-bold`}><bdi>{n(l.qty * l.unitPrice - l.discount)}</bdi></td>
+                      <td className={`${td} font-semibold`}><bdi>{n(l.qty * l.unitPrice - l.discount)}</bdi></td>
                     </tr>
                   );
                 })}
@@ -100,15 +100,15 @@ export function InvoiceScreen({ number }: { number: number }) {
               <div className="mt-3 space-y-0.5 border-t border-ink pt-2">
                 {state !== "long" && order.invoiceDiscount > 0 ? <p className="flex justify-between"><span>تخفیف فاکتور</span><bdi>{f.money(order.invoiceDiscount)}</bdi></p> : null}
                 {state !== "long" && order.deliveryFee > 0 ? <p className="flex justify-between"><span>هزینهٔ ارسال</span><bdi>{f.money(order.deliveryFee)}</bdi></p> : null}
-                <p className="flex justify-between text-sm font-bold"><span>جمع کل</span><bdi>{f.money(total)}</bdi></p>
+                <p className="flex justify-between text-sm font-semibold"><span>جمع کل</span><bdi>{f.money(total)}</bdi></p>
                 <p className="flex justify-between"><span>پرداخت‌شده</span><bdi>{f.money(paid)}</bdi></p>
-                <p className="flex justify-between font-bold"><span>باقی‌مانده</span><bdi>{f.money(remaining)}</bdi></p>
+                <p className="flex justify-between font-semibold"><span>باقی‌مانده</span><bdi>{f.money(remaining)}</bdi></p>
               </div>
             ) : null}
             {pi === pages.length - 1 && state !== "long" && order.installments.length > 0 ? (
               <div className="mt-3">
-                <p className="mb-1 font-bold">اقساط</p>
-                <table className="w-full border-collapse text-[11px]">
+                <p className="mb-1 font-semibold">اقساط</p>
+                <table className="w-full border-collapse text-xs">
                   <thead className="border-b border-ink"><tr><th scope="col" className={th}>قسط</th><th scope="col" className={th}>سررسید</th><th scope="col" className={th}>مبلغ ({unit})</th><th scope="col" className={th}>وضعیت</th></tr></thead>
                   <tbody className="divide-y divide-line">
                     {order.installments.map((i) => (
@@ -119,14 +119,14 @@ export function InvoiceScreen({ number }: { number: number }) {
               </div>
             ) : null}
             {pi === pages.length - 1 ? <p className="mt-3 border-t border-line pt-2 text-center text-muted">{settings.shopFooter}</p> : null}
-            {pages.length > 1 ? <p className="mt-2 text-center text-[11px] text-muted">صفحهٔ <bdi>{f.id(pi + 1)}</bdi> از <bdi>{f.id(pages.length)}</bdi></p> : null}
+            {pages.length > 1 ? <p className="mt-2 text-center text-xs text-muted">صفحهٔ <bdi>{f.id(pi + 1)}</bdi> از <bdi>{f.id(pages.length)}</bdi></p> : null}
           </article>
         ))}
       </div>
       <Sheet open={share} onClose={() => setShare(false)} title={tr("ارسال فاکتور")}>
         <ul className="space-y-1 pt-2">
           {[["واتساپ", "chat"], ["تلگرام", "share"], ["ذخیره در فایل", "download"], ["کپی", "copy"]].map(([name, icon]) => (
-            <li key={name}><button type="button" onClick={() => channel(name)} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-bold hover:bg-soft active:bg-line"><Icon name={icon} className="text-accent" />{tr(name)}</button></li>
+            <li key={name}><button type="button" onClick={() => channel(name)} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-semibold hover:bg-soft active:bg-line"><Icon name={icon} className="text-blue-text" />{tr(name)}</button></li>
           ))}
         </ul>
         <p className="pt-2 text-sm text-muted">{tr("برنامه فقط فایل را آماده می‌کند؛ ارسال با خود شماست.")}</p>

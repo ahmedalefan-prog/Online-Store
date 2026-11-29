@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { DateField } from "@/components/DateField";
 import { DetailHeader, Screen } from "@/components/Shell";
-import { Button, Chip, Empty, Money, Notice, NumberField, Panel, Section, Stepper, Tag } from "@/components/ui";
+import { BigFigure, BigMoney, StripCard, Button, Chip, Empty, Money, Notice, NumberField, Section, Stepper, Tag } from "@/components/ui";
 import { orderTotals } from "@/lib/data/orders";
 import { useActions, useData } from "@/lib/data/store";
 import { addDays, addMonths, TODAY } from "@/lib/jalali";
@@ -62,13 +62,13 @@ function Editor({ order, back, fmtId }: { order: Order; back: string; fmtId: str
   if (existing && !changing) {
     return (
       <Screen header={header}>
-        <Section><Panel className="p-4"><p className="text-sm font-bold text-muted">{tr("باقی‌مانده")}</p><p className="text-3xl font-bold"><Money v={tot.remaining} /></p></Panel></Section>
+        <Section><StripCard strip="orange" pad="px-4 pt-3 pb-4"><BigFigure caption={tr("باقی‌مانده")}><BigMoney v={tot.remaining} /></BigFigure></StripCard></Section>
         <Section title={tr("خطهٔ اقساط فعلی")}>
-          <ul className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+          <ul className="divide-y divide-line overflow-hidden card">
             {order.installments.map((i) => (
               <li key={i.n} className="flex items-center gap-3 px-4 py-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-soft font-bold"><bdi>{fmt.id(i.n)}</bdi></span>
-                <span className="min-w-0 flex-1"><span className="block font-bold"><Money v={i.amount} /></span><span className="text-sm text-muted"><bdi>{fmt.date(i.due)}</bdi></span></span>
+                <span className="flex size-9 items-center justify-center rounded-full bg-soft font-semibold"><bdi>{fmt.id(i.n)}</bdi></span>
+                <span className="min-w-0 flex-1"><span className="block font-semibold"><Money v={i.amount} /></span><span className="text-sm text-muted"><bdi>{fmt.date(i.due)}</bdi></span></span>
                 {i.paid >= i.amount ? <Tag icon="check" tone="ok">{tr("پرداخت‌شده")}</Tag> : <Tag icon="calendar">{tr("پرداخت‌نشده")}</Tag>}
               </li>
             ))}
@@ -87,11 +87,11 @@ function Editor({ order, back, fmtId }: { order: Order; back: string; fmtId: str
     <Screen header={header}
       bar={<div className="space-y-1">
         <Button full size="lg" disabled={!!reason} onClick={() => { actions.setInstallments(order.number, rows.map((r) => ({ ...r, of: rows.length }))); toast(tr("{rows} قسط ثبت شد", { rows: fmt.id(rows.length) })); router.push(back); }}>{tr("ثبت {rows} قسط برای سفارش {fmtId}", { rows: fmt.id(rows.length), fmtId })}</Button>
-        {reason ? <p className="text-center text-sm font-medium text-danger" role="status">{reason}</p> : null}
+        {reason ? <p className="text-center text-sm font-normal text-danger" role="status">{reason}</p> : null}
       </div>} barHeight="8.5rem">
-      <Section><Panel className="p-4"><p className="text-sm font-bold text-muted">{tr("باقی‌مانده")}</p><p className="text-3xl font-bold"><Money v={tot.remaining} /></p></Panel></Section>
+      <Section><StripCard strip="orange" pad="px-4 pt-3 pb-4"><BigFigure caption={tr("باقی‌مانده")}><BigMoney v={tot.remaining} /></BigFigure></StripCard></Section>
       <Section className="space-y-4">
-        <div className="flex items-center justify-between gap-3"><span className="font-bold">{tr("تعداد اقساط")}</span><Stepper label={tr("تعداد اقساط")} value={count} min={1} max={24} onChange={(v) => { setCount(v); regen(v, first, interval); }} /></div>
+        <div className="flex items-center justify-between gap-3"><span className="font-semibold">{tr("تعداد اقساط")}</span><Stepper label={tr("تعداد اقساط")} value={count} min={1} max={24} onChange={(v) => { setCount(v); regen(v, first, interval); }} /></div>
         <DateField label={tr("سررسید قسط اول")} value={first} minYear={1405} maxYear={1407} onChange={(v) => { setFirst(v); regen(count, v, interval); }} />
         <div role="radiogroup" aria-label={tr("فاصلهٔ اقساط")} className="flex gap-2">
           <Chip selected={interval === "month"} onClick={() => { setIntervalMode("month"); regen(count, first, "month"); }}>{tr("ماهانه")}</Chip>
@@ -101,8 +101,8 @@ function Editor({ order, back, fmtId }: { order: Order; back: string; fmtId: str
       <Section title={tr("اقساط")}>
         <ul className="space-y-2">
           {rows.map((r, i) => (
-            <li key={r.n} className="flex items-end gap-3 rounded-xl border border-line bg-panel p-3">
-              <span className="flex size-9 shrink-0 items-center justify-center self-center rounded-full bg-soft font-bold"><bdi>{fmt.id(r.n)}</bdi></span>
+            <li key={r.n} className="flex items-end gap-3 card p-3">
+              <span className="flex size-9 shrink-0 items-center justify-center self-center rounded-full bg-soft font-semibold"><bdi>{fmt.id(r.n)}</bdi></span>
               <div className="min-w-0 flex-1"><NumberField label={tr("قسط {n}، {due}", { n: fmt.id(r.n), due: fmt.date(r.due) })} value={r.amount} unit onChange={(v) => setRows(rows.map((x, k) => (k === i ? { ...x, amount: v ?? 0 } : x)))} /></div>
             </li>
           ))}

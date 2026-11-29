@@ -85,7 +85,7 @@ function Form({ order }: { order: Order }) {
       bar={<div className="space-y-1">
         {mode === "exchange" ? <KV k={diff >= 0 ? tr("باید پرداخت شود") : tr("باید بازپرداخت شود")} v={<Money v={Math.abs(diff)} />} strong /> : null}
         <Button full size="lg" disabled={!!blocked} onClick={() => setConfirm(true)}>{label}</Button>
-        {blocked ? <p className="text-center text-sm font-medium text-danger" role="status">{blocked}</p> : null}
+        {blocked ? <p className="text-center text-sm font-normal text-danger" role="status">{blocked}</p> : null}
       </div>} barHeight={mode === "exchange" ? "10.5rem" : "8.5rem"}>
       <Section><Segmented label={tr("نوع عملیات")} value={mode} onChange={setMode} options={[{ value: "return", label: tr("مرجوعی") }, { value: "exchange", label: tr("تعویض") }]} /></Section>
 
@@ -99,16 +99,16 @@ function Form({ order }: { order: Order }) {
                 <div className="flex items-start gap-3">
                   <Thumb name={f?.product.name ?? tr("؟")} />
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold">{f?.product.name}</p>
+                    <p className="font-semibold">{f?.product.name}</p>
                     <p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}</p>
                     <p className="text-sm">{tr("قابل برگشت:")} <bdi>{fmt.id(max[i])}</bdi><Sep />{tr("بازپرداخت هر عدد")} <Money v={unitRefund(l)} /></p>
                   </div>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2">
                   <Stepper label={tr("تعداد برگشت {name}", { name: f?.product.name ?? "" })} value={qty[i]} max={Math.max(max[i], qty[i])} onChange={(v) => setQty(qty.map((x, k) => (k === i ? v : x)))} />
-                  {qty[i] > 0 ? <span className="font-bold"><Money v={unitRefund(l) * qty[i]} /></span> : null}
+                  {qty[i] > 0 ? <span className="font-semibold"><Money v={unitRefund(l) * qty[i]} /></span> : null}
                 </div>
-                {over ? <p className="mt-1 flex items-center gap-1 text-sm font-medium text-danger" role="alert"><Icon name="alert" size={16} />{tr("حداکثر")} <bdi>{fmt.id(max[i])}</bdi>  {tr("عدد قابل برگشت است")}</p> : null}
+                {over ? <p className="mt-1 flex items-center gap-1 text-sm font-normal text-danger" role="alert"><Icon name="alert" size={16} />{tr("حداکثر")} <bdi>{fmt.id(max[i])}</bdi>  {tr("عدد قابل برگشت است")}</p> : null}
                 {qty[i] > 0 ? <Switch checked={restock[i]} onChange={(v) => setRestock(restock.map((x, k) => (k === i ? v : x)))} label={restock[i] ? tr("برگشت به موجودی") : tr("معیوب / خراب (به موجودی برنمی‌گردد)")} /> : null}
               </li>
             );
@@ -130,9 +130,9 @@ function Form({ order }: { order: Order }) {
               {repl.map((l, i) => {
                 const f = findVariant(data.products, l.variantId);
                 return (
-                  <li key={l.variantId} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
+                  <li key={l.variantId} className="flex items-center gap-3 card p-3">
                     <Thumb name={f?.product.name ?? tr("؟")} />
-                    <div className="min-w-0 flex-1"><p className="font-bold">{f?.product.name}</p><p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}<Sep /><Money v={l.unitPrice} /></p></div>
+                    <div className="min-w-0 flex-1"><p className="font-semibold">{f?.product.name}</p><p className="text-sm text-muted"><bdi>{fmt.id(f?.variant.size ?? "")}</bdi><Sep />{f?.variant.color}<Sep /><Money v={l.unitPrice} /></p></div>
                     <Stepper label={tr("تعداد جایگزین")} value={l.qty} min={1} onChange={(v) => setRepl(repl.map((x, k) => (k === i ? { ...x, qty: v } : x)))} />
                     <button type="button" aria-label={tr("حذف کالای جایگزین")} onClick={() => setRepl(repl.filter((_, k) => k !== i))} className="inline-flex size-11 items-center justify-center rounded-full hover:bg-soft"><Icon name="trash" /></button>
                   </li>

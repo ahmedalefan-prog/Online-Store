@@ -111,9 +111,9 @@ function Editor({ source }: { source: Product | null }) {
 
       <Section title={tr("عکس‌ها")}>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-soft text-3xl font-bold text-muted" aria-label={tr("عکس اصلی")}><span aria-hidden="true">{draft.name.charAt(0) || tr("؟")}</span><span className="text-xs font-medium">{tr("اصلی")}</span></span>
+          <span className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-soft text-3xl font-semibold text-muted" aria-label={tr("عکس اصلی")}><span aria-hidden="true">{draft.name.charAt(0) || tr("؟")}</span><span className="text-xs font-normal">{tr("اصلی")}</span></span>
           {draft.colors.map((c) => <span key={c} className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-xl border border-line bg-soft text-sm text-muted"><Icon name="image" /><span>{c}</span></span>)}
-          {!archived ? <button type="button" onClick={() => toast(tr("افزودن عکس در نسخهٔ نهایی ساخته می‌شود"))} className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-muted text-sm font-bold text-accent hover:bg-soft"><Icon name="plus" />{tr("افزودن عکس")}</button> : null}
+          {!archived ? <button type="button" onClick={() => toast(tr("افزودن عکس در نسخهٔ نهایی ساخته می‌شود"))} className="flex h-24 w-24 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-muted text-sm font-semibold text-blue-text hover:bg-soft"><Icon name="plus" />{tr("افزودن عکس")}</button> : null}
         </div>
       </Section>
 
@@ -151,13 +151,13 @@ function Editor({ source }: { source: Product | null }) {
 
       {draft.variants.length > 0 ? (
         <Section title={tr("موجودی (سایز × رنگ)")}>
-          <div className="overflow-x-auto rounded-xl border border-line bg-panel p-2">
+          <div className="overflow-x-auto card p-2">
             <table className="w-full border-separate border-spacing-1 text-center text-sm">
-              <thead><tr><th scope="col"><span className="sr-only">{tr("سایز / رنگ")}</span></th>{draft.colors.map((c) => <th key={c} scope="col" className="px-1 text-xs font-bold text-muted">{c}</th>)}</tr></thead>
+              <thead><tr><th scope="col"><span className="sr-only">{tr("سایز / رنگ")}</span></th>{draft.colors.map((c) => <th key={c} scope="col" className="px-1 text-xs font-semibold text-muted">{c}</th>)}</tr></thead>
               <tbody>
                 {draft.sizes.map((s) => (
                   <tr key={s}>
-                    <th scope="row" className="pe-1 text-xs font-bold text-muted"><bdi>{fmt.id(s)}</bdi></th>
+                    <th scope="row" className="pe-1 text-xs font-semibold text-muted"><bdi>{fmt.id(s)}</bdi></th>
                     {draft.colors.map((c) => {
                       const v = draft.variants.find((x) => x.size === s && x.color === c);
                       if (!v) return <td key={c}><span className="block min-h-11 rounded-lg bg-surface" aria-hidden="true" /></td>;
@@ -167,10 +167,10 @@ function Editor({ source }: { source: Product | null }) {
                         <td key={c}>
                           <button type="button" onClick={() => setSheetVid(v.id)} aria-label={tr("{s} {c}: موجود {onHand}{reserved}{low}{out}", { s, c, onHand: v.onHand, reserved: v.reserved ? tr("، رزرو {n}", { n: v.reserved }) : "", low: low ? tr("، کم") : "", out: out ? tr("، ناموجود") : "" })}
                             className={`flex min-h-12 w-full min-w-14 flex-col items-center justify-center rounded-lg border px-1 ${out ? "border-dashed border-muted bg-surface text-muted" : low ? "border-warn bg-warn-soft text-warn" : "border-line bg-panel"} hover:bg-soft active:bg-line`}>
-                            <span className="text-base font-bold leading-none"><bdi>{fmt.id(v.onHand)}</bdi></span>
-                            {v.reserved > 0 ? <span className="text-[11px] leading-tight text-muted">{tr("رزرو")} <bdi>{fmt.id(v.reserved)}</bdi></span> : null}
-                            {low ? <span className="text-[11px] font-bold leading-tight">{tr("کم")}</span> : null}
-                            {out ? <span className="text-[11px] leading-tight">{tr("ناموجود")}</span> : null}
+                            <span className="text-base font-semibold leading-none"><bdi>{fmt.id(v.onHand)}</bdi></span>
+                            {v.reserved > 0 ? <span className="text-xs leading-tight text-muted">{tr("رزرو")} <bdi>{fmt.id(v.reserved)}</bdi></span> : null}
+                            {low ? <span className="text-xs font-semibold leading-tight">{tr("کم")}</span> : null}
+                            {out ? <span className="text-xs leading-tight">{tr("ناموجود")}</span> : null}
                           </button>
                         </td>
                       );
@@ -191,8 +191,8 @@ function Editor({ source }: { source: Product | null }) {
             <TextField label={tr("یادداشت")} value={draft.notes ?? ""} onChange={(v) => change({ notes: v })} disabled={archived} />
           </Section>
           <Section className="space-y-2">
-            <Link href={`/labels?product=${draft.id}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-panel px-4 font-bold hover:bg-soft"><Icon name="printer" className="text-muted" />{tr("چاپ برچسب")}</Link>
-            <Link href={`/products/${draft.id}/history`} className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-panel px-4 font-bold hover:bg-soft"><Icon name="file" className="text-muted" />{tr("تاریخچهٔ موجودی")}</Link>
+            <Link href={`/labels?product=${draft.id}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-panel px-4 font-semibold hover:bg-soft"><Icon name="printer" className="text-muted" />{tr("چاپ برچسب")}</Link>
+            <Link href={`/products/${draft.id}/history`} className="flex min-h-12 items-center gap-3 rounded-lg border border-line bg-panel px-4 font-semibold hover:bg-soft"><Icon name="file" className="text-muted" />{tr("تاریخچهٔ موجودی")}</Link>
             {!archived ? <Button full variant="secondary" icon="archive" onClick={() => setArchiveOpen(true)}>{tr("بایگانی محصول")}</Button> : null}
           </Section>
         </>
@@ -210,7 +210,7 @@ function Editor({ source }: { source: Product | null }) {
               <KV k={tr("قابل فروش")} v={<bdi>{fmt.id(available(sheetV))}</bdi>} strong />
             </Panel>
             <Button full variant="secondary" icon="edit" onClick={() => setAdjust(true)}>{tr("ثبت شمارش موجودی")}</Button>
-            <Link href={`/products/${draft.id}/history`} className="flex min-h-11 items-center gap-1 font-bold text-accent underline">{tr("تاریخچهٔ حرکت")}</Link>
+            <Link href={`/products/${draft.id}/history`} className="flex min-h-11 items-center gap-1 font-semibold text-blue-text underline">{tr("تاریخچهٔ حرکت")}</Link>
             <p className="text-sm text-muted">{tr("بارکد:")} <Digits v={sheetV.barcode} />  {tr("(ارقام لاتین روی برچسب)")}</p>
           </div>
         ) : null}

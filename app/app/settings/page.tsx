@@ -57,8 +57,8 @@ export default function SettingsPage() {
           {phase === "failed" ? <Notice tone="danger">{t("set.backupFailed")}</Notice> : null}
           {phase === "cancelled" ? <Notice tone="warn">{t("set.backupCancelled")}</Notice> : null}
           {overdue || (days >= 7 && phase !== "ok") ? <Notice tone="warn">{t("home.backupOverdue", { days: fmt.id(days) })}</Notice> : null}
-          <p className="flex items-center gap-2 font-bold"><Icon name={phase === "ok" || phase === "idle" ? "check" : "alert"} size={20} />{t("set.backupLast", { date: fmt.date(phase === "ok" ? TODAY : last) })}</p>
-          {phase === "ok" && sharedTo ? <p className="text-sm text-muted"><bdi dir="ltr">{backupFileName(TODAY)}</bdi> · {t("set.backupSentTo", { app: sharedTo })}</p> : null}
+          <p className="flex items-center gap-2 font-semibold"><Icon name={phase === "ok" || phase === "idle" ? "check" : "alert"} size={20} />{t("set.backupLast", { date: fmt.date(phase === "ok" ? TODAY : last) })}</p>
+          {phase === "ok" && sharedTo ? <p className="text-sm text-muted"><bdi dir="ltr">{backupFileName(TODAY)}</bdi><Sep />{t("set.backupSentTo", { app: sharedTo })}</p> : null}
           <div>
             <p className="mb-1 text-sm font-semibold">{t("set.interval")}</p>
             <div role="radiogroup" aria-label={t("set.interval")} className="flex gap-2">
@@ -77,6 +77,11 @@ export default function SettingsPage() {
         <p className="mt-2 text-sm text-muted">{t("set.langSample")}</p>
       </Section>
 
+      <Section title={tr("ظاهر برنامه")}>
+        <Segmented label={tr("ظاهر برنامه")} value={settings.theme} onChange={(v) => { setSettings({ theme: v }); saved(); }} options={[{ value: "system", label: tr("مطابق گوشی") }, { value: "light", label: tr("روشن") }, { value: "dark", label: tr("تاریک") }]} />
+        <p className="mt-2 text-sm text-muted">{tr("«مطابق گوشی» با حالت روشن یا تاریک گوشی عوض می‌شود.")}</p>
+      </Section>
+
       <Section title={t("set.currency")}>
         <Segmented label={t("set.currency")} value={currency} onChange={(c) => { setCurrency(c); saved(); }} options={[{ value: "toman", label: tr("تومان") }, { value: "rial", label: tr("ریال") }]} />
         <p className="mt-2 text-sm text-muted">{currency === "toman" ? <>{tr("۲۵۰٬۰۰۰ تومان ↔ ۲٬۵۰۰٬۰۰۰ ریال")}</> : <>{tr("۲٬۵۰۰٬۰۰۰ ریال ↔ ۲۵۰٬۰۰۰ تومان")}</>}</p>
@@ -91,7 +96,7 @@ export default function SettingsPage() {
         <Divided>
           <Row onClick={() => setPinFlow("verify")} icon="lock">{t("set.changePin")}</Row>
           <div className="space-y-3 px-4 py-3">
-            <p className="font-medium">{t("set.autoLockTitle")}</p>
+            <p className="font-normal">{t("set.autoLockTitle")}</p>
             <div role="radiogroup" aria-label={t("set.autoLockTitle")} className="flex flex-wrap gap-2">
               {LOCK_PRESETS.map((m) => (
                 <Chip key={m} selected={settings.lockMinutes === m} onClick={() => pickLock(m)}>{t("set.minutes", { n: fmt.id(m) })}</Chip>
@@ -114,7 +119,7 @@ export default function SettingsPage() {
 
       <Section title={t("set.printer")}>
         <Panel className="space-y-2 p-4">
-          <p className="flex items-center gap-2 font-bold"><Icon name="printer" className="text-muted" />{settings.printer ? tr("{printer}، متصل", { printer: settings.printer }) : tr("چاپگری جفت نشده است")}</p>
+          <p className="flex items-center gap-2 font-semibold"><Icon name="printer" className="text-muted" />{settings.printer ? tr("{printer}، متصل", { printer: settings.printer }) : tr("چاپگری جفت نشده است")}</p>
           <Button variant="secondary" onClick={() => setPairing(true)}>{t("set.pair")}</Button>
         </Panel>
       </Section>
@@ -134,7 +139,7 @@ export default function SettingsPage() {
       <Sheet open={pairing} onClose={() => setPairing(false)} title={t("set.pair")}>
         <ul className="space-y-1 pt-2">
           {PRINTERS.map((p) => (
-            <li key={p}><button type="button" onClick={() => { setSettings({ printer: p }); setPairing(false); toast(tr("{p} جفت شد", { p })); }} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-bold hover:bg-soft active:bg-line"><Icon name="printer" className="text-accent" /><bdi dir="ltr">{p}</bdi></button></li>
+            <li key={p}><button type="button" onClick={() => { setSettings({ printer: p }); setPairing(false); toast(tr("{p} جفت شد", { p })); }} className="flex min-h-12 w-full items-center gap-3 rounded-lg px-2 text-start font-semibold hover:bg-soft active:bg-line"><Icon name="printer" className="text-ink" /><bdi dir="ltr">{p}</bdi></button></li>
           ))}
         </ul>
         <p className="py-2 text-sm text-muted">{tr("جفت‌شدن بلوتوث در این نسخه شبیه‌سازی شده است.")}</p>

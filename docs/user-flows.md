@@ -223,62 +223,87 @@ flowchart TD
 ## F8 — Backup and restore
 Settled 2026-11-29: a backup is one **unencrypted file with no password**, which the owner sends wherever he wants through the phone's share sheet. No cloud service, no upload by the app, no automatic backup. Works offline.
 
-Reminder (no automatic backup):
-1. The owner picks the reminder interval, weekly or monthly, in S01 or S31 (FR-65).
-2. Home always shows "Last backup: <date>". When the last backup is older than the interval, a banner with **Create backup file** appears on Home (FR-67).
+Two backup kinds (change #1, 2026-11-29), both optional, both shared the same way:
+- **Full backup** (FR-66): data + photos. Large (hundreds of MB with photos).
+- **Quick backup** (FR-70): data only, no photo files, about 10 MB at expected volume.
+
+Reminder (no automatic or forced backup):
+1. The owner picks the reminder interval, weekly or monthly (**default monthly**), in S01 or S31 (FR-65).
+2. Home always shows "Last backup: <date> · <full | quick>". When the last backup of either kind is older than the interval, a banner with **Back up** appears on Home (FR-67). It never blocks any screen.
 
 Backup:
-1. Home banner or S31 → **Create backup file and send**.
-2. The app checks free space, then builds one `.zip` with all data and photos (not the PIN or other device-only items), showing progress with the size.
+1. S31 backup card → **Create full backup and send** or **Create quick backup and send** (the quick one shows its estimated size). From the Home banner, **Back up** opens a small sheet with the same two choices.
+2. The app checks free space, then builds one `.zip`: full = all data and photos; quick = all data, no photo files. Never the PIN or other device-only items. Progress shows the size.
 3. The share sheet opens with the file. The screen says the file is not encrypted.
 4. The owner picks an app (WhatsApp, Telegram, Drive, phone files, email…) and sends or saves it there.
-5. When an app was chosen: last backup = today, banner gone; the temporary file is deleted from app storage (FR-69). The app cannot know whether the destination really received it.
+5. When an app was chosen: last backup = today with its kind, banner gone; the temporary file is deleted from app storage (FR-69). The app cannot know whether the destination really received it.
 
-Restore (new phone, after reinstall, or to go back to an older state):
-1. On a fresh install, finish first-run setup (S01) with a PIN; then S31 → **Restore from file**. On a phone in use: S31 → **Restore from file**.
-2. The phone's file picker opens; the owner picks the backup file (for example from Downloads, or saved from a chat).
+Restore on a phone in use (S31):
+1. S31 → **Restore from file**.
+2. The phone's file picker opens; the owner picks a full or quick backup file (for example from Downloads, or saved from a chat).
 3. The app checks the file (format, version, integrity; SEC-09). No password is asked.
-4. The app shows the backup date and counts (products, orders, customers) and warns that current data will be replaced and that this cannot be undone.
+4. The app shows the backup date, **kind** (full / quick) and counts (products, orders, customers), and warns that current data will be replaced and that this cannot be undone. For a quick backup it adds: "photos are not in this file; photos already on this phone are kept".
 5. The owner confirms with **Replace and restore**. Data is restored all-or-nothing; the current privacy PIN stays; the app opens Home.
+6. Quick backup only (FR-72): photos already on the phone that belong to the restored products stay; photos the data refers to but the phone does not have show an "absent" placeholder with "add photo".
+
+Restore at first run (change #2, FR-71; new phone or reinstall):
+1. S01 step 1 → secondary action **بازیابی از نسخهٔ پشتیبان**.
+2. File picker → check (SEC-09) → preview (date, kind, counts) → **Replace and restore** (as steps 2–5 above; there is no current data to lose).
+3. Setup continues with only the steps still needed: **4-digit privacy PIN** (always; the PIN is never in a backup), with the restored auto-lock time preselected; then the **app-open lock** switch (always asked on a new phone, default on). Shop profile, language, currency and reminder interval come from the file.
+4. **ورود به برنامه** → Home with the restored data.
 
 Errors / offline paths:
-- E1 Not enough phone storage to build or unpack the file → "not enough free space", with the space needed; nothing changes, still overdue.
-- E2 Share sheet closed without choosing an app → "file not sent; backup not recorded"; last backup date unchanged, banner stays.
-- E3 Backup file damaged, not a backup of this app, or from a newer app version → refuse with the reason (newer: "update the app first"); current data untouched.
+- E1 Not enough phone storage to build or unpack the file → "not enough free space", with the space needed; nothing changes, still overdue. The message suggests the quick backup when a full one does not fit.
+- E2 Share sheet closed without choosing an app → "file not sent; backup not recorded"; last backup date and kind unchanged, banner stays.
+- E3 Backup file damaged, not a backup of this app, or from a newer app version → refuse with the reason (newer: "update the app first"); current data untouched. At first run: setup stays at step 1.
 - E4 Restore interrupted (app killed, battery dies) → current data untouched (restore is all-or-nothing); unfinished photo copying resumes at the next start.
 - E5 No internet → no effect on the app; the chosen app (WhatsApp, Telegram…) sends the file when the network returns, or the owner saves it to phone files.
-- E6 Restore cancelled at the confirmation step → nothing changes.
+- E6 Restore cancelled at the preview/confirmation step → nothing changes (at first run: back to step 1).
+- E7 Quick backup restored on a new phone → every product photo shows the "absent" placeholder; not an error. The owner can re-add photos or later restore a full backup.
+- E8 First-run restore succeeded but the app was closed before the PIN was set → next start opens S01 at the PIN step with the restored data; Home is not reachable until the PIN is set.
 
 ```mermaid
 flowchart TD
-  T[Interval passed since last backup] --> T1[Home banner: Create backup file]
-  T1 --> A
-  A[Create backup file and send] --> B{Enough free space?}
+  T[Interval passed since last backup, either kind] --> T1[Home banner: Back up]
+  T1 --> K[Sheet: full or quick]
+  S31[S31 backup card] --> K
+  K -- full --> A[Full: data + photos]
+  K -- quick --> A2[Quick: data only, ~10 MB]
+  A --> B{Enough free space?}
+  A2 --> B
   B -- no --> B1[Show space needed, stays overdue]
-  B -- yes --> C[Build unencrypted .zip: data + photos, no PIN]
+  B -- yes --> C[Build unencrypted .zip, no PIN]
   C --> D[Share sheet, note: file is not encrypted]
   D --> E{App chosen?}
   E -- no --> E1[File not sent, last backup unchanged]
   E -- yes --> F[Owner sends/saves in WhatsApp, Telegram, Drive, Files]
-  F --> G[Last backup = today, temp file deleted]
-  R[S31: Restore from file] --> R1[Phone file picker] --> R2{Valid backup of this app, not newer?}
+  F --> G[Last backup = today + kind, temp file deleted]
+
+  R[S31: Restore from file] --> R1
+  S01[S01 step 1: بازیابی از نسخهٔ پشتیبان] --> R1
+  R1[Phone file picker] --> R2{Valid backup of this app, not newer?}
   R2 -- no --> R3[Show reason, data untouched]
-  R2 -- yes --> R4[Show date + counts, warn: replaces all data]
+  R2 -- yes --> R4[Preview: date, kind, counts; warn: replaces all data]
   R4 --> R5{Confirm?}
   R5 -- no --> R6[Nothing changes]
-  R5 -- yes --> R7[Restore all-or-nothing, PIN kept] --> R8[Home]
+  R5 -- yes --> R7[Restore all-or-nothing]
+  R7 --> Q{Quick backup?}
+  Q -- yes --> Q1[Keep photos on phone, mark missing as absent] --> W
+  Q -- no --> W{From first-run setup?}
+  W -- no --> R8[Home, PIN kept]
+  W -- yes --> P[Set 4-digit PIN] --> P2[App-open lock on/off] --> R8
 ```
 
 ---
 
 ## F9 — App-open lock and privacy mode toggle
 App-open lock (SEC-10, on by default, can be turned off in S31):
-1. At cold start, and when the app returns from the background after the auto-lock time, the phone's own prompt (fingerprint or screen lock) appears before any data is shown.
+1. At cold start, and when the app returns from the background after the auto-lock time, the phone's own prompt (enrolled fingerprint/face, or the phone's screen lock) appears before any data is shown. Any fingerprint enrolled on the phone opens the app (owner informed).
 2. Success → the app opens with privacy on. Cancel → the app stays locked and shows no data, with a button to try again.
 
 Privacy mode:
 1. Privacy mode is **on** when the app starts (A15 as amended). Cost, purchase prices, profit and stock value show as "••••".
-2. To see them, owner taps the eye icon in the header → PIN prompt (S32) → correct PIN → privacy off.
+2. To see them, owner taps the eye icon in the header → PIN prompt (S32, 4 digits) → correct PIN → privacy off.
 3. To hide again: one tap on the eye icon (no PIN).
 4. Privacy turns on by itself after the app has been in the background for the auto-lock time the owner chose in S01/S31 (1, 5, 15, 30, 60 or any 1–1,440 minutes; default 5), or when the phone locks. With "only on app restart", it turns on only at the next cold start (FR-63).
 5. While privacy is on, screens S23/S24 ask for the PIN, and every export and PDF omits cost and profit.
@@ -312,3 +337,7 @@ Aligned with the settled decisions in `PROJECT_STATE.md`.
 - Intro: no network needed for any flow, backup included.
 - F8 rewritten: unencrypted file via the share sheet, no password, no cloud, reminder only; restore from a picked file via S31; new error paths E1–E6; new Mermaid.
 - F9: app-open lock added (SEC-10); configurable auto-lock time replaces the fixed 5 minutes; forgotten-PIN reset settled (E2); no-screen-lock path (E3); Mermaid updated.
+
+## Revision 2026-11-29 (changes #1, #2)
+- F8: two backup kinds (full FR-66, quick FR-70), both optional; reminder default monthly, either kind clears it, never blocks; Home banner opens a full/quick sheet; last backup shown with kind; restore accepts either kind, preview shows kind; quick-restore photo handling (FR-72); new "Restore at first run" path from S01 step 1 (FR-71) with PIN and app-lock steps after restore; new error paths E7, E8; E1/E2/E3/E6 extended; Mermaid redrawn.
+- F9: phone's enrolled biometrics or screen lock, any enrolled fingerprint opens the app (SEC-10); PIN is 4 digits.

@@ -39,8 +39,9 @@ No accounts, no logins, no roles. Privacy mode is a display state protected by a
 | Excel export; Excel import of an existing product list | | |
 | Arabic / Persian UI, switchable; Toman (Rial option); Solar Hijri calendar | | |
 | Privacy mode (PIN) hiding cost and profit everywhere | | |
-| Data on the phone, fully usable offline; backup = one unencrypted file the owner sends anywhere through the share sheet, weekly or monthly reminder; restore from a picked file | | |
-| App-open lock with the phone's fingerprint / screen lock | | |
+| Data on the phone, fully usable offline; backup = one unencrypted file the owner sends anywhere through the share sheet: **full** (data + photos) or optional **quick** (data only, ~10 MB); monthly reminder by default (weekly option), never forced; restore either kind from a picked file, in Settings or at first-run setup | | |
+| App-open lock with the phone's enrolled fingerprint / screen lock, on/off in Settings, on by default (any fingerprint enrolled on the phone opens it) | | |
+| Privacy PIN of exactly 4 digits | | |
 
 "Share via WhatsApp" means the Android share sheet with the PDF attached; the owner taps send. The app sends no messages by itself.
 
@@ -49,7 +50,7 @@ No accounts, no logins, no roles. Privacy mode is a display state protected by a
 - A typical order (existing customer, 3 items) is entered in ≤ 60 s.
 - The close-the-day report is produced in ≤ 2 minutes with no calculation outside the app.
 - Stock counted by hand for 20 random variants matches the app in ≥ 19 of 20 (≥ 95%) after month 3.
-- A backup file is shared at least once per chosen interval + 3 days (date of the last shared file on Home).
+- A backup file (full or quick) is shared at least once per chosen interval + 3 days (date and kind of the last shared file on Home).
 
 ## Assumptions (accepted defaults)
 From the user (accepted defaults):
@@ -85,6 +86,10 @@ Added by the analyst **[analyst]**, to confirm in the concept. Status at the des
 - A20. **Volume:** up to 50 orders/sales per day; the app must stay fast with 100,000 orders (several years).
 - A21. **Reference phone:** Android 10 or newer, 4 GB RAM, about 2023 mid-range.
 - A22. **No analytics or tracking** sends shop or customer data to third parties.
+- A23. **A quick backup clears the reminder** (added with change #1, 2026-11-29). The reminder counts a backup of either kind; Settings also shows the date of the last full backup, so the owner sees when photos were last saved. Not forced, no second reminder for full backups — confirm.
+- A24. **App-open lock is asked again on a new phone** (added with change #2, 2026-11-29). After a restore at first-run setup the app-open lock switch is shown (default on) instead of copying the old phone's value, because the lock depends on the new phone's own fingerprints and screen lock — confirm.
+
+Owner's decisions 2026-11-29 (settled, `PROJECT_STATE.md`): privacy PIN exactly 4 digits; backup reminder default monthly, never forced; app-open lock uses the phone's own biometrics / screen lock, on/off in Settings, default on, and any fingerprint enrolled on the phone opens the app (owner informed); `/change` #1 optional quick backup (data only); `/change` #2 restore from backup at first-run setup.
 
 ## Open decisions
 - ~~Backup destination reachable from Iran (with VPN) and from abroad~~ — resolved 2026-11-29: no backup service; the owner shares the file himself.
@@ -101,3 +106,8 @@ Aligned with the settled decisions in `PROJECT_STATE.md`.
 - Accepted defaults: round-6 "cloud for backups" marked superseded.
 - A15 and A16 marked superseded with the 2026-11-29 decisions; status line for A1–A22 added.
 - Open decisions: resolved items struck through.
+
+## Revision 2026-11-29 (changes #1, #2)
+- Scope: backup row (full + optional quick backup, monthly default, never forced, restore of either kind also at first-run setup); app-open lock row (phone biometrics, on/off, default on, any enrolled fingerprint); new row "PIN exactly 4 digits".
+- Success measures: backup measure counts either kind.
+- Assumptions: A23 (quick backup clears the reminder) and A24 (app-open lock asked again on a new phone) added; owner's decisions of 2026-11-29 listed.

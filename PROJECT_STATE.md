@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 4 — Contracts and visual direction (architecture approved 2026-11-29). Changes #1 and #2 being documented.
+Phase 5 — Build (contracts frozen 2026-11-29: requirements FR 72 / NFR 18 / HW 3 / SEC 10, architecture + ADR-001…010 amended for changes #1 #2, docs/visual-direction.md final).
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -101,6 +101,9 @@ Phase 4 — Contracts and visual direction (architecture approved 2026-11-29). C
 | 2026-11-29 | Backup reminder default **monthly**; backups are never forced, only reminded | Owner | FR-65 |
 | 2026-11-29 | `/change` #1: add a data-only quick backup (no photos) next to the full backup; optional, no forced schedule | Owner request | approved in the same message |
 | 2026-11-29 | `/change` #2: "restore from backup" button on the first screen of first-run setup (S01) | Owner request | approved in the same message |
+| 2026-11-29 | Quick backup also clears the monthly reminder; Settings shows the last full backup date (A23) | Architect + analyst default; owner informed | ADR-004 |
+| 2026-11-29 | App-open lock setting is device-only (`DEVICE_LOCAL.app_lock_enabled`), asked again on a new phone (A24) | Architect decision; owner informed | ADR-008 |
+| 2026-11-29 | No permanent screenshot block: Android 13+ hides only the app-switcher thumbnail; Android 10–12 sets FLAG_SECURE only while privacy is off | Owner shares screenshots | ADR-008 |
 | 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
 
 ## Protected contracts
@@ -124,8 +127,9 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 ## Change and bug log
 | # | Date | Type | Summary | PR | Fix rounds |
 |---|---|---|---|---|---|
-| 1 | 2026-11-29 | change | Data-only quick backup (optional) | — | — |
-| 2 | 2026-11-29 | change | Restore button on first-run setup | — | — |
+| 1 | 2026-11-29 | change | Data-only quick backup (optional) — documented (FR-70, FR-72, ADR-004) | PR #3 | — |
+| 2 | 2026-11-29 | change | Restore button on first-run setup — documented (FR-71, ADR-004) | PR #3 | — |
+| 3 | 2026-11-29 | bug (open) | `font-bold`/`font-medium` generate no CSS (globals.css resets `--font-weight-*`); 9 uses in ui.tsx/ListBar.tsx render at 400. Fix in Phase 5 via /bug with a CSS-class check | — | — |
 
 ## Last session
 2026-11-29 — Discovery (6 rounds), documents, screen specs, prototype, concept. Next: user feedback on the concept and the APK, revise, then design freeze.

@@ -29,7 +29,7 @@ Settled: printer **Xprinter XP-365B, USB + Bluetooth version**; bench test on ar
 - Connect with `createRfcommSocketToServiceRecord(00001101-0000-1000-8000-00805F9B34FB)` to the stored bonded MAC, no discovery (HW-02). Pairing itself happens in Android Bluetooth settings, opened from S31.
 - Connection per print run; disconnect at the end (screen-off disconnect pitfall).
 - Jobs: identical copies → one bitmap, `PRINT 1,5` jobs; different labels → one job per label. Progress and resume count completed jobs (FR-52).
-- Kotlin source in `app/android/app/src/main/java/<appId path>/plugins/`; registered in `MainActivity`. (Note: `hardware/label-printer.md` §5.2 says "Kotlin plugin in `app/lib/native/`"; Kotlin cannot live there — only the TS wrapper does.)
+- Kotlin source in `app/android/app/src/main/java/<appId path>/plugins/`; registered in `MainActivity`. Only the TypeScript wrapper lives in `app/lib/native/` (rule for every in-house plugin: `LabelPrinterPlugin`, `PdfRenderPlugin`, `BackupArchivePlugin`; `hardware/label-printer.md` §5.2 corrected 2026-11-29).
 
 **Permissions** ([Android Bluetooth permissions](https://developer.android.com/develop/connectivity/bluetooth/bt-permissions))
 - Android 12+: `BLUETOOTH_CONNECT` (runtime, "Nearby devices" prompt) — enough for bonded devices. No `BLUETOOTH_SCAN` (we do not discover).

@@ -62,7 +62,8 @@ erDiagram
     id id PK
     id product_id FK
     string colour "null = main photo"
-    blob image "<=1200px, <=300KB"
+    blob image "<=1200px, <=300KB; not in a quick backup"
+    bool absent "derived: record exists but image not on this phone (FR-72)"
   }
   VARIANT {
     id id PK
@@ -227,9 +228,10 @@ erDiagram
     string digits "local | latin"
     int low_stock_default "2"
     int privacy_rehide_minutes "default 5; 1..1440; null = only on app restart"
-    bool app_lock "default true; phone fingerprint/screen lock at open"
-    string backup_interval "weekly | monthly; reminder only, default weekly"
-    timestamp last_backup_at "when a backup file was last handed to an app"
+    string backup_interval "weekly | monthly; reminder only, default monthly"
+    timestamp last_backup_at "when a backup file of either kind was last handed to an app"
+    string last_backup_kind "full | data_only"
+    timestamp last_full_backup_at "nullable; last full backup handed to an app"
     int next_order_number
   }
   DEVICE_LOCAL {
@@ -238,10 +240,13 @@ erDiagram
     int pin_failures
     timestamp pin_locked_until
     string printer_id "bonded printer address; per phone"
+bool setup_complete "false until the PIN is set on this phone; never restored from a file (FR-71)"
+    bool app_lock_enabled "default true; phone's enrolled biometrics/screen lock at open; device-only so it is asked again on a new phone (FR-71, ADR-008)"
   }
   BACKUP_LOG {
     id id PK
     timestamp at
+    string kind "full | data_only"
     string result "shared | failed"
     string error "e.g. not enough free space"
     string file_name
@@ -266,9 +271,10 @@ erDiagram
 | Customer balance | Σ order totals (not cancelled) − Σ returns − Σ net payments; plus `credit_balance` held |
 | Day close | One per Tehran date; immutable after `closed_at`; totals snapshot stored |
 | Privacy | `avg_cost`, `unit_cost`, purchase amounts and every profit value are hidden in UI, reports, PDF and exports while privacy mode is on |
-| Backup content | Every entity except `DEVICE_LOCAL`; no encryption, no password. `last_backup_at` and a `BACKUP_LOG` row (`shared`) are written only when the share sheet hands the file to an app; closing the sheet without choosing an app writes nothing; building the file fails (e.g. storage full) → `failed` row with the error |
-| Backup overdue | `now − last_backup_at > 7 days` (weekly) or `> 30 days` (monthly) |
-| Restore | Replaces every entity except `DEVICE_LOCAL`, so the current PIN, lockout state and paired printer stay |
+| Backup content | **Full** (`kind = full`): every entity except `DEVICE_LOCAL`, with photo images. **Quick** (`kind = data_only`): every entity except `DEVICE_LOCAL`, with `PRODUCT_PHOTO` records but no images. No encryption, no password for either. `last_backup_at`, `last_backup_kind` (and `last_full_backup_at` for a full one) and a `BACKUP_LOG` row (`shared`, with `kind`) are written only when the share sheet hands the file to an app; closing the sheet without choosing an app writes nothing; building the file fails (e.g. storage full) → `failed` row with the kind and the error |
+| Backup overdue | `now − last_backup_at > 7 days` (weekly) or `> 30 days` (monthly, default); a backup of either kind resets it (A23). Reminder only, never blocking |
+| Restore | Replaces every entity except `DEVICE_LOCAL`, so the current PIN, lockout state and paired printer stay. A full backup also replaces photo images. A quick backup keeps images already on the phone that match restored `PRODUCT_PHOTO` records; records without an image on the phone are `absent` (FR-72). Matching key and clean-up: ADR-004 |
+| First-run restore | Restore runs before any PIN exists; `DEVICE_LOCAL.setup_complete` stays false until the PIN is set, so an interrupted setup resumes at the PIN step (FR-71). `DEVICE_LOCAL.app_lock_enabled` is device-only, so it is asked again on a new phone |
 
 ## Searchable fields
 Product name, variant barcode, customer name, customer phone (any part, digits normalised so Persian/Arabic/Latin digits all match), order number.
@@ -292,3 +298,12 @@ Aligned with the settled decisions in `PROJECT_STATE.md` and the backup contract
 - New `DEVICE_LOCAL` (not in backups): PIN hash, salt, lockout state, paired printer.
 - `BACKUP_LOG`: `target` (cloud | file) removed; `result` = shared | failed; `file_name`, `photo_count` added.
 - Key rules: backup content, overdue and restore rules added. Retention: "cloud keeps the last 6 backups" removed.
+
+## Revision 2026-11-29 (changes #1, #2)
+- `BACKUP_LOG`: `kind` (full | data_only) added.
+- `SETTINGS`: `backup_interval` default monthly; `last_backup_kind`, `last_full_backup_at` added; `app_lock` note (asked again after first-run restore).
+- `DEVICE_LOCAL`: `setup_complete` added (device-only, so a restored file can never mark setup done before a PIN exists).
+- `PRODUCT_PHOTO`: images excluded from quick backups; derived `absent` state.
+- Key rules: backup content per kind, overdue (either kind), restore of a quick backup, first-run restore.
+- PIN length (4 digits, SEC-01) is a validation rule only; no field change.
+- Orchestrator reconciliation 2026-11-29: `app_lock` moved from SETTINGS to `DEVICE_LOCAL.app_lock_enabled` (ADR-008); the auto-lock setting keeps the name `privacy_rehide_minutes` in ADRs too.

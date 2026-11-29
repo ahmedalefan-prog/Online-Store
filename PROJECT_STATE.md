@@ -105,6 +105,10 @@ Phase 5 — Build (contracts frozen 2026-11-29: requirements FR 72 / NFR 18 / HW
 | 2026-11-29 | App-open lock setting is device-only (`DEVICE_LOCAL.app_lock_enabled`), asked again on a new phone (A24) | Architect decision; owner informed | ADR-008 |
 | 2026-11-29 | No permanent screenshot block: Android 13+ hides only the app-switcher thumbnail; Android 10–12 sets FLAG_SECURE only while privacy is off | Owner shares screenshots | ADR-008 |
 | 2026-11-29 | Default UI language Persian; invoice always Persian with Persian digits; Latin digits under barcodes | Owner accepted | A6, A7 |
+| 2026-11-29 | Data layer (Phase 5) technical choices: UTC ISO text timestamps (amends ADR-003 epoch ms; manifest `created_at` stays epoch ms); migrations as `.sql` + generated index with `schema_version` checksums (not `user_version`); money INTEGER only; phones stored E.164; barcodes EAN-13 prefix 20; extra tables `draft`, `app_log`, `customer_reminder`; partial index for the Open orders tab | backend-developer, accepted by orchestrator | ADR-003/004 amendment pending |
+| 2026-11-29 | Business-rule defaults pending owner confirmation: (a) a damaged return reverses the sale but keeps the cost (counts as a loss); (b) cancelling an order that has a payment requires choosing refund or store credit; (c) payments cannot be backdated; voids book on the day they happen, closed days never change | backend-developer default | FR-36, FR-40 |
+| 2026-11-29 | With privacy on, making/sharing a backup requires the PIN (SEC-F03) | Owner | SEC-03 |
+| 2026-11-29 | Low-stock list includes sold-out variants, marked «نفد» (FR-08 wording stands; review MINOR-11) | Owner | FR-08 |
 
 ## Protected contracts
 Changing these needs an ADR and the user's approval, never as part of a bug fix:
@@ -114,6 +118,8 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
+- Phase 5 (branch `phase5/build`, draft PR #4): native layer committed (b9de17e); data layer committed (c284acc): lib/domain + lib/db, 115 tests green incl. NFR-12 invariants and 100k-order perf smoke; CI now runs `npm test`. Screens wired to the repositories (79db362): DataProvider, query-param detail routes, backup/restore UI (changes #1/#2), bug #3 fixed with check-fonts in lint; 119 tests green; CI green; debug APK sent to owner. Data-layer gaps reported by frontend (aggregates for debts/supplier totals/expenses, per-customer payments, supplier paging, backup progress/size, invoice logo) → address in Phase 7 if reviewers rate them MAJOR. Phase 6 run: security (2 BLOCKER, 5 MAJOR), code review (2 BLOCKER, 8 MAJOR), UI review (0 BLOCKER, 7 MAJOR) reports in reports/. test-engineer was stopped early (weekly usage limit) — rerun it. Untracked app/tests/e2e/* from it: needs @playwright/test in devDependencies or tsconfig exclude before committing.
+- NEXT (Phase 7, fix loop 1): send to owners in one batch — frontend: SEC-F01/B2 setup re-run, SEC-F02/B1 demo panel out of native, SEC-F03 PIN before backup, SEC-F04 PIN before restore + restorable snapshot, M4 drafts, M5 privacy on keyguard, M8 + U-01…U-07 (state routes, shop name, masked PIN, invoice dark mode, Debts list pattern, chart gaps, return unit refund); backend: B2 completeSetup, M3 installments after return/edit, M6/M7 per-customer and overdue queries, SEC-F06 photo checks before commit, low stock incl. sold-out; mobile: M1 savepoint ROLLBACK TO on sqlcipher, M2/SEC-F05 native streaming backup, M5 keyguard, SEC-F07 release signing (owner adds keystore to GitHub secrets). Then rerun test-engineer + affected reviews. Add the skill lessons from the three reports to the template.
 - Phase 3 architecture written (docs/architecture.md, ADR-001…010), PR #2; product docs aligned with settled backup/security decisions (SEC-10 added). Architect follow-ups after approval: ADR-008 (auto-lock has no 0, "only on restart", FLAG_SECURE), §10 coverage table (SEC-10, FR-65/69), backup file name per ADR-004.
 - Phase 5 notes from architecture: detail routes → query params; average cost per variant in whole Toman (prototype bug); per-screen queries instead of loading all tables.
 - v5 (2026-11-29): owner said orders were chaotic and the search/filter-chip bar on every page should be collapsible → list pattern (collapsed search, one filter sheet, segmented Orders tabs باز/تحویل‌شده/لغوشده, two-line rows, pills only when outstanding). Open question: a delivered-but-unpaid order appears in both باز and تحویل‌شده.
@@ -122,14 +128,15 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
--
+- Three business-rule defaults (damaged return cost, cancel with payment, no backdated payments): no reply yet, proceeding with the defaults.
+- Printer purchase (XP-365B USB+Bluetooth) before printer code.
 
 ## Change and bug log
 | # | Date | Type | Summary | PR | Fix rounds |
 |---|---|---|---|---|---|
 | 1 | 2026-11-29 | change | Data-only quick backup (optional) — documented (FR-70, FR-72, ADR-004) | PR #3 | — |
 | 2 | 2026-11-29 | change | Restore button on first-run setup — documented (FR-71, ADR-004) | PR #3 | — |
-| 3 | 2026-11-29 | bug (open) | `font-bold`/`font-medium` generate no CSS (globals.css resets `--font-weight-*`); 9 uses in ui.tsx/ListBar.tsx render at 400. Fix in Phase 5 via /bug with a CSS-class check | — | — |
+| 3 | 2026-11-29 | bug (fixed 79db362) | `font-bold`/`font-medium` generate no CSS (globals.css resets `--font-weight-*`); 9 uses in ui.tsx/ListBar.tsx render at 400. Fix in Phase 5 via /bug with a CSS-class check | — | — |
 
 ## Last session
-2026-11-29 — Discovery (6 rounds), documents, screen specs, prototype, concept. Next: user feedback on the concept and the APK, revise, then design freeze.
+2026-11-29 (late) — Phase 5 built (native, data layer, screens wired, CI green, debug APK sent; owner told not to enter real data yet). Phase 6 reviews done except tests. Paused by owner at 95% weekly usage. Resume at Phase 7 fix loop 1 (see In progress).

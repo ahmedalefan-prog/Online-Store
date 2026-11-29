@@ -6,6 +6,9 @@ const config: CapacitorConfig = {
   webDir: "out",
   android: { allowMixedContent: false },
   plugins: {
+    CapacitorSQLite: {
+      androidIsEncryption: false, // ADR-008: data at rest is not encrypted by the app
+    },
     SystemBars: {
       insetsHandling: "css", // injects --safe-area-inset-* (works on old Android WebViews too)
       initialViewportFitValueHint: "cover",

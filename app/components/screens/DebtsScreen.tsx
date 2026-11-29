@@ -2,51 +2,61 @@
 import Link from "next/link";
 import { useState } from "react";
 import { DueTag } from "@/components/DueBits";
-import { PaymentSheet } from "@/components/PaymentSheet";
 import { ReminderSheet, type ReminderRow } from "@/components/ReminderSheet";
 import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
 import { Screen } from "@/components/Shell";
-import { BigFigure, BigMoney, StripCard, Button, Empty, Money, Notice, Section, Sep } from "@/components/ui";
-import { dueRows, type DueRow } from "@/lib/data/orders";
+import { BigFigure, BigMoney, StripCard, Button, Empty, Money, Section, Sep } from "@/components/ui";
+import { PayForOrder } from "@/components/PaymentSheet";
+import { QueryView } from "@/components/States";
 import { normText } from "@/lib/data/search";
-import { useData } from "@/lib/data/store";
+import { useQuery } from "@/lib/data/provider";
+import type { DueInstallment as DueRow } from "@/lib/db/repositories/orders";
+import { addDaysIso, tehranDate } from "@/lib/domain/dates";
 import { useQ, useSession } from "@/lib/session";
 
 export function DebtsScreen() {
+  const res = useQuery(async (r) => {
+    // Unpaid installments due within 7 days (overdue ones included), with the customers' phones for the reminder button.
+    const rows = await r.orders.dueInstallments({ until: addDaysIso(tehranDate(new Date()), 7) });
+    const ids = [...new Set(rows.map((x) => x.customerId).filter((x): x is string => !!x))];
+    const cs = await Promise.all(ids.map((id) => r.parties.getCustomer(id)));
+    return { rows, customers: new Map(cs.filter((c) => c !== null).map((c) => [c!.id, c!])) };
+  });
+  return <QueryView q={res} rows={4} skeleton={<Screen header={<ListHeader title="" backHref="/more" />}><div className="px-4 pt-3"><div className="h-56 animate-pulse rounded-xl bg-soft" role="status" aria-busy="true" /></div></Screen>}>{(d) => <Debts rows={d.rows} customers={d.customers} />}</QueryView>;
+}
+
+type Cust = NonNullable<Awaited<ReturnType<import("@/lib/data/provider").Repo["parties"]["getCustomer"]>>>;
+function Debts({ rows, customers }: { rows: DueRow[]; customers: Map<string, Cust> }) {
   const { tr, fmt, toast } = useSession();
   const q = useQ();
-  const state = q.get("state");
-  const data = useData();
-  const rows = state === "empty" ? [] : dueRows(data.orders).filter((r) => r.days <= 7);
   const [searchOpen, setSearchOpen] = useState(q.get("search") === "open");
   const [text, setText] = useState(q.get("find") ?? "");
   const [sheet, setSheet] = useState(q.get("sheet") === "filter");
   const [when, setWhen] = useState<"today" | "overdue" | "soon" | null>(["today", "overdue", "soon"].includes(q.get("when") ?? "") ? (q.get("when") as "today" | "overdue" | "soon") : null);
   const needle = normText(text);
-  const shown = rows.filter((r) => !needle || normText(data.customers.find((c) => c.id === r.customerId)?.name ?? "").includes(needle));
+  const shown = rows.filter((r) => !needle || normText(r.customerName ?? "").includes(needle));
   const today = shown.filter((r) => r.days === 0 && (!when || when === "today"));
   const overdue = shown.filter((r) => r.days < 0 && (!when || when === "overdue"));
   const soon = shown.filter((r) => r.days > 0 && (!when || when === "soon"));
   const owing = rows.filter((r) => r.days <= 0);
   const sum = owing.reduce((s, r) => s + r.amount - r.paid, 0);
-  const [pay, setPay] = useState<DueRow | null>(() => (q.get("sheet") === "payment" && rows[0] ? rows[0] : null));
+  const [pay, setPay] = useState<DueRow | null>(null);
   const [remind, setRemind] = useState<DueRow | null>(null);
-  const payOrder = pay ? data.orders.find((o) => o.number === pay.orderNumber) : undefined;
-  const remindCustomer = remind ? data.customers.find((c) => c.id === remind.customerId) : undefined;
+  const remindCustomer = remind?.customerId ? customers.get(remind.customerId) : undefined;
 
   const group = (title: string, list: DueRow[]) =>
     list.length === 0 ? null : (
       <Section title={`${title} (${fmt.id(list.length)})`}>
         <ul className="space-y-2">
           {list.map((r) => {
-            const c = data.customers.find((x) => x.id === r.customerId);
-            const noPhone = !c?.phone || (state === "no-phone" && r === rows[0]);
+            const c = r.customerId ? customers.get(r.customerId) : undefined;
+            const noPhone = !c?.phone;
             return (
-              <li key={`${r.orderNumber}-${r.n}`} className="card p-3">
+              <li key={r.id} className="card p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <Link href={`/customers/${r.customerId}`} className="inline-flex min-h-11 items-center font-semibold text-blue-text underline">{c?.name}</Link>
-                    <p className="text-sm text-muted">{tr("سفارش")} <bdi>{fmt.id(r.orderNumber)}</bdi><Sep />{tr("قسط")} <bdi>{fmt.id(r.n)}</bdi>  {tr("از")} <bdi>{fmt.id(r.of)}</bdi><Sep /><bdi>{fmt.date(r.due)}</bdi></p>
+                    {r.customerId ? <Link href={`/customers/view/?id=${r.customerId}`} className="inline-flex min-h-11 items-center font-semibold text-blue-text underline">{r.customerName}</Link> : <span className="inline-flex min-h-11 items-center font-semibold">{tr("بدون مشتری")}</span>}
+                    <p className="text-sm text-muted">{tr("سفارش")} <bdi>{fmt.id(r.orderNumber)}</bdi><Sep />{tr("قسط")} <bdi>{fmt.id(r.n)}</bdi>  {tr("از")} <bdi>{fmt.id(r.of)}</bdi><Sep /><bdi>{fmt.dateI(r.due)}</bdi></p>
                   </div>
                   <div className="text-end"><p className="font-semibold"><Money v={r.amount - r.paid} /></p><DueTag days={r.days} /></div>
                 </div>
@@ -66,7 +76,7 @@ export function DebtsScreen() {
   const filterGroups: FilterGroup[] = [{ id: "when", label: tr("سررسید"), value: when, onChange: (v) => setWhen(v as typeof when), options: (["today", "overdue", "soon"] as const).map((k) => ({ value: k, label: whenLabel[k] })) }];
   const noMatch = today.length + overdue.length + soon.length === 0;
 
-  const reminderRow = (r: DueRow): ReminderRow => ({ orderNumber: r.orderNumber, n: r.n, amount: r.amount - r.paid, due: r.due, overdue: r.days < 0 });
+  const reminderRow = (r: DueRow): ReminderRow => ({ orderNumber: r.orderNumber, n: r.n, amount: r.amount - r.paid, due: r.due, overdue: r.days < 0, installmentId: r.id });
 
   return (
     <Screen header={<ListHeader title={tr("بدهی‌های سررسید")} backHref="/more" search={{ open: searchOpen, setOpen: setSearchOpen, text, setText, placeholder: tr("نام مشتری") }} filter={{ count: when ? 1 : 0, onOpen: () => setSheet(true) }} />}>
@@ -88,9 +98,8 @@ export function DebtsScreen() {
         </>
       )}
       <FilterSheet open={sheet} onClose={() => setSheet(false)} groups={filterGroups} resultCount={today.length + overdue.length + soon.length} activeCount={when ? 1 : 0} onClear={() => setWhen(null)} />
-      {pay && payOrder ? <PaymentSheet order={payOrder} initialAmount={pay.amount - pay.paid} uiState={q.get("sheet") === "payment" ? state : null} onClose={() => setPay(null)} onPaid={() => toast(tr("پرداخت ثبت شد؛ قسط از فهرست خارج شد"))} /> : null}
+      {pay ? <PayForOrder number={pay.orderNumber} amount={pay.amount - pay.paid} onClose={() => setPay(null)} onPaid={() => toast(tr("پرداخت ثبت شد؛ قسط از فهرست خارج شد"))} /> : null}
       {remind && remindCustomer ? <ReminderSheet customer={remindCustomer} row={reminderRow(remind)} onClose={() => setRemind(null)} /> : null}
-      {state === "after-payment" ? <div className="px-4"><Notice icon="check">{tr("پرداخت ثبت شد؛ قسط از فهرست خارج شد.")}</Notice></div> : null}
     </Screen>
   );
 }

@@ -1,45 +1,55 @@
 "use client";
 import { useState } from "react";
 import { isNative } from "@/lib/native/platform";
-import { elementsToPng, shareFiles } from "@/lib/native/share";
+import { sharePdf } from "@/lib/native/pdf";
 import { Icon } from "@/components/Icon";
 import { Sheet } from "@/components/Sheet";
 import { DetailHeader, Screen } from "@/components/Shell";
+import { QueryView } from "@/components/States";
 import { Button, Empty } from "@/components/ui";
-import { orderTotals } from "@/lib/data/orders";
-import { findVariant } from "@/lib/data/products";
-import { useData } from "@/lib/data/store";
-import { useQ, useSession } from "@/lib/session";
-import { PRODUCTS } from "@/lib/fixtures/products";
-import type { OrderLine } from "@/lib/types";
+import { useQuery } from "@/lib/data/provider";
+import type { OrderLineView, OrderView } from "@/lib/db/repositories/orders";
+import { useSession } from "@/lib/session";
 
 const PAGE_ROWS = 12;
 
-export function InvoiceScreen({ number }: { number: number }) {
-  const { invFmt: f, toast, settings, fmt, tr } = useSession();
-  const q = useQ();
-  const state = q.get("state");
-  const data = useData();
-  const [share, setShare] = useState(state === "share-open");
-  const [sharing, setSharing] = useState(false);
-  const order = data.orders.find((o) => o.number === number);
-  if (!order) return <Screen header={<DetailHeader title={tr("فاکتور")} backHref="/orders" />}><Empty text={tr("این سفارش پیدا نشد")} action={<Button href="/orders">{tr("بازگشت به سفارش‌ها")}</Button>} /></Screen>;
+/** Self-contained HTML of the invoice pages for the native PDF printer (A5, styles copied from the page so the PDF matches the preview). */
+function printHtml(els: HTMLElement[]): string {
+  let css = "";
+  for (const sheet of Array.from(document.styleSheets)) {
+    try { for (const rule of Array.from(sheet.cssRules)) css += rule.cssText; } catch { /* cross-origin sheet */ }
+  }
+  return `<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><style>@page { size: A5 portrait; margin: 10mm }${css}</style></head><body style="padding-top:0">${els.map((e) => e.outerHTML).join("")}</body></html>`;
+}
 
-  const tot = orderTotals(order);
-  const customer = data.customers.find((c) => c.id === order.customerId);
+export function InvoiceScreen({ number }: { number: number }) {
+  const { tr } = useSession();
+  const q = useQuery(async (r) => {
+    const order = await r.orders.getOrder(number);
+    const customer = order?.customerId ? await r.parties.getCustomer(order.customerId) : null;
+    return { order, customerName: customer?.name ?? null };
+  }, [number]);
+  return (
+    <QueryView q={q} rows={4}>
+      {({ order, customerName }) => order ? <Invoice order={order} customerName={customerName} /> : (
+        <Screen header={<DetailHeader title={tr("فاکتور")} backHref="/orders" />}><Empty text={tr("این سفارش پیدا نشد")} action={<Button href="/orders">{tr("بازگشت به سفارش‌ها")}</Button>} /></Screen>
+      )}
+    </QueryView>
+  );
+}
+
+function Invoice({ order, customerName }: { order: OrderView; customerName: string | null }) {
+  const { invFmt: f, toast, settings, fmt, tr } = useSession();
+  const [share, setShare] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const tot = order.totals;
   const factor = f.cfg.money.factor;
   const n = (v: number) => f.num(v * factor);
-  let lines: OrderLine[] = order.lines;
-  if (state === "long") {
-    const extra: OrderLine[] = PRODUCTS.slice(0, 20).map((p) => ({ variantId: p.variants[0].id, qty: 1, unitPrice: p.price, discount: 0 }));
-    lines = extra;
-  }
-  const subtotal = lines.reduce((s, l) => s + l.qty * l.unitPrice, 0);
-  const lineDisc = lines.reduce((s, l) => s + l.discount, 0);
-  const total = state === "long" ? subtotal - lineDisc : tot.total;
-  const paid = state === "long" ? 0 : tot.paid;
-  const remaining = state === "long" ? total : tot.remaining;
-  const pages: OrderLine[][] = [];
+  const lines: OrderLineView[] = order.lines;
+  const total = tot.total;
+  const paid = tot.paid;
+  const remaining = tot.remaining;
+  const pages: OrderLineView[][] = [];
   for (let i = 0; i < lines.length; i += PAGE_ROWS) pages.push(lines.slice(i, i + PAGE_ROWS));
   const unit = f.unit;
   const th = "px-1 py-1.5 text-start font-semibold";
@@ -49,17 +59,12 @@ export function InvoiceScreen({ number }: { number: number }) {
     if (!isNative()) { setShare(true); return; }
     setSharing(true);
     try {
-      const pagesEls = Array.from(document.querySelectorAll<HTMLElement>("[data-invoice-page]"));
-      let ok: boolean;
-      try {
-        const png = await elementsToPng(pagesEls);
-        ok = await shareFiles(png.map((c, i) => ({ name: `invoice-${order!.number}${png.length > 1 ? `-${i + 1}` : ""}.png`, content: c, mime: "image/png", base64: true })), tr("فاکتور {n}", { n: fmt.id(order!.number) }));
-      } catch {
-        // Image rendering failed: share the invoice as an HTML file instead.
-        const html = `<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><body>${pagesEls.map((e) => e.outerHTML).join("")}</body></html>`;
-        ok = await shareFiles([{ name: `invoice-${order!.number}.html`, content: html, mime: "text/html" }]);
-      }
-      if (ok) toast(tr("فاکتور آماده شد؛ ارسال با خود شماست"));
+      const els = Array.from(document.querySelectorAll<HTMLElement>("[data-invoice-page]"));
+      // PDF through the native printer (ADR-006); a PNG per page when the PDF path fails.
+      const done = await sharePdf(printHtml(els), `invoice-${order.number}.pdf`, { title: tr("فاکتور {n}", { n: fmt.id(order.number) }), fallbackElements: () => els });
+      if (done) toast(tr("فاکتور آماده شد؛ ارسال با خود شماست"));
+    } catch {
+      toast(tr("ساخت فاکتور انجام نشد؛ دوباره تلاش کنید"), "warn");
     } finally {
       setSharing(false);
     }
@@ -68,7 +73,7 @@ export function InvoiceScreen({ number }: { number: number }) {
 
   return (
     <Screen
-      header={<DetailHeader title={tr("فاکتور {n}", { n: fmt.id(order.number) })} backHref={`/orders/${order.number}`} />}
+      header={<DetailHeader title={tr("فاکتور {n}", { n: fmt.id(order.number) })} backHref={`/orders/view/?n=${order.number}`} />}
       bar={<div className="grid grid-cols-[1fr_auto] gap-2"><Button size="lg" icon="share" loading={sharing} onClick={() => void shareInvoice()}>{tr("ارسال فاکتور {n}", { n: fmt.id(order.number) })}</Button><Button size="lg" variant="secondary" icon="file" onClick={() => (isNative() ? void shareInvoice() : toast(tr("PDF فاکتور ذخیره شد")))}>{tr("ذخیره PDF")}</Button></div>}
       barHeight="6.5rem"
     >
@@ -89,9 +94,9 @@ export function InvoiceScreen({ number }: { number: number }) {
               <div className="mb-3 flex items-start justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold">فاکتور شمارهٔ <bdi>{f.id(order.number)}</bdi></p>
-                  <p>تاریخ: <bdi>{f.date(order.date)}</bdi></p>
+                  <p>تاریخ: <bdi>{f.dateI(order.date)}</bdi></p>
                 </div>
-                <p>مشتری: <strong>{customer?.name ?? "مشتری حضوری"}</strong></p>
+                <p>مشتری: <strong>{customerName ?? "مشتری حضوری"}</strong></p>
               </div>
             ) : null}
             <p className="mb-1 text-xs text-muted">مبالغ جدول به {unit}</p>
@@ -103,12 +108,11 @@ export function InvoiceScreen({ number }: { number: number }) {
                 <th scope="col" className={th}>قیمت واحد</th><th scope="col" className={th}>تخفیف</th><th scope="col" className={th}>مبلغ</th>
               </tr></thead>
               <tbody className="divide-y divide-line">
-                {rows.map((l, i) => {
-                  const v = findVariant(data.products, l.variantId);
+                {rows.map((l) => {
                   return (
-                    <tr key={`${l.variantId}-${i}`}>
-                      <td className={`${td} break-words`}>{v?.product.name}</td>
-                      <td className={`${td} break-words`}><span className="block"><bdi>{f.id(v?.variant.size ?? "")}</bdi></span><span className="block text-muted">{v?.variant.color}</span></td>
+                    <tr key={l.id}>
+                      <td className={`${td} break-words`}>{l.productName}</td>
+                      <td className={`${td} break-words`}><span className="block"><bdi>{f.id(l.size)}</bdi></span><span className="block text-muted">{l.color}</span></td>
                       <td className={td}><bdi>{f.id(l.qty)}</bdi></td>
                       <td className={td}><bdi>{n(l.unitPrice)}</bdi></td>
                       <td className={td}><bdi>{l.discount ? n(l.discount) : "—"}</bdi></td>
@@ -120,21 +124,21 @@ export function InvoiceScreen({ number }: { number: number }) {
             </table>
             {pi === pages.length - 1 ? (
               <div className="mt-3 space-y-0.5 border-t border-ink pt-2">
-                {state !== "long" && order.invoiceDiscount > 0 ? <p className="flex justify-between"><span>تخفیف فاکتور</span><bdi>{f.money(order.invoiceDiscount)}</bdi></p> : null}
-                {state !== "long" && order.deliveryFee > 0 ? <p className="flex justify-between"><span>هزینهٔ ارسال</span><bdi>{f.money(order.deliveryFee)}</bdi></p> : null}
+                {order.invoiceDiscount > 0 ? <p className="flex justify-between"><span>تخفیف فاکتور</span><bdi>{f.money(order.invoiceDiscount)}</bdi></p> : null}
+                {order.deliveryFee > 0 ? <p className="flex justify-between"><span>هزینهٔ ارسال</span><bdi>{f.money(order.deliveryFee)}</bdi></p> : null}
                 <p className="flex justify-between text-sm font-semibold"><span>جمع کل</span><bdi>{f.money(total)}</bdi></p>
                 <p className="flex justify-between"><span>پرداخت‌شده</span><bdi>{f.money(paid)}</bdi></p>
                 <p className="flex justify-between font-semibold"><span>باقی‌مانده</span><bdi>{f.money(remaining)}</bdi></p>
               </div>
             ) : null}
-            {pi === pages.length - 1 && state !== "long" && order.installments.length > 0 ? (
+            {pi === pages.length - 1 && order.installments.length > 0 ? (
               <div className="mt-3">
                 <p className="mb-1 font-semibold">اقساط</p>
                 <table className="w-full border-collapse text-xs">
                   <thead className="border-b border-ink"><tr><th scope="col" className={th}>قسط</th><th scope="col" className={th}>سررسید</th><th scope="col" className={th}>مبلغ ({unit})</th><th scope="col" className={th}>وضعیت</th></tr></thead>
                   <tbody className="divide-y divide-line">
                     {order.installments.map((i) => (
-                      <tr key={i.n}><td className={td}><bdi>{f.id(i.n)}</bdi> از <bdi>{f.id(i.of)}</bdi></td><td className={td}><bdi>{f.date(i.due)}</bdi></td><td className={td}><bdi>{n(i.amount)}</bdi></td><td className={td}>{i.paid >= i.amount ? "پرداخت‌شده" : "پرداخت‌نشده"}</td></tr>
+                      <tr key={i.id}><td className={td}><bdi>{f.id(i.n)}</bdi> از <bdi>{f.id(i.of)}</bdi></td><td className={td}><bdi>{f.dateI(i.due)}</bdi></td><td className={td}><bdi>{n(i.amount)}</bdi></td><td className={td}>{i.paid >= i.amount ? "پرداخت‌شده" : "پرداخت‌نشده"}</td></tr>
                     ))}
                   </tbody>
                 </table>

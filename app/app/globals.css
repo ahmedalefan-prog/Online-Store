@@ -138,6 +138,9 @@
     --banner-h: calc(var(--inset-top) + 1.75rem);
     --tabbar-h: calc(4rem + var(--inset-bottom));
   }
+  /* The real Android app has no "demo" banner; the web preview keeps it. */
+  html[data-native="1"] { --banner-h: var(--inset-top); }
+  html[data-native="1"] .demo-banner { display: none; }
   /* System dark unless the owner picked Light in Settings (data-theme="light"). */
   @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) { @apply dark-tokens; }

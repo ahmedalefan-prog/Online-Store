@@ -15,7 +15,8 @@ The Android app bundles static files; there is no Node server on the phone.
 - `next.config.ts`: start from `templates/next.config.ts` — `output: "export"`, `images: { unoptimized: true }`, `trailingSlash: true`, **and the `turbopack.rules` entry for `@tailwindcss/turbopack`**. Next.js 16 + Tailwind v4 needs that loader; without it the build succeeds but ships an app with no styles (this happened on 2026-11-29: plain text on the real phone). Merge settings into the scaffolded file; never overwrite it blindly.
 - `app/globals.css`: replace the scaffold's file with `templates/globals.css`. The scaffold puts `body { background … }` outside any layer and switches to dark colours by `prefers-color-scheme`; unlayered rules beat every Tailwind utility, so the app's own palette is ignored on phones in dark mode.
 - After `npm run build`, the screenshot script's `styles-missing` check must pass (it counts loaded CSS rules).
-- **Not allowed:** API routes (`app/api`), Server Actions, `cookies()`/`headers()`, middleware-based auth, ISR, dynamic routes without `generateStaticParams`. All server logic goes to Supabase (RLS + Edge Functions).
+- **Not allowed:** API routes (`app/api`), Server Actions, `cookies()`/`headers()`, middleware-based auth, ISR, dynamic routes without `generateStaticParams`. Server logic goes to Supabase (RLS + Edge Functions) — or, for **local-first apps with no backend**, to an on-device SQLite database (`@capacitor-community/sqlite`; sql.js for the web build and Node tests) behind a repository layer, with append-only migrations (ADR template in online-store ADR-002/003).
+- Real records use query-parameter detail routes (`/orders/view/?n=…`), not `[id]` segments with pre-generated slots.
 - Auth with the Supabase JS client in the browser (PKCE); session stored by the client.
 - Dynamic data loads client-side (`"use client"` + Supabase/Realtime). Device detail pages use a query param (`/device/?id=…`) instead of dynamic segments.
 - Safe areas: Android 15+ draws the app edge-to-edge, under the status bar. Use `viewport-fit: "cover"` in the Next.js `viewport` export, keep `SystemBars.insetsHandling: "css"` in `capacitor.config.ts` (injects `--safe-area-inset-*`, also on old WebViews), and use the `pt-safe` / `pb-safe` utilities from `templates/globals.css` on the top and bottom containers.
@@ -77,8 +78,18 @@ Real-device test list (test-engineer writes results in `reports/test-report.md` 
 4. Push alarm arrives with the app closed and screen locked.
 5. Back button and resume behave correctly.
 
+## 5b. In-house native plugins and window security
+
+- In-house plugins: register them in `MainActivity.onCreate` with `registerPlugin(X.class)` **before** `super.onCreate`. Java is fine (Capacitor's template has no Kotlin plugin; add it to gradle before writing Kotlin).
+- `@capacitor-community/sqlite` appends `SQLite.db` to the database name (`boutique` → `boutiqueSQLite.db`).
+- Disable Android cloud backup of app data: `allowBackup="false"`, `fullBackupContent="false"`, and `dataExtractionRules` excluding all domains.
+- Native plugin code lives under `app/android/app/src/main/java/<appId path>/plugins/`; only the TypeScript wrapper goes in `app/lib/native/`.
+- App-switcher thumbnail: Android 13+ `setRecentsScreenshotEnabled(false)` hides it without blocking the owner's screenshots; `FLAG_SECURE` blocks both — choose per project and record it.
+- App-open lock: BiometricPrompt with device-credential fallback uses the phone's enrolled biometrics; any enrolled fingerprint opens the app — tell the owner.
+
 ## 6. Release signing and Google Play
 
+- **Sideloaded release (no Play):** sign every APK with the same release key, kept in two safe places — a lost key means updates can't install over the app. Google's developer verification applies to sideloaded apps on certified devices (select countries from 2026-09-30, globally in 2027): register the developer before then.
 - Use **Play App Signing**: Google keeps the app signing key; the project only holds an **upload key**, which Google support can reset if lost.
 - Upload keystore generated once (`keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`), stored as GitHub secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`. Never commit it. The user keeps an offline backup.
 - Release job (add when publishing): decode keystore → `./gradlew bundleRelease` with signing config read from environment → upload `.aab` artifact.
@@ -89,7 +100,8 @@ Real-device test list (test-engineer writes results in `reports/test-report.md` 
 ## 7. Review checklist
 
 - [ ] `next build` with `output: "export"` succeeds; no API routes / Server Actions
-- [ ] Built CSS contains the utilities (screenshot script: no `styles-missing`); app looks the same with the phone in dark mode
+- [ ] Built CSS contains the utilities (screenshot script: no `styles-missing`)
+- [ ] Dark mode: either the app has dark tokens (System / Light / Dark setting, `color-scheme` set explicitly in both) or it pins `color-scheme: light` — never leave the WebView to auto-darken
 - [ ] Header clear of the status bar on a real Android 15+ phone
 - [ ] `npx cap sync android` run after the last web change
 - [ ] Every native call guarded by `isNativePlatform()` with a web fallback

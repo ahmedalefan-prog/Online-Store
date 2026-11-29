@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { SCAN_CHIPS } from "@/lib/fixtures/shop";
+import { useQuery } from "@/lib/data/provider";
 import { Icon } from "./Icon";
 import { Button, Chip } from "./ui";
 import { useSession } from "@/lib/session";
@@ -11,6 +11,16 @@ export function Scanner({ onScan, onManual, denied, onAllow, compact }: { onScan
   const { tr } = useSession();
   const [torch, setTorch] = useState(false);
   const { native, scan, deniedSheet } = useNativeScan(onScan);
+  // Web preview only: "scan" chips are real barcodes of the first products in the database (plus one unknown code).
+  const chips = useQuery(async (r) => {
+    if (native) return [];
+    const out: { code: string; label: string }[] = [];
+    for (const it of await r.catalog.listProducts({ limit: 4 })) {
+      const v = (await r.catalog.getProduct(it.id))?.variants[0];
+      if (v) out.push({ code: v.barcode, label: `${it.name} ${v.size}` });
+    }
+    return [...out, { code: "2000000099999", label: tr("بارکد ناشناخته") }];
+  }, [native]);
   if (native) {
     return (
       <div className="space-y-2">
@@ -51,7 +61,7 @@ export function Scanner({ onScan, onManual, denied, onAllow, compact }: { onScan
       <div role="group" aria-label={tr("شبیه‌سازی اسکن")}>
         <p className="mb-1 text-xs font-semibold text-muted">{tr("شبیه‌سازی اسکن")}</p>
         <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]">
-          {SCAN_CHIPS.map((c) => <Chip key={c.code} icon="barcode" onClick={() => onScan(c.code)}>{c.label}</Chip>)}
+          {(chips.data ?? []).map((c) => <Chip key={c.code} icon="barcode" onClick={() => onScan(c.code)}>{c.label}</Chip>)}
         </div>
       </div>
     </div>

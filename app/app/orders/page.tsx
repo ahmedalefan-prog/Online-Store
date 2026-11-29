@@ -3,14 +3,15 @@ import { useMemo, useState } from "react";
 import { ActiveFilters, FilterSheet, ListHeader, type FilterGroup } from "@/components/ListBar";
 import { OrderRow } from "@/components/OrderBits";
 import { Screen } from "@/components/Shell";
+import { ErrorBox, Skeleton } from "@/components/States";
 import { Button, Empty, Segmented, Sep } from "@/components/ui";
-import { payStatus } from "@/lib/data/orders";
-import { useData } from "@/lib/data/store";
+import { usePaged } from "@/lib/data/provider";
+import type { OrderListItem } from "@/lib/db/repositories/orders";
+import { addDaysIso, tehranDate } from "@/lib/domain/dates";
 import { toLatinDigits } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
-import { addDays, monthOf, TODAY } from "@/lib/jalali";
 import { useQ, useSession } from "@/lib/session";
-import type { Order, OrderStatus, PayStatus, Source } from "@/lib/types";
+import type { PayStatus, Source } from "@/lib/types";
 
 type Tab = "open" | "delivered" | "cancelled";
 type Range = "today" | "week" | "month";
@@ -18,14 +19,9 @@ const PAYS: PayStatus[] = ["unpaid", "partial", "paid"];
 const SOURCES: Source[] = ["whatsapp", "telegram", "walkin", "instagram"];
 const RANGES: Range[] = ["today", "week", "month"];
 
-/** Needs action: not yet delivered, or delivered/not-yet-delivered with money still owed. */
-const isOpen = (o: Order) => o.status !== "cancelled" && (o.status === "new" || payStatus(o) !== "paid");
-
 export default function OrdersPage() {
   const { tr, t, fmt } = useSession();
   const q = useQ();
-  const data = useData();
-  const state = q.get("state");
   const qStatus = q.get("status");
   const qTab = q.get("tab") ?? (qStatus === "delivered" || qStatus === "cancelled" ? qStatus : "open");
   const [tab, setTab] = useState<Tab>(qTab === "delivered" || qTab === "cancelled" ? qTab : "open");
@@ -37,31 +33,24 @@ export default function OrdersPage() {
   const [text, setText] = useState(q.get("find") ?? "");
   const [sheet, setSheet] = useState(q.get("sheet") === "filter");
 
-  // Everything except the tab, so the tab counts always match what the sheet and search leave.
-  const base = useMemo(() => {
-    if (state === "empty" || state === "no-results") return [];
+  // Tab and source are filtered in SQL (keyset paged by order number); the finer filters narrow the loaded pages.
+  const paged = usePaged<OrderListItem>((r, after, limit) => r.orders.listOrders({ tab, source: source ?? undefined, before: after?.number, limit }), 40, [tab, source]);
+  const today = tehranDate(new Date());
+  const list = useMemo(() => {
     const needle = toLatinDigits(text).trim().toLowerCase();
-    return data.orders.filter((o) => {
+    return paged.items.filter((o) => {
       if (delivery && o.status !== delivery) return false;
-      if (pay && payStatus(o) !== pay) return false;
-      if (source && o.source !== source) return false;
-      if (range === "today" && o.date !== TODAY) return false;
-      if (range === "week" && o.date < addDays(TODAY, -6)) return false;
-      if (range === "month" && monthOf(o.date) !== monthOf(TODAY)) return false;
-      if (needle) {
-        const c = data.customers.find((x) => x.id === o.customerId);
-        const hay = `${o.number} ${c?.name ?? ""} ${c?.phone ?? ""}`.toLowerCase();
-        if (!hay.includes(needle)) return false;
-      }
+      if (pay && o.payStatus !== pay) return false;
+      if (range === "today" && o.date !== today) return false;
+      if (range === "week" && o.date < addDaysIso(today, -6)) return false;
+      if (range === "month" && o.date.slice(0, 7) !== today.slice(0, 7) && o.date < addDaysIso(today, -29)) return false;
+      if (needle && !`${o.number} ${o.customerName ?? ""}`.toLowerCase().includes(needle)) return false;
       return true;
     });
-  }, [data, state, delivery, pay, source, range, text]);
-
-  const counts = { open: base.filter(isOpen).length, delivered: base.filter((o) => o.status === "delivered").length, cancelled: base.filter((o) => o.status === "cancelled").length };
-  const list = base.filter((o) => (tab === "open" ? isOpen(o) : o.status === (tab as OrderStatus)));
+  }, [paged.items, delivery, pay, range, text, today]);
 
   const groups = useMemo(() => {
-    const m = new Map<string, Order[]>();
+    const m = new Map<string, OrderListItem[]>();
     for (const o of list) m.set(o.date, [...(m.get(o.date) ?? []), o]);
     return [...m.entries()];
   }, [list]);
@@ -84,35 +73,40 @@ export default function OrdersPage() {
       tab="orders" fab>
       <div className="px-4 pt-3">
         <Segmented compact label={tr("نوع سفارش")} value={tab} onChange={setTab} options={[
-          { value: "open", label: tr("باز"), count: counts.open },
-          { value: "delivered", label: t("st.delivered"), count: counts.delivered },
-          { value: "cancelled", label: t("st.cancelled"), count: counts.cancelled },
+          { value: "open", label: tr("باز") },
+          { value: "delivered", label: t("st.delivered") },
+          { value: "cancelled", label: t("st.cancelled") },
         ]} />
       </div>
       <ActiveFilters labels={active} onClear={clearFilters} />
 
-      {list.length === 0 ? (
-        state === "empty" || (!narrowed && state !== "no-results" && data.orders.length === 0) ? (
-          <Empty icon="orders" text={t("orders.empty")} action={<Button href="/orders/new">{t("home.firstOrder")}</Button>} />
-        ) : narrowed || state === "no-results" ? (
+      {paged.error ? <ErrorBox error={paged.error} onRetry={paged.reload} /> : paged.loading ? (
+        <div className="px-4 pt-3"><Skeleton rows={5} /></div>
+      ) : list.length === 0 ? (
+        narrowed ? (
           <Empty icon="search" text={t("orders.noResults")} action={<Button variant="secondary" onClick={clearAll}>{t("c.clearFilters")}</Button>} />
+        ) : tab === "open" && paged.items.length === 0 && !paged.hasMore ? (
+          <Empty icon="orders" text={t("orders.empty")} action={<Button href="/orders/new">{t("home.firstOrder")}</Button>} />
         ) : (
           <Empty icon="check" text={tab === "open" ? tr("همهٔ سفارش‌ها تحویل و پرداخت شده است") : tr("سفارشی در این بخش نیست")} />
         )
       ) : (
         <div className="space-y-3 px-4 pt-3 pb-4">
           {groups.map(([date, rows]) => (
-            <section key={date} aria-label={fmt.date(date)}>
+            <section key={date} aria-label={fmt.dateI(date)}>
               <h2 className="mb-1 px-1 text-xs font-semibold text-muted">
-                {date === TODAY ? tr("{today}، ", { today: t("c.today") }) : ""}<bdi>{fmt.date(date)}</bdi><Sep />{fmt.weekday(date)}
+                {date === today ? tr("{today}، ", { today: t("c.today") }) : ""}<bdi>{fmt.dateI(date)}</bdi><Sep />{fmt.weekdayI(date)}
               </h2>
               <div className="divide-y divide-line overflow-hidden card">
-                {rows.map((o) => <OrderRow key={o.number} order={o} showAge={tab === "open"} customer={data.customers.find((c) => c.id === o.customerId)} />)}
+                {rows.map((o) => <OrderRow key={o.number} order={o} showAge={tab === "open"} />)}
               </div>
             </section>
           ))}
         </div>
       )}
+      {paged.hasMore ? (
+        <div className="px-4 pb-4"><Button full variant="secondary" loading={paged.loadingMore} onClick={paged.loadMore}>{tr("نمایش بیشتر")}</Button></div>
+      ) : null}
       <FilterSheet open={sheet} onClose={() => setSheet(false)} groups={filterGroups} resultCount={list.length} activeCount={active.length} onClear={clearFilters} />
     </Screen>
   );

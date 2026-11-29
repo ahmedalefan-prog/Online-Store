@@ -1,282 +1,1009 @@
 {
   "viewports": [
-    { "name": "phone", "width": 390, "height": 844 },
-    { "name": "small", "width": 360, "height": 640 },
-    { "name": "large", "width": 412, "height": 915 }
+    {
+      "name": "phone",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "name": "small",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "name": "large",
+      "width": 412,
+      "height": 915
+    }
   ],
-  "colorSchemes": ["light", "dark"],
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
   "notes": {
     "privacy": "Privacy is ON by default. Add ?privacy=off to start unlocked. Hidden values must not be present in the DOM.",
     "lock": "The app-open lock is ON by default: the first load of a session redirects to /lock. Every page below except /lock and /setup adds lock=off so it opens directly; the entry app-start-locked has no lock=off on purpose (it must land on /lock).",
     "lang": "?lang=fa (default) or ?lang=ar forces the UI language.",
-    "clock": "Prototype clock is frozen at 1405/09/08 14:30 Tehran.",
-    "viewportsScope": "small and large viewports only need the pages flagged \"allViewports\": true; all other pages use phone only."
+    "clock": "The web preview runs on the real clock; seeded dates are relative to the prototype day 1405/09/08. Compare dates by structure, not by value.",
+    "viewportsScope": "small and large viewports only need the pages flagged \"allViewports\": true; all other pages use phone only.",
+    "detailRoutes": "Detail screens take query parameters because the static export has no dynamic segments: /orders/view/?n=1042, /orders/edit|invoice|installments|return/?n=, /products/view|history/?id=p-001, /customers/view/?id=c-001, /suppliers/view/?id=s-001, /purchases/view/?id=pu-003. Fixture ids come from lib/db/seed.ts (web preview database)."
   },
   "pages": [
-    { "name": "home", "path": "/?lock=off", "allViewports": true },
-    { "name": "home-privacy-off", "path": "/?privacy=off&lock=off" },
-    { "name": "home-backup-overdue", "path": "/?state=backup-overdue&lock=off" },
-    { "name": "home-empty", "path": "/?state=empty&lock=off" },
-    { "name": "home-day-closed", "path": "/?state=day-closed&lock=off" },
-    { "name": "home-arabic", "path": "/?lang=ar&lock=off", "allViewports": true },
-
-    { "name": "orders", "path": "/orders?lock=off", "allViewports": true },
-    { "name": "orders-new-filter", "path": "/orders?status=new&lock=off" },
-    { "name": "orders-delivered", "path": "/orders?tab=delivered&lock=off" },
-    { "name": "orders-cancelled", "path": "/orders?tab=cancelled&lock=off" },
-    { "name": "orders-search-open", "path": "/orders?search=open&lock=off" },
-    { "name": "orders-search-text", "path": "/orders?search=open&find=الهام&lock=off" },
-    { "name": "orders-filter-sheet", "path": "/orders?sheet=filter&lock=off" },
-    { "name": "orders-filters-active", "path": "/orders?pay=unpaid&source=whatsapp&lock=off" },
-    { "name": "orders-filter-sheet-active", "path": "/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off" },
-    { "name": "orders-empty", "path": "/orders?state=empty&lock=off" },
-    { "name": "orders-no-results", "path": "/orders?state=no-results&lock=off" },
-
-    { "name": "order-new-empty", "path": "/orders/new?lock=off", "allViewports": true },
-    { "name": "order-new-draft", "path": "/orders/new?state=draft&lock=off" },
-    { "name": "order-new-oversell", "path": "/orders/new?state=oversell&lock=off" },
-    { "name": "order-new-duplicate-phone", "path": "/orders/new?state=duplicate-phone&lock=off" },
-    { "name": "order-new-error", "path": "/orders/new?state=error&lock=off" },
-    { "name": "order-new-privacy-off", "path": "/orders/new?state=oversell&privacy=off&lock=off" },
-    { "name": "order-edit", "path": "/orders/1048/edit?lock=off" },
-
-    { "name": "order-detail-delivered-partial", "path": "/orders/1042?lock=off", "allViewports": true },
-    { "name": "order-detail-delivered-partial-privacy-off", "path": "/orders/1042?privacy=off&lock=off" },
-    { "name": "order-detail-new-unpaid", "path": "/orders/1048?lock=off" },
-    { "name": "order-detail-new-partial", "path": "/orders/1047?lock=off" },
-    { "name": "order-detail-delivered-paid", "path": "/orders/1049?lock=off" },
-    { "name": "order-detail-quick-sale", "path": "/orders/1050?lock=off" },
-    { "name": "order-detail-cancelled", "path": "/orders/1040?lock=off" },
-    { "name": "order-detail-returned", "path": "/orders/1044?state=returned&lock=off" },
-    { "name": "order-detail-not-found", "path": "/orders/9999?lock=off" },
-    { "name": "order-payment-sheet", "path": "/orders/1042?sheet=payment&lock=off" },
-    { "name": "order-payment-invalid", "path": "/orders/1042?sheet=payment&state=invalid-amount&lock=off" },
-    { "name": "order-payment-installment", "path": "/orders/1042?sheet=payment&state=installment-allocation&lock=off" },
-    { "name": "order-payment-void", "path": "/orders/1042?sheet=payment&state=void&lock=off" },
-    { "name": "order-deliver-confirm", "path": "/orders/1048?state=deliver-confirm&lock=off" },
-
-    { "name": "invoice", "path": "/orders/1042/invoice?lock=off", "allViewports": true },
-    { "name": "invoice-long", "path": "/orders/1042/invoice?state=long&lock=off" },
-    { "name": "invoice-share", "path": "/orders/1042/invoice?state=share-open&lock=off" },
-    { "name": "invoice-arabic-ui", "path": "/orders/1042/invoice?lang=ar&lock=off" },
-
-    { "name": "installments-default", "path": "/orders/1043/installments?lock=off" },
-    { "name": "installments-mismatch", "path": "/orders/1043/installments?state=sum-mismatch&lock=off" },
-    { "name": "installments-existing", "path": "/orders/1042/installments?lock=off" },
-    { "name": "installments-no-balance", "path": "/orders/1049/installments?lock=off" },
-
-    { "name": "return-default", "path": "/orders/1046/return?lock=off" },
-    { "name": "return-exchange", "path": "/orders/1046/return?mode=exchange&lock=off" },
-    { "name": "return-qty-exceeded", "path": "/orders/1046/return?state=qty-exceeded&lock=off" },
-    { "name": "return-not-delivered", "path": "/orders/1048/return?lock=off" },
-    { "name": "return-cash-warning", "path": "/orders/1046/return?state=cash-warning&lock=off" },
-
-    { "name": "quick-sale-ready", "path": "/quick-sale?lock=off", "allViewports": true },
-    { "name": "quick-sale-cart", "path": "/quick-sale?state=cart&lock=off", "allViewports": true },
-    { "name": "quick-sale-permission-denied", "path": "/quick-sale?state=permission-denied&lock=off" },
-    { "name": "quick-sale-not-found", "path": "/quick-sale?state=not-found&lock=off" },
-    { "name": "quick-sale-credit-blocked", "path": "/quick-sale?state=credit-blocked&lock=off" },
-    { "name": "quick-sale-oversell", "path": "/quick-sale?state=oversell&lock=off" },
-    { "name": "quick-sale-split-payment", "path": "/quick-sale?state=split-payment&lock=off" },
-    { "name": "quick-sale-success", "path": "/quick-sale?state=success&lock=off" },
-
-    { "name": "products", "path": "/products?lock=off", "allViewports": true },
-    { "name": "products-privacy-off", "path": "/products?privacy=off&lock=off" },
-    { "name": "products-empty", "path": "/products?state=empty&lock=off" },
-    { "name": "products-no-results", "path": "/products?state=no-results&lock=off" },
-    { "name": "products-low-stock", "path": "/products?filter=low&lock=off" },
-    { "name": "products-low-stock-empty", "path": "/products?filter=low&state=low-empty&lock=off" },
-    { "name": "products-archived", "path": "/products?state=archived&lock=off" },
-    { "name": "products-filter-sheet", "path": "/products?sheet=filter&lock=off" },
-    { "name": "products-filter-active", "path": "/products?cat=cat-pants&lock=off" },
-    { "name": "products-search-open", "path": "/products?search=open&lock=off" },
-
-    { "name": "product-detail", "path": "/products/p-001?lock=off", "allViewports": true },
-    { "name": "product-detail-privacy-off", "path": "/products/p-001?privacy=off&lock=off" },
-    { "name": "product-detail-numeric-sizes", "path": "/products/p-003?lock=off" },
-    { "name": "product-detail-variant-sheet", "path": "/products/p-001?state=variant-sheet&lock=off" },
-    { "name": "product-detail-dup-barcode", "path": "/products/p-001?state=dup-barcode&lock=off" },
-    { "name": "product-detail-invalid", "path": "/products/p-001?state=invalid&lock=off" },
-    { "name": "product-detail-archived", "path": "/products/p-001?state=archived&lock=off" },
-    { "name": "product-create", "path": "/products/new?lock=off" },
-    { "name": "product-create-from-barcode", "path": "/products/new?barcode=2000000099999&lock=off" },
-
-    { "name": "customer-debtor", "path": "/customers/c-001?lock=off", "allViewports": true },
-    { "name": "customer-overdue", "path": "/customers/c-002?lock=off" },
-    { "name": "customer-no-debt", "path": "/customers/c-004?lock=off" },
-    { "name": "customer-no-phone", "path": "/customers/c-009?lock=off" },
-    { "name": "customer-empty", "path": "/customers/c-010?lock=off" },
-    { "name": "customer-reminder-sheet", "path": "/customers/c-001?state=reminder&lock=off" },
-    { "name": "customer-no-whatsapp", "path": "/customers/c-001?state=no-whatsapp&lock=off" },
-
-    { "name": "debts", "path": "/debts?lock=off", "allViewports": true },
-    { "name": "debts-empty", "path": "/debts?state=empty&lock=off" },
-    { "name": "debts-filter-sheet", "path": "/debts?sheet=filter&lock=off" },
-    { "name": "debts-no-phone-row", "path": "/debts?state=no-phone&lock=off" },
-    { "name": "debts-payment-prefilled", "path": "/debts?sheet=payment&state=prefilled&lock=off" },
-
-    { "name": "purchase-locked", "path": "/purchases/new?lock=off" },
-    { "name": "purchase-pin-sheet", "path": "/purchases/new?sheet=pin&lock=off" },
-    { "name": "purchase-unlocked", "path": "/purchases/new?privacy=off&lock=off", "allViewports": true },
-    { "name": "purchase-empty-lines", "path": "/purchases/new?privacy=off&state=empty-lines&lock=off" },
-    { "name": "purchase-cost-missing", "path": "/purchases/new?privacy=off&state=cost-missing&lock=off" },
-    { "name": "purchase-cost-above-price", "path": "/purchases/new?privacy=off&state=cost-above-price&lock=off" },
-    { "name": "purchase-from-low-stock", "path": "/purchases/new?privacy=off&from=low&lock=off" },
-    { "name": "purchase-success", "path": "/purchases/new?privacy=off&state=success&lock=off" },
-
-    { "name": "expenses", "path": "/expenses?lock=off", "allViewports": true },
-    { "name": "expenses-empty", "path": "/expenses?state=empty&lock=off" },
-    { "name": "expenses-add-sheet", "path": "/expenses?sheet=add&lock=off" },
-    { "name": "expenses-filter-sheet", "path": "/expenses?sheet=filter&lock=off" },
-    { "name": "expenses-invalid", "path": "/expenses?sheet=add&state=invalid&lock=off" },
-    { "name": "expenses-day-closed", "path": "/expenses?state=closed-day-note&lock=off" },
-
-    { "name": "close-day", "path": "/close-day?lock=off", "allViewports": true },
-    { "name": "close-day-privacy-off", "path": "/close-day?privacy=off&lock=off" },
-    { "name": "close-day-difference-no-note", "path": "/close-day?privacy=off&state=difference-no-note&lock=off" },
-    { "name": "close-day-matched", "path": "/close-day?state=matched&lock=off" },
-    { "name": "close-day-previous-open", "path": "/close-day?state=previous-open&lock=off" },
-    { "name": "close-day-confirm", "path": "/close-day?state=matched&sheet=confirm&lock=off" },
-    { "name": "close-day-closed", "path": "/close-day?state=closed&lock=off" },
-
-    { "name": "labels-ready", "path": "/labels?from=purchase&lock=off", "allViewports": true },
-    { "name": "labels-no-printer", "path": "/labels?state=no-printer&lock=off" },
-    { "name": "labels-printing", "path": "/labels?state=printing&lock=off" },
-    { "name": "labels-unreachable", "path": "/labels?state=unreachable&lock=off" },
-    { "name": "labels-paper-out", "path": "/labels?state=paper-out&lock=off" },
-    { "name": "labels-done", "path": "/labels?state=done&lock=off" },
-    { "name": "labels-pdf", "path": "/labels?state=pdf&lock=off" },
-    { "name": "labels-empty", "path": "/labels?state=empty&lock=off" },
-
-    { "name": "settings", "path": "/settings?lock=off", "allViewports": true },
-    { "name": "settings-backup-running", "path": "/settings?state=backup-running&lock=off" },
-    { "name": "settings-backup-ok", "path": "/settings?state=backup-ok&lock=off" },
-    { "name": "settings-backup-failed", "path": "/settings?state=backup-failed&lock=off" },
-    { "name": "settings-backup-overdue", "path": "/settings?state=backup-overdue&lock=off" },
-    { "name": "settings-backup-share", "path": "/settings?state=backup-share&lock=off" },
-    { "name": "settings-backup-cancelled", "path": "/settings?state=backup-cancelled&lock=off" },
-    { "name": "settings-restore-picker", "path": "/settings?state=restore-picker&lock=off" },
-    { "name": "settings-auto-lock-custom", "path": "/settings?state=auto-lock-custom&lock=off" },
-    { "name": "settings-auto-lock-restart", "path": "/settings?state=auto-lock-restart&lock=off" },
-    { "name": "settings-auto-lock-invalid", "path": "/settings?state=auto-lock-invalid&lock=off" },
-    { "name": "settings-pin-change", "path": "/settings?state=pin-change&lock=off" },
-    { "name": "settings-arabic", "path": "/settings?lang=ar&lock=off" },
-    { "name": "settings-arabic-backup-share", "path": "/settings?lang=ar&state=backup-share&lock=off" },
-    { "name": "settings-arabic-privacy", "path": "/settings?lang=ar&state=auto-lock-custom&lock=off" },
-    { "name": "settings-rial-latin-digits", "path": "/settings?state=rial-latin&lock=off" },
-    
-    { "name": "app-start-locked", "path": "/" },
-    { "name": "lock", "path": "/lock", "allViewports": true },
-    { "name": "lock-failed", "path": "/lock?state=failed" },
-    { "name": "lock-arabic", "path": "/lock?lang=ar" },
-    
-    { "name": "setup-1-shop", "path": "/setup", "allViewports": true },
-    { "name": "setup-1-filled", "path": "/setup?step=1&state=filled" },
-    { "name": "setup-2-language", "path": "/setup?step=2" },
-    { "name": "setup-3-pin", "path": "/setup?step=3" },
-    { "name": "setup-3-pin-mismatch", "path": "/setup?step=3&state=pin-mismatch" },
-    { "name": "setup-4-lock-backup", "path": "/setup?step=4" },
-    { "name": "setup-5-ready", "path": "/setup?step=5" },
-    { "name": "setup-arabic-1", "path": "/setup?lang=ar" },
-    { "name": "setup-arabic-3", "path": "/setup?step=3&lang=ar" },
-    { "name": "setup-arabic-5", "path": "/setup?step=5&lang=ar" },
-    
-    { "name": "orders-arabic", "path": "/orders?lang=ar&lock=off" },
-    { "name": "order-new-arabic", "path": "/orders/new?state=oversell&lang=ar&lock=off" },
-    { "name": "order-detail-arabic", "path": "/orders/1042?lang=ar&privacy=off&lock=off" },
-    { "name": "order-payment-arabic", "path": "/orders/1042?sheet=payment&lang=ar&lock=off" },
-    { "name": "installments-arabic", "path": "/orders/1042/installments?lang=ar&lock=off" },
-    { "name": "return-arabic", "path": "/orders/1042/return?lang=ar&lock=off" },
-    { "name": "invoice-share-arabic", "path": "/orders/1042/invoice?state=share-open&lang=ar&lock=off" },
-    { "name": "quick-sale-arabic", "path": "/quick-sale?state=cart&lang=ar&lock=off" },
-    { "name": "products-arabic", "path": "/products?lang=ar&lock=off" },
-    { "name": "product-detail-arabic", "path": "/products/p-001?lang=ar&privacy=off&lock=off" },
-    { "name": "customer-arabic", "path": "/customers/c-001?lang=ar&lock=off" },
-    { "name": "debts-arabic", "path": "/debts?lang=ar&lock=off" },
-    { "name": "purchase-arabic", "path": "/purchases/new?privacy=off&lang=ar&lock=off" },
-    { "name": "expenses-arabic", "path": "/expenses?lang=ar&lock=off" },
-    { "name": "close-day-arabic", "path": "/close-day?privacy=off&lang=ar&lock=off" },
-    { "name": "labels-arabic", "path": "/labels?from=purchase&lang=ar&lock=off" },
-
-    { "name": "pin-entry", "path": "/?sheet=pin&lock=off" },
-    { "name": "pin-wrong", "path": "/?sheet=pin&state=wrong&lock=off" },
-    { "name": "pin-locked-out", "path": "/?sheet=pin&state=locked&lock=off" },
-    { "name": "pin-success", "path": "/?sheet=pin&state=success&lock=off" },
-    { "name": "pin-forgot", "path": "/?sheet=pin&state=forgot&lock=off" },
-    { "name": "pin-forgot-failed", "path": "/?sheet=pin&state=forgot-failed&lock=off" },
-    { "name": "pin-forgot-new", "path": "/?sheet=pin&state=forgot-new&lock=off" },
-    { "name": "pin-arabic", "path": "/?sheet=pin&lang=ar&lock=off" },
-
-    { "name": "more", "path": "/more?lock=off", "allViewports": true },
-    { "name": "more-privacy-off", "path": "/more?privacy=off&lock=off" },
-    { "name": "more-backup-overdue", "path": "/more?state=backup-overdue&lock=off" },
-    { "name": "more-arabic", "path": "/more?lang=ar&lock=off" },
-
-    { "name": "customers", "path": "/customers?lock=off", "allViewports": true },
-    { "name": "customers-debt-filter", "path": "/customers?filter=debt&lock=off" },
-    { "name": "customers-overdue-filter", "path": "/customers?filter=overdue&lock=off" },
-    { "name": "customers-filter-sheet", "path": "/customers?sheet=filter&lock=off" },
-    { "name": "customers-search-open", "path": "/customers?search=open&lock=off" },
-    { "name": "customers-empty", "path": "/customers?state=empty&lock=off" },
-    { "name": "customers-add-sheet", "path": "/customers?sheet=add&lock=off" },
-    { "name": "customers-arabic", "path": "/customers?lang=ar&lock=off" },
-
-    { "name": "search-empty", "path": "/search?lock=off", "allViewports": true },
-    { "name": "search-results-mixed", "path": "/search?q=%D9%85%D8%B1%DB%8C%D9%85&lock=off" },
-    { "name": "search-results-product", "path": "/search?q=%D9%85%D8%A7%D9%86%D8%AA%D9%88&lock=off" },
-    { "name": "search-results-barcode", "path": "/search?q=2000000010017&lock=off" },
-    { "name": "search-results-phone", "path": "/search?q=0912&lock=off" },
-    { "name": "search-results-order-number", "path": "/search?q=1042&lock=off" },
-    { "name": "search-no-results", "path": "/search?q=zzz&lock=off" },
-    { "name": "search-unknown-barcode", "path": "/search?q=2000000099999&lock=off" },
-    { "name": "search-arabic", "path": "/search?q=%D9%85%D8%A7%D9%86%D8%AA%D9%88&lang=ar&lock=off" },
-
-    { "name": "categories", "path": "/categories?lock=off", "allViewports": true },
-    { "name": "categories-empty", "path": "/categories?state=empty&lock=off" },
-    { "name": "categories-add-sheet", "path": "/categories?sheet=add&lock=off" },
-    { "name": "categories-search-open", "path": "/categories?search=open&lock=off" },
-    { "name": "categories-edit-letters", "path": "/categories?edit=cat-manto&lock=off" },
-    { "name": "categories-edit-numbers", "path": "/categories?edit=cat-pants&lock=off" },
-    { "name": "categories-edit-free", "path": "/categories?edit=cat-scarf&lock=off" },
-    { "name": "categories-invalid", "path": "/categories?sheet=add&state=invalid&lock=off" },
-
-    { "name": "suppliers", "path": "/suppliers?lock=off", "allViewports": true },
-    { "name": "suppliers-empty", "path": "/suppliers?state=empty&lock=off" },
-    { "name": "suppliers-add-sheet", "path": "/suppliers?sheet=add&lock=off" },
-    { "name": "suppliers-search-open", "path": "/suppliers?search=open&lock=off" },
-    { "name": "supplier-detail", "path": "/suppliers/s-001?lock=off" },
-    { "name": "supplier-detail-privacy-off", "path": "/suppliers/s-001?privacy=off&lock=off" },
-    { "name": "supplier-detail-no-purchases", "path": "/suppliers/s-001?state=empty&lock=off" },
-    { "name": "supplier-edit-sheet", "path": "/suppliers/s-002?sheet=edit&lock=off" },
-    { "name": "supplier-not-found", "path": "/suppliers/s-012?lock=off" },
-    { "name": "purchase-detail-locked", "path": "/purchases/pu-003?lock=off" },
-    { "name": "purchase-detail", "path": "/purchases/pu-003?privacy=off&lock=off", "allViewports": true },
-    { "name": "purchase-detail-extra-cost", "path": "/purchases/pu-001?privacy=off&lock=off" },
-    { "name": "purchase-detail-not-found", "path": "/purchases/pu-019?privacy=off&lock=off" },
-
-    { "name": "reports-day", "path": "/reports?lock=off", "allViewports": true },
-    { "name": "reports-day-privacy-off", "path": "/reports?privacy=off&lock=off" },
-    { "name": "reports-week", "path": "/reports?range=week&privacy=off&lock=off" },
-    { "name": "reports-month", "path": "/reports?range=month&privacy=off&lock=off" },
-    { "name": "reports-month-privacy-on", "path": "/reports?range=month&lock=off" },
-    { "name": "reports-empty", "path": "/reports?state=empty&lock=off" },
-    { "name": "reports-arabic", "path": "/reports?lang=ar&privacy=off&lock=off" },
-
-    { "name": "import-start", "path": "/import-export?lock=off", "allViewports": true },
-    { "name": "import-preview", "path": "/import-export?state=preview&lock=off" },
-    { "name": "import-preview-errors-only", "path": "/import-export?state=errors-only&lock=off" },
-    { "name": "import-done", "path": "/import-export?state=done&lock=off" },
-    { "name": "export-privacy-on", "path": "/import-export?tab=export&lock=off" },
-    { "name": "export-privacy-off", "path": "/import-export?tab=export&privacy=off&lock=off" },
-    { "name": "export-ready", "path": "/import-export?tab=export&state=ready&privacy=off&lock=off" },
-    { "name": "import-preview-arabic", "path": "/import-export?state=preview&lang=ar&lock=off" },
-
-    { "name": "stock-history", "path": "/products/p-001/history?lock=off", "allViewports": true },
-    { "name": "stock-history-privacy-off", "path": "/products/p-001/history?privacy=off&lock=off" },
-    { "name": "stock-history-variant", "path": "/products/p-001/history?variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off" },
-    { "name": "stock-history-empty", "path": "/products/p-001/history?state=empty&lock=off" },
-    { "name": "stock-adjust-sheet", "path": "/products/p-001/history?sheet=adjust&lock=off" },
-    { "name": "stock-adjust-from-product", "path": "/products/p-001?sheet=adjust&lock=off" },
-    { "name": "stock-history-arabic", "path": "/products/p-001/history?lang=ar&lock=off" }
+    {
+      "name": "home",
+      "path": "/?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "home-privacy-off",
+      "path": "/?privacy=off&lock=off"
+    },
+    {
+      "name": "home-backup-overdue",
+      "path": "/?state=backup-overdue&lock=off"
+    },
+    {
+      "name": "home-empty",
+      "path": "/?state=empty&lock=off"
+    },
+    {
+      "name": "home-day-closed",
+      "path": "/?state=day-closed&lock=off"
+    },
+    {
+      "name": "home-arabic",
+      "path": "/?lang=ar&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "orders",
+      "path": "/orders?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "orders-new-filter",
+      "path": "/orders?status=new&lock=off"
+    },
+    {
+      "name": "orders-delivered",
+      "path": "/orders?tab=delivered&lock=off"
+    },
+    {
+      "name": "orders-cancelled",
+      "path": "/orders?tab=cancelled&lock=off"
+    },
+    {
+      "name": "orders-search-open",
+      "path": "/orders?search=open&lock=off"
+    },
+    {
+      "name": "orders-search-text",
+      "path": "/orders?search=open&find=الهام&lock=off"
+    },
+    {
+      "name": "orders-filter-sheet",
+      "path": "/orders?sheet=filter&lock=off"
+    },
+    {
+      "name": "orders-filters-active",
+      "path": "/orders?pay=unpaid&source=whatsapp&lock=off"
+    },
+    {
+      "name": "orders-filter-sheet-active",
+      "path": "/orders?sheet=filter&pay=unpaid&source=whatsapp&lock=off"
+    },
+    {
+      "name": "orders-empty",
+      "path": "/orders?state=empty&lock=off"
+    },
+    {
+      "name": "orders-no-results",
+      "path": "/orders?state=no-results&lock=off"
+    },
+    {
+      "name": "order-new-empty",
+      "path": "/orders/new?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "order-new-draft",
+      "path": "/orders/new?state=draft&lock=off"
+    },
+    {
+      "name": "order-new-oversell",
+      "path": "/orders/new?state=oversell&lock=off"
+    },
+    {
+      "name": "order-new-duplicate-phone",
+      "path": "/orders/new?state=duplicate-phone&lock=off"
+    },
+    {
+      "name": "order-new-error",
+      "path": "/orders/new?state=error&lock=off"
+    },
+    {
+      "name": "order-new-privacy-off",
+      "path": "/orders/new?state=oversell&privacy=off&lock=off"
+    },
+    {
+      "name": "order-edit",
+      "path": "/orders/edit/?n=1048&lock=off"
+    },
+    {
+      "name": "order-detail-delivered-partial",
+      "path": "/orders/view/?n=1042&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "order-detail-delivered-partial-privacy-off",
+      "path": "/orders/view/?n=1042&privacy=off&lock=off"
+    },
+    {
+      "name": "order-detail-new-unpaid",
+      "path": "/orders/view/?n=1048&lock=off"
+    },
+    {
+      "name": "order-detail-new-partial",
+      "path": "/orders/view/?n=1047&lock=off"
+    },
+    {
+      "name": "order-detail-delivered-paid",
+      "path": "/orders/view/?n=1049&lock=off"
+    },
+    {
+      "name": "order-detail-quick-sale",
+      "path": "/orders/view/?n=1050&lock=off"
+    },
+    {
+      "name": "order-detail-cancelled",
+      "path": "/orders/view/?n=1040&lock=off"
+    },
+    {
+      "name": "order-detail-returned",
+      "path": "/orders/view/?n=1044&state=returned&lock=off"
+    },
+    {
+      "name": "order-detail-not-found",
+      "path": "/orders/view/?n=9999&lock=off"
+    },
+    {
+      "name": "order-payment-sheet",
+      "path": "/orders/view/?n=1042&sheet=payment&lock=off"
+    },
+    {
+      "name": "order-payment-invalid",
+      "path": "/orders/view/?n=1042&sheet=payment&state=invalid-amount&lock=off"
+    },
+    {
+      "name": "order-payment-installment",
+      "path": "/orders/view/?n=1042&sheet=payment&state=installment-allocation&lock=off"
+    },
+    {
+      "name": "order-payment-void",
+      "path": "/orders/view/?n=1042&sheet=payment&state=void&lock=off"
+    },
+    {
+      "name": "order-deliver-confirm",
+      "path": "/orders/view/?n=1048&state=deliver-confirm&lock=off"
+    },
+    {
+      "name": "invoice",
+      "path": "/orders/invoice/?n=1042&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "invoice-long",
+      "path": "/orders/invoice/?n=1042&state=long&lock=off"
+    },
+    {
+      "name": "invoice-share",
+      "path": "/orders/invoice/?n=1042&state=share-open&lock=off"
+    },
+    {
+      "name": "invoice-arabic-ui",
+      "path": "/orders/invoice/?n=1042&lang=ar&lock=off"
+    },
+    {
+      "name": "installments-default",
+      "path": "/orders/installments/?n=1043&lock=off"
+    },
+    {
+      "name": "installments-mismatch",
+      "path": "/orders/installments/?n=1043&state=sum-mismatch&lock=off"
+    },
+    {
+      "name": "installments-existing",
+      "path": "/orders/installments/?n=1042&lock=off"
+    },
+    {
+      "name": "installments-no-balance",
+      "path": "/orders/installments/?n=1049&lock=off"
+    },
+    {
+      "name": "return-default",
+      "path": "/orders/return/?n=1046&lock=off"
+    },
+    {
+      "name": "return-exchange",
+      "path": "/orders/return/?n=1046&mode=exchange&lock=off"
+    },
+    {
+      "name": "return-qty-exceeded",
+      "path": "/orders/return/?n=1046&state=qty-exceeded&lock=off"
+    },
+    {
+      "name": "return-not-delivered",
+      "path": "/orders/return/?n=1048&lock=off"
+    },
+    {
+      "name": "return-cash-warning",
+      "path": "/orders/return/?n=1046&state=cash-warning&lock=off"
+    },
+    {
+      "name": "quick-sale-ready",
+      "path": "/quick-sale?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "quick-sale-cart",
+      "path": "/quick-sale?state=cart&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "quick-sale-permission-denied",
+      "path": "/quick-sale?state=permission-denied&lock=off"
+    },
+    {
+      "name": "quick-sale-not-found",
+      "path": "/quick-sale?state=not-found&lock=off"
+    },
+    {
+      "name": "quick-sale-credit-blocked",
+      "path": "/quick-sale?state=credit-blocked&lock=off"
+    },
+    {
+      "name": "quick-sale-oversell",
+      "path": "/quick-sale?state=oversell&lock=off"
+    },
+    {
+      "name": "quick-sale-split-payment",
+      "path": "/quick-sale?state=split-payment&lock=off"
+    },
+    {
+      "name": "quick-sale-success",
+      "path": "/quick-sale?state=success&lock=off"
+    },
+    {
+      "name": "products",
+      "path": "/products?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "products-privacy-off",
+      "path": "/products?privacy=off&lock=off"
+    },
+    {
+      "name": "products-empty",
+      "path": "/products?state=empty&lock=off"
+    },
+    {
+      "name": "products-no-results",
+      "path": "/products?state=no-results&lock=off"
+    },
+    {
+      "name": "products-low-stock",
+      "path": "/products?filter=low&lock=off"
+    },
+    {
+      "name": "products-low-stock-empty",
+      "path": "/products?filter=low&state=low-empty&lock=off"
+    },
+    {
+      "name": "products-archived",
+      "path": "/products?state=archived&lock=off"
+    },
+    {
+      "name": "products-filter-sheet",
+      "path": "/products?sheet=filter&lock=off"
+    },
+    {
+      "name": "products-filter-active",
+      "path": "/products?cat=cat-pants&lock=off"
+    },
+    {
+      "name": "products-search-open",
+      "path": "/products?search=open&lock=off"
+    },
+    {
+      "name": "product-detail",
+      "path": "/products/view/?id=p-001&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "product-detail-privacy-off",
+      "path": "/products/view/?id=p-001&privacy=off&lock=off"
+    },
+    {
+      "name": "product-detail-numeric-sizes",
+      "path": "/products/view/?id=p-003&lock=off"
+    },
+    {
+      "name": "product-detail-variant-sheet",
+      "path": "/products/view/?id=p-001&state=variant-sheet&lock=off"
+    },
+    {
+      "name": "product-detail-dup-barcode",
+      "path": "/products/view/?id=p-001&state=dup-barcode&lock=off"
+    },
+    {
+      "name": "product-detail-invalid",
+      "path": "/products/view/?id=p-001&state=invalid&lock=off"
+    },
+    {
+      "name": "product-detail-archived",
+      "path": "/products/view/?id=p-001&state=archived&lock=off"
+    },
+    {
+      "name": "product-create",
+      "path": "/products/new?lock=off"
+    },
+    {
+      "name": "product-create-from-barcode",
+      "path": "/products/new?barcode=2000000099999&lock=off"
+    },
+    {
+      "name": "customer-debtor",
+      "path": "/customers/view/?id=c-001&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "customer-overdue",
+      "path": "/customers/view/?id=c-002&lock=off"
+    },
+    {
+      "name": "customer-no-debt",
+      "path": "/customers/view/?id=c-004&lock=off"
+    },
+    {
+      "name": "customer-no-phone",
+      "path": "/customers/view/?id=c-009&lock=off"
+    },
+    {
+      "name": "customer-empty",
+      "path": "/customers/view/?id=c-010&lock=off"
+    },
+    {
+      "name": "customer-reminder-sheet",
+      "path": "/customers/view/?id=c-001&state=reminder&lock=off"
+    },
+    {
+      "name": "customer-no-whatsapp",
+      "path": "/customers/view/?id=c-001&state=no-whatsapp&lock=off"
+    },
+    {
+      "name": "debts",
+      "path": "/debts?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "debts-empty",
+      "path": "/debts?state=empty&lock=off"
+    },
+    {
+      "name": "debts-filter-sheet",
+      "path": "/debts?sheet=filter&lock=off"
+    },
+    {
+      "name": "debts-no-phone-row",
+      "path": "/debts?state=no-phone&lock=off"
+    },
+    {
+      "name": "debts-payment-prefilled",
+      "path": "/debts?sheet=payment&state=prefilled&lock=off"
+    },
+    {
+      "name": "purchase-locked",
+      "path": "/purchases/new?lock=off"
+    },
+    {
+      "name": "purchase-pin-sheet",
+      "path": "/purchases/new?sheet=pin&lock=off"
+    },
+    {
+      "name": "purchase-unlocked",
+      "path": "/purchases/new?privacy=off&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "purchase-empty-lines",
+      "path": "/purchases/new?privacy=off&state=empty-lines&lock=off"
+    },
+    {
+      "name": "purchase-cost-missing",
+      "path": "/purchases/new?privacy=off&state=cost-missing&lock=off"
+    },
+    {
+      "name": "purchase-cost-above-price",
+      "path": "/purchases/new?privacy=off&state=cost-above-price&lock=off"
+    },
+    {
+      "name": "purchase-from-low-stock",
+      "path": "/purchases/new?privacy=off&from=low&lock=off"
+    },
+    {
+      "name": "purchase-success",
+      "path": "/purchases/new?privacy=off&state=success&lock=off"
+    },
+    {
+      "name": "expenses",
+      "path": "/expenses?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "expenses-empty",
+      "path": "/expenses?state=empty&lock=off"
+    },
+    {
+      "name": "expenses-add-sheet",
+      "path": "/expenses?sheet=add&lock=off"
+    },
+    {
+      "name": "expenses-filter-sheet",
+      "path": "/expenses?sheet=filter&lock=off"
+    },
+    {
+      "name": "expenses-invalid",
+      "path": "/expenses?sheet=add&state=invalid&lock=off"
+    },
+    {
+      "name": "expenses-day-closed",
+      "path": "/expenses?state=closed-day-note&lock=off"
+    },
+    {
+      "name": "close-day",
+      "path": "/close-day?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "close-day-privacy-off",
+      "path": "/close-day?privacy=off&lock=off"
+    },
+    {
+      "name": "close-day-difference-no-note",
+      "path": "/close-day?privacy=off&state=difference-no-note&lock=off"
+    },
+    {
+      "name": "close-day-matched",
+      "path": "/close-day?state=matched&lock=off"
+    },
+    {
+      "name": "close-day-previous-open",
+      "path": "/close-day?state=previous-open&lock=off"
+    },
+    {
+      "name": "close-day-confirm",
+      "path": "/close-day?state=matched&sheet=confirm&lock=off"
+    },
+    {
+      "name": "close-day-closed",
+      "path": "/close-day?state=closed&lock=off"
+    },
+    {
+      "name": "labels-ready",
+      "path": "/labels?from=purchase&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "labels-no-printer",
+      "path": "/labels?state=no-printer&lock=off"
+    },
+    {
+      "name": "labels-printing",
+      "path": "/labels?state=printing&lock=off"
+    },
+    {
+      "name": "labels-unreachable",
+      "path": "/labels?state=unreachable&lock=off"
+    },
+    {
+      "name": "labels-paper-out",
+      "path": "/labels?state=paper-out&lock=off"
+    },
+    {
+      "name": "labels-done",
+      "path": "/labels?state=done&lock=off"
+    },
+    {
+      "name": "labels-pdf",
+      "path": "/labels?state=pdf&lock=off"
+    },
+    {
+      "name": "labels-empty",
+      "path": "/labels?state=empty&lock=off"
+    },
+    {
+      "name": "settings",
+      "path": "/settings?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "settings-backup-running",
+      "path": "/settings?state=backup-running&lock=off"
+    },
+    {
+      "name": "settings-backup-ok",
+      "path": "/settings?state=backup-ok&lock=off"
+    },
+    {
+      "name": "settings-backup-failed",
+      "path": "/settings?state=backup-failed&lock=off"
+    },
+    {
+      "name": "settings-backup-overdue",
+      "path": "/settings?state=backup-overdue&lock=off"
+    },
+    {
+      "name": "settings-backup-share",
+      "path": "/settings?state=backup-share&lock=off"
+    },
+    {
+      "name": "settings-backup-cancelled",
+      "path": "/settings?state=backup-cancelled&lock=off"
+    },
+    {
+      "name": "settings-restore-picker",
+      "path": "/settings?state=restore-picker&lock=off"
+    },
+    {
+      "name": "settings-auto-lock-custom",
+      "path": "/settings?state=auto-lock-custom&lock=off"
+    },
+    {
+      "name": "settings-auto-lock-restart",
+      "path": "/settings?state=auto-lock-restart&lock=off"
+    },
+    {
+      "name": "settings-auto-lock-invalid",
+      "path": "/settings?state=auto-lock-invalid&lock=off"
+    },
+    {
+      "name": "settings-pin-change",
+      "path": "/settings?state=pin-change&lock=off"
+    },
+    {
+      "name": "settings-arabic",
+      "path": "/settings?lang=ar&lock=off"
+    },
+    {
+      "name": "settings-arabic-backup-share",
+      "path": "/settings?lang=ar&state=backup-share&lock=off"
+    },
+    {
+      "name": "settings-arabic-privacy",
+      "path": "/settings?lang=ar&state=auto-lock-custom&lock=off"
+    },
+    {
+      "name": "settings-rial-latin-digits",
+      "path": "/settings?state=rial-latin&lock=off"
+    },
+    {
+      "name": "app-start-locked",
+      "path": "/"
+    },
+    {
+      "name": "lock",
+      "path": "/lock",
+      "allViewports": true
+    },
+    {
+      "name": "lock-failed",
+      "path": "/lock?state=failed"
+    },
+    {
+      "name": "lock-arabic",
+      "path": "/lock?lang=ar"
+    },
+    {
+      "name": "setup-1-shop",
+      "path": "/setup",
+      "allViewports": true
+    },
+    {
+      "name": "setup-1-filled",
+      "path": "/setup?step=1&state=filled"
+    },
+    {
+      "name": "setup-2-language",
+      "path": "/setup?step=2"
+    },
+    {
+      "name": "setup-3-pin",
+      "path": "/setup?step=3"
+    },
+    {
+      "name": "setup-3-pin-mismatch",
+      "path": "/setup?step=3&state=pin-mismatch"
+    },
+    {
+      "name": "setup-4-lock-backup",
+      "path": "/setup?step=4"
+    },
+    {
+      "name": "setup-5-ready",
+      "path": "/setup?step=5"
+    },
+    {
+      "name": "setup-arabic-1",
+      "path": "/setup?lang=ar"
+    },
+    {
+      "name": "setup-arabic-3",
+      "path": "/setup?step=3&lang=ar"
+    },
+    {
+      "name": "setup-arabic-5",
+      "path": "/setup?step=5&lang=ar"
+    },
+    {
+      "name": "orders-arabic",
+      "path": "/orders?lang=ar&lock=off"
+    },
+    {
+      "name": "order-new-arabic",
+      "path": "/orders/new?state=oversell&lang=ar&lock=off"
+    },
+    {
+      "name": "order-detail-arabic",
+      "path": "/orders/view/?n=1042&lang=ar&privacy=off&lock=off"
+    },
+    {
+      "name": "order-payment-arabic",
+      "path": "/orders/view/?n=1042&sheet=payment&lang=ar&lock=off"
+    },
+    {
+      "name": "installments-arabic",
+      "path": "/orders/installments/?n=1042&lang=ar&lock=off"
+    },
+    {
+      "name": "return-arabic",
+      "path": "/orders/return/?n=1042&lang=ar&lock=off"
+    },
+    {
+      "name": "invoice-share-arabic",
+      "path": "/orders/invoice/?n=1042&state=share-open&lang=ar&lock=off"
+    },
+    {
+      "name": "quick-sale-arabic",
+      "path": "/quick-sale?state=cart&lang=ar&lock=off"
+    },
+    {
+      "name": "products-arabic",
+      "path": "/products?lang=ar&lock=off"
+    },
+    {
+      "name": "product-detail-arabic",
+      "path": "/products/view/?id=p-001&lang=ar&privacy=off&lock=off"
+    },
+    {
+      "name": "customer-arabic",
+      "path": "/customers/view/?id=c-001&lang=ar&lock=off"
+    },
+    {
+      "name": "debts-arabic",
+      "path": "/debts?lang=ar&lock=off"
+    },
+    {
+      "name": "purchase-arabic",
+      "path": "/purchases/new?privacy=off&lang=ar&lock=off"
+    },
+    {
+      "name": "expenses-arabic",
+      "path": "/expenses?lang=ar&lock=off"
+    },
+    {
+      "name": "close-day-arabic",
+      "path": "/close-day?privacy=off&lang=ar&lock=off"
+    },
+    {
+      "name": "labels-arabic",
+      "path": "/labels?from=purchase&lang=ar&lock=off"
+    },
+    {
+      "name": "pin-entry",
+      "path": "/?sheet=pin&lock=off"
+    },
+    {
+      "name": "pin-wrong",
+      "path": "/?sheet=pin&state=wrong&lock=off"
+    },
+    {
+      "name": "pin-locked-out",
+      "path": "/?sheet=pin&state=locked&lock=off"
+    },
+    {
+      "name": "pin-success",
+      "path": "/?sheet=pin&state=success&lock=off"
+    },
+    {
+      "name": "pin-forgot",
+      "path": "/?sheet=pin&state=forgot&lock=off"
+    },
+    {
+      "name": "pin-forgot-failed",
+      "path": "/?sheet=pin&state=forgot-failed&lock=off"
+    },
+    {
+      "name": "pin-forgot-new",
+      "path": "/?sheet=pin&state=forgot-new&lock=off"
+    },
+    {
+      "name": "pin-arabic",
+      "path": "/?sheet=pin&lang=ar&lock=off"
+    },
+    {
+      "name": "more",
+      "path": "/more?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "more-privacy-off",
+      "path": "/more?privacy=off&lock=off"
+    },
+    {
+      "name": "more-backup-overdue",
+      "path": "/more?state=backup-overdue&lock=off"
+    },
+    {
+      "name": "more-arabic",
+      "path": "/more?lang=ar&lock=off"
+    },
+    {
+      "name": "customers",
+      "path": "/customers?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "customers-debt-filter",
+      "path": "/customers?filter=debt&lock=off"
+    },
+    {
+      "name": "customers-overdue-filter",
+      "path": "/customers?filter=overdue&lock=off"
+    },
+    {
+      "name": "customers-filter-sheet",
+      "path": "/customers?sheet=filter&lock=off"
+    },
+    {
+      "name": "customers-search-open",
+      "path": "/customers?search=open&lock=off"
+    },
+    {
+      "name": "customers-empty",
+      "path": "/customers?state=empty&lock=off"
+    },
+    {
+      "name": "customers-add-sheet",
+      "path": "/customers?sheet=add&lock=off"
+    },
+    {
+      "name": "customers-arabic",
+      "path": "/customers?lang=ar&lock=off"
+    },
+    {
+      "name": "search-empty",
+      "path": "/search?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "search-results-mixed",
+      "path": "/search?q=%D9%85%D8%B1%DB%8C%D9%85&lock=off"
+    },
+    {
+      "name": "search-results-product",
+      "path": "/search?q=%D9%85%D8%A7%D9%86%D8%AA%D9%88&lock=off"
+    },
+    {
+      "name": "search-results-barcode",
+      "path": "/search?q=2000000010017&lock=off"
+    },
+    {
+      "name": "search-results-phone",
+      "path": "/search?q=0912&lock=off"
+    },
+    {
+      "name": "search-results-order-number",
+      "path": "/search?q=1042&lock=off"
+    },
+    {
+      "name": "search-no-results",
+      "path": "/search?q=zzz&lock=off"
+    },
+    {
+      "name": "search-unknown-barcode",
+      "path": "/search?q=2000000099999&lock=off"
+    },
+    {
+      "name": "search-arabic",
+      "path": "/search?q=%D9%85%D8%A7%D9%86%D8%AA%D9%88&lang=ar&lock=off"
+    },
+    {
+      "name": "categories",
+      "path": "/categories?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "categories-empty",
+      "path": "/categories?state=empty&lock=off"
+    },
+    {
+      "name": "categories-add-sheet",
+      "path": "/categories?sheet=add&lock=off"
+    },
+    {
+      "name": "categories-search-open",
+      "path": "/categories?search=open&lock=off"
+    },
+    {
+      "name": "categories-edit-letters",
+      "path": "/categories?edit=cat-manto&lock=off"
+    },
+    {
+      "name": "categories-edit-numbers",
+      "path": "/categories?edit=cat-pants&lock=off"
+    },
+    {
+      "name": "categories-edit-free",
+      "path": "/categories?edit=cat-scarf&lock=off"
+    },
+    {
+      "name": "categories-invalid",
+      "path": "/categories?sheet=add&state=invalid&lock=off"
+    },
+    {
+      "name": "suppliers",
+      "path": "/suppliers?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "suppliers-empty",
+      "path": "/suppliers?state=empty&lock=off"
+    },
+    {
+      "name": "suppliers-add-sheet",
+      "path": "/suppliers?sheet=add&lock=off"
+    },
+    {
+      "name": "suppliers-search-open",
+      "path": "/suppliers?search=open&lock=off"
+    },
+    {
+      "name": "supplier-detail",
+      "path": "/suppliers/view/?id=s-001&lock=off"
+    },
+    {
+      "name": "supplier-detail-privacy-off",
+      "path": "/suppliers/view/?id=s-001&privacy=off&lock=off"
+    },
+    {
+      "name": "supplier-detail-no-purchases",
+      "path": "/suppliers/view/?id=s-001&state=empty&lock=off"
+    },
+    {
+      "name": "supplier-edit-sheet",
+      "path": "/suppliers/view/?id=s-002&sheet=edit&lock=off"
+    },
+    {
+      "name": "supplier-not-found",
+      "path": "/suppliers/view/?id=s-012&lock=off"
+    },
+    {
+      "name": "purchase-detail-locked",
+      "path": "/purchases/view/?id=pu-003&lock=off"
+    },
+    {
+      "name": "purchase-detail",
+      "path": "/purchases/view/?id=pu-003&privacy=off&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "purchase-detail-extra-cost",
+      "path": "/purchases/view/?id=pu-001&privacy=off&lock=off"
+    },
+    {
+      "name": "purchase-detail-not-found",
+      "path": "/purchases/view/?id=pu-019&privacy=off&lock=off"
+    },
+    {
+      "name": "reports-day",
+      "path": "/reports?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "reports-day-privacy-off",
+      "path": "/reports?privacy=off&lock=off"
+    },
+    {
+      "name": "reports-week",
+      "path": "/reports?range=week&privacy=off&lock=off"
+    },
+    {
+      "name": "reports-month",
+      "path": "/reports?range=month&privacy=off&lock=off"
+    },
+    {
+      "name": "reports-month-privacy-on",
+      "path": "/reports?range=month&lock=off"
+    },
+    {
+      "name": "reports-empty",
+      "path": "/reports?state=empty&lock=off"
+    },
+    {
+      "name": "reports-arabic",
+      "path": "/reports?lang=ar&privacy=off&lock=off"
+    },
+    {
+      "name": "import-start",
+      "path": "/import-export?lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "import-preview",
+      "path": "/import-export?state=preview&lock=off"
+    },
+    {
+      "name": "import-preview-errors-only",
+      "path": "/import-export?state=errors-only&lock=off"
+    },
+    {
+      "name": "import-done",
+      "path": "/import-export?state=done&lock=off"
+    },
+    {
+      "name": "export-privacy-on",
+      "path": "/import-export?tab=export&lock=off"
+    },
+    {
+      "name": "export-privacy-off",
+      "path": "/import-export?tab=export&privacy=off&lock=off"
+    },
+    {
+      "name": "export-ready",
+      "path": "/import-export?tab=export&state=ready&privacy=off&lock=off"
+    },
+    {
+      "name": "import-preview-arabic",
+      "path": "/import-export?state=preview&lang=ar&lock=off"
+    },
+    {
+      "name": "stock-history",
+      "path": "/products/history/?id=p-001&lock=off",
+      "allViewports": true
+    },
+    {
+      "name": "stock-history-privacy-off",
+      "path": "/products/history/?id=p-001&privacy=off&lock=off"
+    },
+    {
+      "name": "stock-history-variant",
+      "path": "/products/history/?id=p-001&variant=p-001%3AM%3A%D9%85%D8%B4%DA%A9%DB%8C&lock=off"
+    },
+    {
+      "name": "stock-history-empty",
+      "path": "/products/history/?id=p-001&state=empty&lock=off"
+    },
+    {
+      "name": "stock-adjust-sheet",
+      "path": "/products/history/?id=p-001&sheet=adjust&lock=off"
+    },
+    {
+      "name": "stock-adjust-from-product",
+      "path": "/products/view/?id=p-001&sheet=adjust&lock=off"
+    },
+    {
+      "name": "stock-history-arabic",
+      "path": "/products/history/?id=p-001&lang=ar&lock=off"
+    }
   ]
 }

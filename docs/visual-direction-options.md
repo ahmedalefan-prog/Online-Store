@@ -182,3 +182,77 @@ Reason: most of the screens in this product are lists, amounts and balances (ord
 - Whether he wants a dark mode for night use (tokens above are ready) or follow the phone setting.
 - Mocks show the "ایجاد" button as a labelled shortcut instead of an icon-only "+", per the no-unlabelled-actions rule; this changes the prototype's floating action.
 - These mocks use fixtures from `screens.md`. Two small additions are derived from fixtures 4.6, not invented: "۲ قسط معوق" (two of the three instalments are overdue) and the order #1047 payment date ۱۴۰۵/۰۹/۰۸ (today).
+
+---
+
+## D. ویترین روشن (سبک کوین): airy cards, big light numbers, meaningful colour
+
+Added after the owner uploaded a UI kit ("Cooin", a wallet app) as his preferred look. Mocks (390 px): `reports/visual-options/d-home.html`, `reports/visual-options/d-order.html`. Append `?theme=dark` to either URL to see the dark tokens.
+
+**Character**
+
+| Word | What it means on screen |
+|---|---|
+| هوادار (airy) | Light grey page `#F4F4F5`, white surfaces, 16 px margins, 12 px gaps, one big centred figure at the top of Home and of the order. |
+| درشت (big figures) | Headline 44 px in Vazirmatn 500, small muted caption above it, unit "تومان" small beside it. |
+| رنگ‌معنادار (colour with meaning) | A 4 px strip on the top edge of a card, only on cards whose content needs action (orange) or is money in (green). |
+
+**Typography**
+- Vazirmatn 400 / 500 / 600. 500 is used only for big figures, 600 for labels and amounts in lists, 400 for the rest; no region mixes more than two weights.
+- Scale (5): 12 / 14 / 16 / 24 / 44. Tabular figures.
+- Font decision: the kit's Helvetica-style light numerals have no Persian equivalent, and Vazirmatn's Persian zero "۰" is a small dot, which gets thin at weight 300 and can be mistaken for a separator or a speck in bright light. So the headline is 500, not 300; the "light" feel comes from size, space and ink colour, not from a thin weight. I could not render the page in this environment: check the zeros in "۵٬۸۵۰٬۰۰۰" at 44 px on the phone. If they still look weak, switch the headline to Noto Sans Arabic 500 (its Persian digits have a larger zero; already used in C).
+
+**Colour tokens (light)**
+
+| Role | Hex |
+|---|---|
+| page / surface | `#F4F4F5` / `#FFFFFF` |
+| text / muted / line | `#0F0F0F` / `#65686C` / `#E4E5E8` |
+| primary button, active tab | ink `#0F0F0F`, white label, pill radius 55 |
+| orange: strip / solid with white icon / text | `#FF7141` (kit) / `#E5501A` / `#B8420F` (5.5:1 on white) |
+| green: strip / solid / text / chart line | `#21CE99` (kit) / `#0B8A62` / `#0B7D5A` / `#12A87A` |
+| blue: solid / text (links) | `#3B5FE8` / `#2F54D6` |
+| critical (red) | `#B42318` |
+| dark mode | page `#0F0F0F`, surface `#1A1A1C`, text `#F5F5F5`, muted `#9EA1A5`, line `#2B2B2E`, orange `#FF7141` text `#FF8A63`, green `#21CE99` text `#3DDBAA`, blue `#6F8CFF` text `#8CA3FF`, critical `#FF6B5E`, button `#F5F5F5` with ink label; icons on solid fills turn ink; no shadows, 1 px borders instead |
+
+**Colour meaning (the kit uses colour per card at random; here each colour has a job)**
+
+| Colour | Meaning | Where |
+|---|---|---|
+| Orange | needs action: debts, unpaid, low stock, remaining balance | Debts card and low-stock card strip, "پرداخت‌نشده" text, order remaining-balance card |
+| Green | money in | 7-day sales line, "بیشتر از دیروز" delta, paid portion bar, payments card |
+| Blue | orders and neutral information | links, new-orders badge, "همه سفارش‌ها"; never a strip |
+| Red | critical only | overdue instalments, cancel order, void payment |
+| Ink / grey | everything else | buttons, tabs, routine cards |
+
+Status is still never colour alone: every state keeps an icon and a word.
+
+**Radius, shadow, density**
+- Cards radius 10, buttons and badges radius 55 (pill). Soft shadow `0 2px 14px rgba(15,15,15,.08)` on cards only; none in dark mode.
+- Spacing unit 4. Density: low on summary blocks, medium in lists (rows about 64 px).
+
+**Signature element: the strip card with the big figure.** On Home, a centred 44 px sales figure, range tabs ("امروز | ۷ روز | ۳۰ روز") and a card with a 7-day area chart (green line, flat tint, dashed average line, today's point ringed, delta versus yesterday). On the order, the remaining balance as a big figure with a paid-progress bar. The chart serves the ISA-101 "trend beside the value" rule; the fixture values are plausible, not from `screens.md`: ۳٬۲۴۰٬۰۰۰ / ۴٬۱۱۰٬۰۰۰ / ۲٬۸۳۰٬۰۰۰ / ۶٬۳۸۰٬۰۰۰ / ۵٬۲۴۰٬۰۰۰ / ۴٬۶۰۰٬۰۰۰ / ۵٬۸۵۰٬۰۰۰ for ۲ to ۸ آذر. Chart time runs left to right, oldest left, as in the RTL skill.
+
+**Adaptations for a list-heavy app** (rules from the owner and orchestrator)
+1. Big airy cards and the big headline number appear only for summaries: Home sales, Home attention cards, order totals. Every list (recent orders, items, payments, and all later lists) is compact rows inside one white surface with hairline dividers, never one card per item; same fonts and colours.
+2. Big numbers use Vazirmatn 500, not 300, so Persian zeros stay readable in bright shop light.
+3. The coloured top strip appears only where it carries meaning: orange = needs action or debt, green = paid or money in. Neutral cards (details, items, summary, history, recent orders, new-orders count) have no strip.
+
+**What we took from the kit and what we changed**
+
+| Took | Changed |
+|---|---|
+| Big centred figure with a small grey caption | Persian digits and Toman; weight 500 instead of a light Latin face; caption has no caps |
+| White cards, radius 10, soft shadow, 4 px top strip | Strip only when meaningful; no strip on routine cards |
+| Accent colours orange, green, blue | Given fixed meanings; text uses darker variants for 4.5:1 contrast; critical red kept separate |
+| Soft area chart and range tabs | Flat tint instead of the kit's fade (a gradient is banned by `ui-quality`); average line and a today marker added; tabs are 44 px targets with an ink underline |
+| Round badges, pill buttons (radius 55) | Badges carry an icon and sit beside a word; primary button is ink, not an accent colour |
+| Generous whitespace | Lists stay compact so 8 orders still fit per screen |
+| Dark screen | Dark tokens above; mock switches with `?theme=dark` |
+| Not taken | Burger menu, dropdown arrow on the balance, brand names, icons and artwork; bottom navigation stays a labelled tab bar with the "ایجاد" pill |
+
+**Why it fits this owner:** it is the look he chose, and it suits a boutique better than a ledger or a tool. The big sales number and the trend answer "how is today going" in one look; the orange cards answer "what needs me".
+
+**Trade-offs:** the most colour of the four, so it is the one most at risk of ISA-101 colour fatigue; the three rules above and the 4 px strip limit it, and if many cards are orange at once the strips should drop first, keeping the words. Lower contrast than B or C (muted text 5.5:1 on white, 4.5:1 on the page grey), weaker in direct sun; shadows and area tint barely show in glare, which is why meaning never depends on them. Needs one font weight more than B (500).
+
+**Compared with B (earlier recommendation):** D is friendlier and shows the trend; B is stronger for tables (instalments, reports, close the day) and for glare. A workable merge: D for Home, order totals and summaries; B's ledger rows with tabular alignment for reports and closing the day, inside the same tokens.

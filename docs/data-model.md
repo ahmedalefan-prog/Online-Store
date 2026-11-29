@@ -1,6 +1,6 @@
 # Data model — Online Store
 
-Logical model only. The storage engine is decided in Phase 3 (ADR). All data lives on the phone; backups copy everything (A16).
+Logical model only. The storage engine is decided in Phase 3 (ADR). All data lives on the phone; a backup file copies everything except `DEVICE_LOCAL` (A16 as amended 2026-11-29: unencrypted, no password).
 
 Conventions:
 - Money: whole Toman, integer (A5). Rial is a display setting only.
@@ -226,20 +226,27 @@ erDiagram
     string currency_display "toman | rial"
     string digits "local | latin"
     int low_stock_default "2"
-    string privacy_pin_hash
-    int privacy_rehide_minutes "5"
-    string backup_interval "weekly | monthly"
-    timestamp last_backup_at
-    string printer_id
+    int privacy_rehide_minutes "default 5; 1..1440; null = only on app restart"
+    bool app_lock "default true; phone fingerprint/screen lock at open"
+    string backup_interval "weekly | monthly; reminder only, default weekly"
+    timestamp last_backup_at "when a backup file was last handed to an app"
     int next_order_number
+  }
+  DEVICE_LOCAL {
+    string privacy_pin_hash "salted slow hash; never in backups"
+    string privacy_pin_salt
+    int pin_failures
+    timestamp pin_locked_until
+    string printer_id "bonded printer address; per phone"
   }
   BACKUP_LOG {
     id id PK
     timestamp at
-    string target "cloud | file"
-    string result "ok | failed"
-    string error
+    string result "shared | failed"
+    string error "e.g. not enough free space"
+    string file_name
     int size_bytes
+    int photo_count
   }
 ```
 
@@ -259,12 +266,15 @@ erDiagram
 | Customer balance | Σ order totals (not cancelled) − Σ returns − Σ net payments; plus `credit_balance` held |
 | Day close | One per Tehran date; immutable after `closed_at`; totals snapshot stored |
 | Privacy | `avg_cost`, `unit_cost`, purchase amounts and every profit value are hidden in UI, reports, PDF and exports while privacy mode is on |
+| Backup content | Every entity except `DEVICE_LOCAL`; no encryption, no password. `last_backup_at` and a `BACKUP_LOG` row (`shared`) are written only when the share sheet hands the file to an app; closing the sheet without choosing an app writes nothing; building the file fails (e.g. storage full) → `failed` row with the error |
+| Backup overdue | `now − last_backup_at > 7 days` (weekly) or `> 30 days` (monthly) |
+| Restore | Replaces every entity except `DEVICE_LOCAL`, so the current PIN, lockout state and paired printer stay |
 
 ## Searchable fields
 Product name, variant barcode, customer name, customer phone (any part, digits normalised so Persian/Arabic/Latin digits all match), order number.
 
 ## Retention
-Keep everything, forever, on the phone (round 5). No automatic deletion. Archived records are hidden from lists by default and stay in reports and history. Cloud keeps the last 6 backups (A16).
+Keep everything, forever, on the phone (round 5). No automatic deletion. Archived records are hidden from lists by default and stay in reports and history. The app keeps no copies of user backup files; old backups live wherever the owner shared them, and he decides how many to keep (A16 as amended, FR-69).
 
 ## Expected volumes (sizing)
 | Entity | Expected | Design limit |
@@ -274,3 +284,11 @@ Keep everything, forever, on the phone (round 5). No automatic deletion. Archive
 | Customers | ~500 | 5,000 |
 | Orders + quick sales | ≤ 50/day | 100,000 |
 | Photos | ~2,000 | 5,000 (≤ 1.5 GB) |
+
+## Revision 2026-11-29
+Aligned with the settled decisions in `PROJECT_STATE.md` and the backup contract in ADR-004.
+- Intro: backups copy everything except `DEVICE_LOCAL`; unencrypted, no password.
+- `SETTINGS`: `privacy_rehide_minutes` now 1–1,440 or null ("only on app restart"), default 5; `app_lock` added; `backup_interval` is a reminder only; `privacy_pin_hash` and `printer_id` moved out.
+- New `DEVICE_LOCAL` (not in backups): PIN hash, salt, lockout state, paired printer.
+- `BACKUP_LOG`: `target` (cloud | file) removed; `result` = shared | failed; `file_name`, `photo_count` added.
+- Key rules: backup content, overdue and restore rules added. Retention: "cloud keeps the last 6 backups" removed.

@@ -96,37 +96,37 @@ Every requirement is testable. "Reference phone" = Android 10+, 4 GB RAM, ~2023 
 | FR-58 | All dates shown in Solar Hijri; business day boundary 00:00 Asia/Tehran regardless of phone time zone (A4). | Phone set to Europe/Berlin, sale at 23:00 Tehran time → counted on that Tehran date. |
 | FR-59 | Digits: UI uses Persian digits in Persian, Arabic-Indic in Arabic, or Latin by setting; one system per screen. Input accepts any of the three. | Typing "۱۲۳", "١٢٣" or "123" in a price field saves 123. |
 | FR-60 | Search (S03) by product name, barcode, customer name or phone, order number; matches partial text and normalises digits and Arabic/Persian letter variants (ي/ی, ك/ک). | "كريم" finds "کریم"; "0912" finds +98912…. |
-| FR-61 | First-run setup (S01) collects shop profile, language, currency, PIN, backup interval and password, and offers restore or Excel import. | Fresh install reaches Home only after required fields (shop name, PIN, backup password). |
+| FR-61 | First-run setup (S01, 5 steps) collects shop profile, language, currency, privacy PIN, privacy auto-lock time, app-open lock on/off (default on) and backup reminder interval (default weekly). There is no backup password. It points to Excel import for an existing product list; restoring a backup file is done from S31 (FR-68). | Fresh install reaches Home only after shop name and a confirmed PIN; no step asks for a backup password; the chosen values appear in S31 afterwards. |
 
 ### Privacy mode
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | FR-62 | Privacy mode is on at app start; one tap turns it on; turning it off needs the PIN (A15). | Cold start → cost and profit show "••••"; tap eye → PIN prompt. |
-| FR-63 | Privacy mode turns on by itself after the app is in the background for the configured time (default 5 min, range 1–60) or when the phone locks. | Background 5 min → returns with privacy on. |
+| FR-63 | Privacy mode turns on by itself after the app has been in the background for the auto-lock time the owner sets in S01/S31: presets 1, 5, 15, 30, 60 min, any whole number of minutes from 1 to 1,440, or "only on app restart" (no background timer). Default 5 min. It also turns on when the phone locks, except with "only on app restart". | Set 15 → 14 min in background keeps privacy off, 15 min turns it on. Set 1,441 or 0 → rejected with the allowed range. Set "only on app restart" → 2 h in background keeps privacy off; cold start turns it on. |
 | FR-64 | While privacy is on: cost, average cost, purchase prices, purchase totals, profit, margin and stock value at cost are hidden in every screen, report, chart, PDF and Excel export; S23/S24 require the PIN. | Automated scan of every screen and export in privacy mode finds none of the seeded cost/profit values. |
 
 ### Backup and restore
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| FR-65 | Scheduled cloud backup weekly or monthly (owner's choice), encrypted with the backup password, including all data and photos; retry every 6 h on failure. | With interval weekly, a backup runs within 24 h after day 7 when the network is available. |
-| FR-66 | Manual **Back up now** and **Export to file** (encrypted backup file via share sheet). | Both produce a file that restores on a clean install. |
-| FR-67 | Home always shows the last successful backup date; when it is older than the interval, a banner with **Back up now** shows on Home until a backup succeeds. | Last backup 8 days ago with weekly interval → banner visible. |
-| FR-68 | Restore from cloud or file after password entry, showing backup date and record counts, replacing all current data after confirmation; all-or-nothing. | Restore of a full data set → counts match; killing the app during restore leaves the previous data intact. |
-| FR-69 | The cloud keeps the last 6 backups; older ones are removed after a new backup succeeds. | 7th backup → 6 remain, oldest gone. |
+| FR-65 | Backup reminder interval: weekly (7 days) or monthly (30 days), set in S01/S31, default weekly. The app never backs up or uploads by itself; the interval only decides when a backup is overdue (FR-67). | Interval weekly, no action for 10 days → no file created, no network use, banner shown from day 8. Switching to monthly hides the banner until day 31. |
+| FR-66 | One action, **Create backup file and send** (S31, Home banner), builds a single unencrypted `.zip` with all data and photos (device-only items excluded, SEC-01/SEC-05) and opens the Android share sheet; the owner chooses where it goes (WhatsApp, Telegram, Drive, phone files, …). No cloud service is built in. | The file shared to phone files restores on a clean install with equal record and photo counts. Closing the share sheet without choosing an app → "file not sent; backup not recorded", last backup date unchanged. |
+| FR-67 | Home always shows the date of the last backup file that was handed to an app from the share sheet; when it is older than the interval, a banner with **Create backup file** shows on Home until a backup file is shared. The app cannot confirm the destination received it. | Last backup 8 days ago with weekly interval → banner visible; after sharing a file → banner gone and date = today. |
+| FR-68 | Restore from a backup file picked with the phone's file picker (no password): the app checks the file (SEC-09), shows its date and record counts, warns that current data will be replaced, and replaces all data only after confirmation; all-or-nothing. The current privacy PIN stays. | Restore of a full data set → counts match the file; killing the app during restore leaves the previous data intact; PIN before = PIN after. |
+| FR-69 | The app keeps no copies of user backups: the shared `.zip` and its temporary files are removed from app storage once the share sheet closes. Keeping or deleting old backup files is up to the owner in the destination he chose. | After 3 backups, app storage holds no user backup `.zip`; app storage size before and after a backup differs by < 1 MB. |
 
 ## Non-functional — NFR
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
 | NFR-01 | Order entry: an existing customer with 3 items, 1 payment, saved, in ≤ 60 s by the owner after 1 day of use. | Timed test, median of 5 runs ≤ 60 s; ≤ 12 taps excluding typing search text. |
 | NFR-02 | Quick sale of 1 scanned item paid in cash in ≤ 15 s from opening S08. | Timed, median of 5 runs. |
-| NFR-03 | Every feature except cloud backup/restore works with no network (airplane mode), with no error message and no loss of data. | Full screen tour + F1–F7, F9 in airplane mode pass. |
+| NFR-03 | Every feature, including creating and restoring a backup file, works with no network (airplane mode), with no error message and no loss of data. Delivery of shared files (invoice, backup, Excel) is done by the app the owner picks, which may queue it. | Full screen tour + F1–F9 in airplane mode pass; backup saved to phone files and restored in airplane mode. |
 | NFR-04 | Barcode scan to item in cart ≤ 1.5 s at shop lighting (≥ 200 lux) on the reference phone, for labels printed by the chosen printer. | 20 scans, 95th percentile ≤ 1.5 s, ≥ 19 succeed on first try. |
 | NFR-05 | Search returns results ≤ 300 ms on the full data set on the reference phone. | 20 queries, 95th percentile ≤ 300 ms. |
 | NFR-06 | Cold start to usable Home ≤ 3 s; any screen transition ≤ 500 ms on the full data set. | Measured 10 times on the reference phone. |
 | NFR-07 | Reports for a 31-day range compute in ≤ 2 s; close the day in ≤ 1 s, on the full data set. | Timed on the reference phone. |
 | NFR-08 | Invoice PDF generated in ≤ 3 s, size ≤ 500 KB, fonts embedded. | 20-line invoice measured. |
 | NFR-09 | Printing 20 labels completes in ≤ 60 s once connected (target; confirm with the chosen printer in Phase 3). | Timed with the chosen printer. |
-| NFR-10 | Full backup of the full data set (incl. photos) completes in ≤ 10 min on a 5 Mbit/s uplink; restore in ≤ 10 min. | Measured with network throttling. |
+| NFR-10 | Building the backup file of the full data set (incl. photos) takes ≤ 10 min from tap to the share sheet opening; restoring the same file takes ≤ 10 min from confirmation to Home, both on the reference phone. Upload time in the app the owner picks is not counted. | Measured 3 times each on the reference phone with the full data set; the slowest run ≤ 10 min. |
 | NFR-11 | No data loss on app kill, phone restart or battery death: every saved action is durable when the success message shows. | Kill the app 50 times right after save → 50/50 records present. |
 | NFR-12 | Stock integrity: cached on-hand/reserved always equal the sum of movements. | Integrity check after a 10,000-operation random test = 0 mismatches. |
 | NFR-13 | Money calculations exact in whole Toman; no floating-point rounding drift. | Property test of 10,000 random orders: totals equal integer reference. |
@@ -134,7 +134,7 @@ Every requirement is testable. "Reference phone" = Android 10+, 4 GB RAM, ~2023 
 | NFR-15 | RTL correctness in Arabic and Persian: no physical-direction styling; numbers, phone numbers, barcodes and order numbers isolated so they never reorder. | `arabic-rtl-ui` checklist passes; screenshot review of every screen in both languages. |
 | NFR-16 | App storage ≤ 2 GB on the design-limit data set (`data-model.md`). | Measured after seeding the design limit. |
 | NFR-17 | Works on Android 10 and newer. | Smoke test on Android 10 and the newest stable Android. |
-| NFR-18 | Works the same inside Iran (with or without VPN) and abroad; only backup depends on a remote service. | Backup tested from an Iranian network with the owner's usual VPN, and without VPN (failure path shown, file export works). |
+| NFR-18 | Works the same inside Iran (with or without VPN) and abroad: no feature depends on a remote service, and the app makes no network requests of its own. | Full screen tour + backup and restore on an Iranian network with VPN, without VPN and in airplane mode give the same results; network capture shows no requests from the app (SEC-07). |
 
 ## Hardware peripherals — HW
 | ID | Requirement | Acceptance criteria |
@@ -146,23 +146,31 @@ Every requirement is testable. "Reference phone" = Android 10+, 4 GB RAM, ~2023 
 ## Security — SEC
 | ID | Requirement | Acceptance criteria |
 |---|---|---|
-| SEC-01 | Privacy PIN 4–6 digits, stored only as a salted slow hash, never in plain text, never in backups in readable form. | Inspection of storage and backup shows no PIN. |
+| SEC-01 | Privacy PIN 4–6 digits, stored only as a salted slow hash, never in plain text, and never in backup files in any form (not even hashed). | Inspection of app storage shows no plain PIN; the backup file contains neither the PIN nor its hash or salt. |
 | SEC-02 | Wrong PIN back-off: after 5 failures wait 30 s, doubling per further failure up to 15 min; survives app restart. | Test 10 failures with restart in between. |
 | SEC-03 | Privacy mode leaks nothing: hidden values are not rendered (not just visually masked), not present in exports, PDFs, share previews or the app switcher thumbnail. | Accessibility tree and exported files contain no cost/profit values while privacy is on; app switcher screenshot shows masked values. |
-| SEC-04 | Forgotten PIN reset requires the phone's screen-lock verification (pending user confirmation). | Reset without phone credential is impossible. |
-| SEC-05 | Backups (cloud and file) are encrypted with a key derived from the owner's backup password using a modern authenticated cipher; the password is never uploaded. | Backup file is unreadable without the password; tampered file fails to restore. |
-| SEC-06 | Backup service credentials and any keys live only in the phone's secure key storage and CI secrets, never in the repository or the app bundle. | Repo and APK secret scan = 0 findings. |
-| SEC-07 | No data leaves the phone except: backups to the chosen service, and files/messages the owner shares himself. No analytics, crash reporting or tracking that includes shop or customer data. | Network capture during a full screen tour shows no traffic except backup. |
+| SEC-04 | Forgotten PIN reset requires the phone's screen-lock verification (fingerprint, pattern, PIN or password), then a new PIN (owner's decision 2026-11-29). | Reset without phone credential is impossible; after verification a new PIN is set and the old one no longer works. |
+| SEC-05 | Backup files are **not encrypted** and have no password (owner's decision 2026-11-29). They must not contain device-only secrets (PIN hash, salt, lockout state), and the backup screen and share step say, before each backup, that anyone who gets the file can read it. | Backup file opens with a standard zip tool; it contains no PIN hash/salt/lockout state; the "file is not encrypted" line is visible in S31 and on the share step. |
+| SEC-06 | The only secrets in the project are the release-signing keystore and its passwords, kept in CI secrets (plus the owner's offline copy); the app has no service credentials or API keys. Nothing secret is in the repository or the app bundle. | Repo and APK secret scan = 0 findings. |
+| SEC-07 | No data leaves the phone except files and messages the owner shares himself through the share sheet or WhatsApp. No backup service, analytics, crash reporting or tracking; Android's automatic cloud backup of app data is disabled. | Network capture during a full screen tour, a backup and a restore shows no requests from the app; Android backup tooling reports no app data included. |
 | SEC-08 | Local data stays in app-private storage; exported files go only where the owner shares them. | Other apps cannot read app data on a non-rooted phone (checked with a test app). |
 | SEC-09 | Restore validates format, version and integrity before replacing any data. | Corrupted and newer-version files are refused with a reason; data untouched. |
+| SEC-10 | App-open lock (owner's decision 2026-11-29): on by default, can be turned off in S31. When on, the app asks for the phone's fingerprint or screen lock at cold start and when it returns from the background after the privacy auto-lock time (FR-63), before showing any data. | Lock on: cold start shows the phone's prompt before Home; cancelling it shows no data. Lock off in S31: cold start opens Home directly with privacy on. |
 
 ## Out of scope (matches the brief)
 - Never: in-app online payments; customer-facing shop / storefront; multiple branches.
 - Later: official accounting / tax filing; automatic import of orders from WhatsApp/Telegram.
-- Not in v1 (analyst assumptions, confirm): supplier credit/balances (A13); multi-device sync; staff accounts; automatic sending of messages.
+- Not in v1 (accepted at the design freeze, 2026-11-29): supplier credit/balances (A13); multi-device sync; staff accounts; automatic sending of messages.
+- Not in v1 (owner's decisions 2026-11-29): any cloud backup service or upload; encrypted or password-protected backups; automatic/background backups.
 
 ## Assumptions
-As listed in `product-brief.md` (user defaults and analyst A1–A22). Requirements depending most on analyst assumptions: FR-12/13 (A1, A2), FR-43–46 (A3, A14), FR-58 (A4), FR-59 (A6), FR-62–63 (A15), FR-65/69 (A16), SEC-04.
+As listed in `product-brief.md` (user defaults and analyst A1–A22). A1, A2, A6, A7, A11, A13, A14 were accepted at the design freeze; A15 and A16 are superseded by the owner's decisions of 2026-11-29. Requirements depending most on analyst assumptions still open: FR-43–46 (A3), FR-58 (A4).
 
 ## Counts
-FR 69 · NFR 18 · HW 3 · SEC 9.
+FR 69 · NFR 18 · HW 3 · SEC 10.
+
+## Revision 2026-11-29
+Aligned with the settled decisions in `PROJECT_STATE.md` (backups unencrypted, no backup password, file via share sheet, no cloud service; freely configurable privacy auto-lock; app-open lock; PIN reset via phone lock; PIN never in backups). IDs unchanged.
+- Rewritten: FR-61, FR-63, FR-65, FR-66, FR-67, FR-68, FR-69, NFR-03, NFR-10, NFR-18, SEC-01, SEC-04, SEC-05, SEC-06, SEC-07.
+- Added: SEC-10 (app-open lock), which had no requirement before.
+- Out of scope and Assumptions sections updated to match `product-brief.md`.

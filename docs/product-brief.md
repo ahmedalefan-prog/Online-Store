@@ -39,7 +39,8 @@ No accounts, no logins, no roles. Privacy mode is a display state protected by a
 | Excel export; Excel import of an existing product list | | |
 | Arabic / Persian UI, switchable; Toman (Rial option); Solar Hijri calendar | | |
 | Privacy mode (PIN) hiding cost and profit everywhere | | |
-| Data on the phone, fully usable offline; scheduled cloud backup (weekly or monthly) + manual export; restore | | |
+| Data on the phone, fully usable offline; backup = one unencrypted file the owner sends anywhere through the share sheet, weekly or monthly reminder; restore from a picked file | | |
+| App-open lock with the phone's fingerprint / screen lock | | |
 
 "Share via WhatsApp" means the Android share sheet with the PDF attached; the owner taps send. The app sends no messages by itself.
 
@@ -48,7 +49,7 @@ No accounts, no logins, no roles. Privacy mode is a display state protected by a
 - A typical order (existing customer, 3 items) is entered in ≤ 60 s.
 - The close-the-day report is produced in ≤ 2 minutes with no calculation outside the app.
 - Stock counted by hand for 20 random variants matches the app in ≥ 19 of 20 (≥ 95%) after month 3.
-- A successful backup is never older than the chosen interval + 3 days.
+- A backup file is shared at least once per chosen interval + 3 days (date of the last shared file on Home).
 
 ## Assumptions (accepted defaults)
 From the user (accepted defaults):
@@ -57,11 +58,11 @@ From the user (accepted defaults):
 - Start with empty data; import products from Excel if a file exists — round 5 (no answer, default).
 - Keep all history; nothing is deleted — round 5.
 - Search by product name, barcode, customer name or phone — round 5.
-- Data on the phone only, cloud used for backups only — round 6.
+- Data on the phone only — round 6. ~~Cloud used for backups only~~ — superseded 2026-11-29: backup is a file the owner shares through the share sheet; no cloud service.
 - Android app (needed for Bluetooth printing and on-device data) — round 6.
 - Label size 40×30 mm; printer chosen by the team, budget not a constraint — round 6.
 
-Added by the analyst **[analyst]**, to confirm in the concept:
+Added by the analyst **[analyst]**, to confirm in the concept. Status at the design freeze (2026-11-29, `PROJECT_STATE.md` Decisions): A1, A2, A6, A7, A11, A13, A14 accepted; A15 and A16 superseded (see each); the others stand as defaults.
 - A1. **Order status vs payment status.** The user's lifecycle "new → paid → delivered" does not fit partial payments or delivery on credit. Modelled as two fields: order status `new → delivered` (or `cancelled`) and payment status `unpaid / partial / paid` (computed from payments). Both are shown together.
 - A2. **When a sale counts.** A WhatsApp order counts as a sale (revenue, cost of goods, profit) when it is marked delivered; a quick sale counts when it is saved. Payments count on the day they are received. Cash for the day comes from payments, not from sales.
 - A3. **Profit.** Gross profit = net sales (after discounts and returns) − cost of goods at weighted average cost at the moment of sale. The home screen shows gross profit; close the day shows gross profit, expenses and net (gross − expenses). Delivery fees charged to customers are shown as a separate line and are included in net.
@@ -76,8 +77,8 @@ Added by the analyst **[analyst]**, to confirm in the concept:
 - A12. **Installments** are a plan over an order's remaining balance (number, amounts, due dates). A payment is applied to the oldest unpaid installment first. A credit balance without a plan may have an optional due date.
 - A13. **Supplier purchases** are recorded as paid at receipt (cash/card/transfer). Supplier credit and supplier balances are not in v1 — confirm.
 - A14. **Close the day / cash:** expected cash = opening cash + cash received − cash refunds − cash expenses − cash paid to suppliers. At close the owner enters counted cash and the cash taken out; the next opening cash = counted − taken out. A closed day cannot be edited; later corrections appear on the day they are made.
-- A15. **Privacy mode** is on whenever the app starts and re-enables itself 5 minutes after the app goes to the background. Turning it on takes one tap; turning it off needs the PIN (4–6 digits). It hides cost, purchase prices and profit; it does not hide sales totals, expenses or customer debts.
-- A16. **Backup:** includes all data and photos, encrypted with a backup password set by the owner. A lost password means the backup cannot be restored. The cloud keeps the last 6 backups. Overdue = more than the chosen interval (7 or 30 days) since the last successful backup.
+- A15. **Superseded 2026-11-29** (owner's correction at concept review). ~~Privacy mode is on whenever the app starts and re-enables itself 5 minutes after the app goes to the background.~~ Now: privacy mode is on whenever the app starts and re-enables itself after the app has been in the background for the auto-lock time the owner sets (presets 1/5/15/30/60 min, any 1–1,440 min, or "only on app restart"; default 5 min). Unchanged: turning it on takes one tap; turning it off needs the PIN; it hides cost, purchase prices and profit, not sales totals, expenses or customer debts. Also settled the same day: an app-open lock with the phone's fingerprint/screen lock (on by default), and forgotten-PIN reset through the phone's screen lock.
+- A16. **Superseded 2026-11-29** (owner's correction). ~~Backup encrypted with a backup password; a lost password means the backup cannot be restored; the cloud keeps the last 6 backups.~~ Now: a backup is one **unencrypted** file with **no password**, containing all data and photos but never the PIN; the owner sends it wherever he wants (WhatsApp, Telegram, Drive, phone files…) through the share sheet; there is no cloud service and the app keeps no copies. Anyone who gets the file can read it (owner accepted). Overdue = more than the chosen interval (7 or 30 days) since the last file was shared; the app reminds, it never backs up by itself.
 - A17. **Photos** are stored compressed (longest side ≤ 1,200 px, ≤ 300 KB each).
 - A18. **Order source** field: WhatsApp / Telegram / in-store / Instagram / other.
 - A19. **Transfer payments** may carry an optional reference (tracking code or last 4 digits of the card). Card = the shop's POS terminal, recorded only.
@@ -86,9 +87,17 @@ Added by the analyst **[analyst]**, to confirm in the concept:
 - A22. **No analytics or tracking** sends shop or customer data to third parties.
 
 ## Open decisions
-- Backup destination reachable from Iran (with VPN) and from abroad — system-architect, before Phase 3 gate.
-- Label printer model and how it receives labels (bitmap vs commands), Persian font embedding in PDF — system-architect + hardware review, Phase 3.
-- Local storage engine and the ADR replacing the default "Supabase as main database" — system-architect, Phase 3.
-- Whether an app-open lock (PIN on launch) is wanted in addition to the phone's own lock, since all customer data is on the phone — user, at design freeze.
-- How a forgotten privacy PIN is reset (proposal: verify with the phone's screen lock) — user, at design freeze.
-- Supplier credit (A13) and the sale-recognition rule (A2) — user, at design freeze.
+- ~~Backup destination reachable from Iran (with VPN) and from abroad~~ — resolved 2026-11-29: no backup service; the owner shares the file himself.
+- Label printer model and how it receives labels (bitmap vs commands), Persian font embedding in PDF — model settled (Xprinter XP-365B, 2026-11-29); bitmap method and PDF fonts in Phase 3 ADRs, waiting for the architecture gate.
+- Local storage engine and the ADR replacing the default "Supabase as main database" — Phase 3 ADRs proposed, waiting for the architecture gate.
+- ~~Whether an app-open lock is wanted~~ — resolved 2026-11-29: yes, with the phone's fingerprint/screen lock.
+- ~~How a forgotten privacy PIN is reset~~ — resolved 2026-11-29: through the phone's screen lock.
+- ~~Supplier credit (A13) and the sale-recognition rule (A2)~~ — resolved 2026-11-29: both accepted.
+
+## Revision 2026-11-29
+Aligned with the settled decisions in `PROJECT_STATE.md`.
+- Scope: backup row rewritten (file via share sheet, no cloud, no encryption); app-open lock row added.
+- Success measures: backup measure restated as "file shared".
+- Accepted defaults: round-6 "cloud for backups" marked superseded.
+- A15 and A16 marked superseded with the 2026-11-29 decisions; status line for A1–A22 added.
+- Open decisions: resolved items struck through.

@@ -6,7 +6,7 @@ One user (the owner). "Privacy" column: what changes while privacy mode is on (s
 
 | ID | Screen [Arabic label] | Purpose | Reached from | Privacy mode |
 |---|---|---|---|---|
-| S01 | First-run setup [الإعداد الأول] | Shop name, logo, phone, address; language; currency; privacy PIN; backup interval and password; optional Excel import | First launch, or after "start fresh" | — |
+| S01 | First-run setup [الإعداد الأول] | Shop name, logo, phone, address; language; currency; privacy PIN and auto-lock time; app-open lock; backup reminder interval (no backup password); pointer to Excel import | First launch, or after "start fresh" | — |
 | S02 | Home [الرئيسية] | Today's sales and gross profit, new orders waiting, low stock count, debts due today, last backup and overdue banner, privacy toggle, quick actions (new order, quick sale) | Tab | Profit hidden |
 | S03 | Search [بحث] | One box: product name, barcode, customer name or phone; results grouped by type | Header on every screen | Cost hidden |
 | S04 | Orders [الطلبات] | List with filters: status (new / delivered / cancelled), payment (unpaid / partial / paid), source, date | Tab, Home | — |
@@ -35,8 +35,8 @@ One user (the owner). "Privacy" column: what changes while privacy mode is on (s
 | S27 | Reports [التقارير] | Daily / range: sales, payments by method, profit, top products, stock quantity and value, debts outstanding; export Excel | More | Profit, cost, stock value hidden |
 | S28 | Label printing [طباعة الملصقات] | Choose variants and copies (or from a purchase), preview a 40×30 mm label, print over Bluetooth, PDF sheet fallback | Product detail, Purchase, More | — (labels show sale price only) |
 | S29 | Import / Export [استيراد / تصدير] | Import products from Excel (template download, preview, errors); export products, stock, orders, customers, payments, purchases, expenses to Excel | More, First-run | Exports omit cost/profit columns |
-| S30 | Backup & restore [النسخ الاحتياطي] | Last backup, schedule (weekly/monthly), back up now, manual export to file, restore from cloud or file | More, Home banner | — |
-| S31 | Settings [الإعدادات] | Shop profile and logo, language (Arabic/Persian), currency (Toman/Rial), digits, low-stock default, privacy PIN change, auto re-hide, printer pairing, invoice footer | More | — |
+| S30 | Backup & restore [النسخ الاحتياطي] | Last backup, reminder interval (weekly/monthly), create the unencrypted backup file and send it through the share sheet, restore from a picked file | More, Home banner | — |
+| S31 | Settings [الإعدادات] | Backup card (S30 summary), shop profile, language (Arabic/Persian), theme, currency (Toman/Rial), digits, low-stock default, privacy PIN change, privacy auto-lock time, app-open lock, printer pairing, invoice footer | More | — |
 | S32 | PIN prompt [رمز الخصوصية] (dialog) | Enter PIN to turn privacy mode off or open a locked screen | Privacy toggle, S23, S24 | — |
 | S33 | More [المزيد] | Menu to S17–S31 | Tab | — |
 
@@ -100,3 +100,6 @@ flowchart TD
 ```
 
 Search (S03) is in the header of every screen.
+
+## Revision 2026-11-29
+Aligned with the settled decisions in `PROJECT_STATE.md`: S01 (no backup password; auto-lock time and app-open lock added), S30 (file via share sheet, restore from a picked file, no cloud), S31 (auto-lock time, app-open lock, theme, backup card). No screens added or removed.

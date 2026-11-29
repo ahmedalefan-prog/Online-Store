@@ -19,7 +19,7 @@ Revision 1. Update after each round of user feedback; keep a change list at the 
 | Data | `app/lib/fixtures/`. Forms validate and save to an in-memory store; reload resets. Derived totals (stock, balances, payment status) are computed from the store, except the Home and Close-the-day headline numbers, which are fixed constants in section 4 so the two screens always agree. |
 | Privacy | Privacy is **on at load**. Hidden values are **not rendered** (SEC-03): show "••••", and the real number must not be in the DOM. `?privacy=off` starts unlocked. Header eye icon toggles (off needs PIN, on is one tap). |
 | `?state=` | Each P1 screen lists the states it must be able to show through `?state=<name>`. Unknown values fall back to the normal state. |
-| Offline | The app is local. No "loading" states are needed (NFR-03). The only network-dependent action is backup (S31 section, S30). Every screen still gets an *empty* and *error* state where the spec says so. |
+| Offline | The app is local and makes no network requests (NFR-03, NFR-18). No "loading" states are needed. Backup builds a file and hands it to the share sheet; it does not need the network either. Every screen still gets an *empty* and *error* state where the spec says so. |
 | Header (all tab screens) | Start side: screen title. End side: search icon (opens S03), privacy eye. Detail screens: back arrow (mirrors in RTL) at the start side instead of the title block. |
 | Confirmations | Any action that changes money or stock and cannot be undone names the object and the action in the button ("ثبت تحویل سفارش ۱۰۴۸"), never "تایید". |
 | Sheets | S09 and S32 are bottom sheets over the current screen, opened through `?sheet=payment` / `?sheet=pin` and by buttons. |
@@ -32,7 +32,7 @@ Revision 1. Update after each round of user feedback; keep a change list at the 
 
 | ID | Screen | Pri | Route | Reached from |
 |---|---|---|---|---|
-| S01 | First-run setup | P2 | `/setup` | More footer link "نمایش راه‌اندازی اولیه" |
+| S01 | First-run setup | **P1** (promoted in v5) | `/setup` | First launch; More footer link "نمایش راه‌اندازی اولیه" |
 | S02 | Home | **P1** | `/` | Tab |
 | S03 | Search | P2 | `/search` | Header search icon |
 | S04 | Orders | **P1** | `/orders` | Tab, Home |
@@ -66,8 +66,8 @@ Revision 1. Update after each round of user feedback; keep a change list at the 
 | S32 | PIN prompt (sheet) | **P1** | `?sheet=pin` | Privacy toggle, S23 |
 | S33 | More | **P1** | `/more` | Tab |
 
-P1 screens: S02, S04, S05, S06, S07, S08, S10, S11, S12, S13, S19, S20, S23, S25, S26, S28, S31, S33 (18) + sheets S09, S32.
-P2 screens: S01, S03, S14, S15, S17, S18, S21, S22, S24, S27, S29, S30 and S16 (a filter of S12 in the prototype).
+P1 screens (Rev 1): S02, S04, S05, S06, S07, S08, S10, S11, S12, S13, S19, S20, S23, S25, S26, S28, S31, S33 (18) + sheets S09, S32. S01 was promoted to P1 later (spec below, matches prototype v5).
+P2 screens (Rev 1): S03, S14, S15, S17, S18, S21, S22, S24, S27, S29, S30 and S16 (a filter of S12 in the prototype).
 
 ---
 
@@ -113,12 +113,26 @@ Justification:
 Format per screen: Purpose · Entry · Content (priority order) · Primary action · Secondary actions · States · Fixtures · Notes.
 Persian is the default text. Arabic equivalents go in the i18n file.
 
+### S01 First-run setup — P1 — `/setup`
+
+- **Purpose:** get a fresh install ready in under 2 minutes (FR-61).
+- **Entry:** first launch; More footer link "نمایش راه‌اندازی اولیه". Full-screen, no tab bar, step counter "مرحلهٔ n از ۵" with a progress strip.
+- **Steps:**
+  1. **مشخصات فروشگاه**: logo (optional, printed on the invoice), shop name (required), phone (LTR), address.
+  2. **زبان و واحد پول**: فارسی | العربية (note "فاکتور همیشه فارسی چاپ می‌شود"); تومان | ریال with a sample amount.
+  3. **رمز حریم خصوصی**: new PIN + repeat (must match); one line saying a forgotten PIN is reset with the phone's lock; **قفل خودکار حریم خصوصی** chips ۱ · ۵ (default) · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره»; hint that any minute value can be typed later in S31.
+  4. **قفل و پشتیبان‌گیری**: switch «قفل هنگام باز کردن برنامه» (default on; "با اثر انگشت یا قفل صفحهٔ گوشی…"); **یادآوری پشتیبان‌گیری** chips هفتگی (default) · ماهانه, with the line "پشتیبان یک فایل است که خودتان با واتساپ، تلگرام یا هر برنامهٔ دیگر می‌فرستید. فایل رمزگذاری نشده است." **No backup password.**
+  5. **آماده‌اید**: summary of every choice (PIN shown as ••••) and a note that everything can be changed in Settings and products can be imported from Excel (S29).
+- **Primary action:** «بعدی» per step; last step **ورود به برنامه** → Home with a success toast. «قبلی» from step 2.
+- **States:** `?step=1..5`, `filled` (fixture values), `pin-mismatch` (step 3: "دو رمز یکسان نیستند", next disabled), step 1 with empty name (next disabled, reason "برای ادامه نام فروشگاه را وارد کنید").
+- **Notes:** restore is not offered inside S01 in v5; on a new phone the owner finishes setup, then uses S31 «بازیابی از فایل» (F8). Adding a restore entry to S01 would be a `/change`.
+
 ### S02 Home — P1 — `/`
 
 - **Purpose:** in 5 seconds: how the day is going, and what needs doing now.
 - **Entry:** tab 1; app start.
 - **Content, in order:**
-  1. Backup banner (only when overdue): "آخرین پشتیبان‌گیری ۱۰ روز پیش بود" + button "پشتیبان‌گیری همین حالا" → S31 backup card / success toast.
+  1. Backup banner (only when overdue): "آخرین پشتیبان‌گیری ۱۰ روز پیش بود" + button "ساخت فایل پشتیبان" → builds the file and opens the share sheet (same as the S31 backup card).
   2. **Today's sales** (net, large) and **gross profit** beside it (profit shows "••••" in privacy). Subline: "۳ فروش امروز · ۴ سفارش ثبت‌شده" and today's Solar date.
   3. Attention cards, each one tappable, with a count: سفارش‌های جدید (3) → S04 filtered "جدید"; بدهی‌های امروز و معوق (۳ قسط · ۱٬۴۰۰٬۰۰۰ تومان) → S20; کمبود موجودی (۷ مورد) → S12 low filter.
   4. Quick actions row: **سفارش جدید**, **فروش سریع** (two large buttons).
@@ -362,23 +376,24 @@ Persian is the default text. Arabic equivalents go in the i18n file.
 - **Purpose:** shop profile, language, currency, privacy, printer, and the backup summary.
 - **Entry:** More.
 - **Content, in order (grouped list):**
-  1. **Backup card** (the S30 summary): "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳ · موفق", interval chips هفتگی · ماهانه, buttons **پشتیبان‌گیری همین حالا** and **خروجی به فایل**, link «بازیابی از پشتیبان» (→ S30 placeholder).
+  1. **Backup card** (the S30 summary): overdue notice when due; "آخرین پشتیبان‌گیری: ۱۴۰۵/۰۹/۰۳، موفق"; after a share, the file name (LTR) and "فرستاده‌شده به <app>"; **یادآوری پشتیبان‌گیری** chips هفتگی · ماهانه; one button **ساخت فایل پشتیبان و ارسال** (builds the unencrypted file, then the phone's share sheet: واتساپ، تلگرام، گوگل درایو، ایمیل، ذخیره در فایل‌های گوشی…); help line "…با منوی اشتراک‌گذاری گوشی… می‌فرستید. فایل رمزگذاری نشده است."; secondary button **بازیابی از فایل** (phone file picker → confirmation "اطلاعات فعلی برنامه با اطلاعات این فایل جایگزین می‌شود. این کار برگشت ندارد." → «جایگزینی و بازیابی»). No password anywhere, no cloud service.
   2. **Language**: فارسی | العربية (switches the whole UI at once, preview of a sample line).
-  3. **Currency**: تومان | ریال (preview "۲۵۰٬۰۰۰ تومان" ↔ "۲٬۵۰۰٬۰۰۰ ریال").
-  4. **Digits**: محلی (Persian/Arabic) | لاتین.
-  5. **Privacy**: change PIN (opens S32 flow, needs current PIN), "قفل خودکار بعد از ۵ دقیقه" stepper (1–60).
-  6. **Printer**: paired printer row with "جفت‌کردن چاپگر" (mock list of 2 devices).
-  7. **Shop profile**: name, logo, phone, address, invoice footer.
-  8. Low-stock default (2).
-- **Primary action:** each control saves immediately with a toast; no global save button. Backup-now is the one prominent button.
-- **States:** `normal`, `backup-running` (button shows "در حال پشتیبان‌گیری از ۱۸۰ مگابایت…" with fixed width), `backup-ok`, `backup-failed` (`?state=backup-failed`: "پشتیبان‌گیری انجام نشد: اتصال به سرویس پشتیبان برقرار نیست" + «خروجی به فایل»), `backup-overdue`, `pin-change` (needs current PIN, then new PIN twice), `language-ar` (whole page flips to Arabic). Privacy: PIN change is allowed only after PIN entry.
+  3. **Theme**: مطابق گوشی | روشن | تاریک (added in v5).
+  4. **Currency**: تومان | ریال (preview "۲۵۰٬۰۰۰ تومان" ↔ "۲٬۵۰۰٬۰۰۰ ریال").
+  5. **Digits**: محلی (Persian/Arabic) | لاتین.
+  6. **Privacy**: change PIN (opens S32 flow, needs current PIN); **قفل خودکار حریم خصوصی** chips ۱ · ۵ · ۱۵ · ۳۰ · ۶۰ دقیقه · «فقط هنگام راه‌اندازی دوباره», plus a «دقیقهٔ دلخواه» field (1–1,440, error outside the range) and a line explaining the current choice (FR-63); switch **قفل هنگام باز کردن برنامه** ("با اثر انگشت یا قفل صفحهٔ گوشی", SEC-10).
+  7. **Printer**: paired printer row with "جفت‌کردن چاپگر" (mock list of 2 devices).
+  8. **Shop profile**: name, phone, address, invoice footer, «ذخیرهٔ مشخصات فروشگاه».
+  9. Low-stock default (2).
+- **Primary action:** each control saves immediately with a toast. The backup button is the one prominent button.
+- **States:** `normal`, `backup-running` (button shows "در حال ساخت فایل (۱۸۰ مگابایت)…" with fixed width), `backup-share` (share sheet open with the file name and size), `backup-ok` (file name + "فرستاده‌شده به واتساپ"), `backup-cancelled` (share sheet closed: "فایل ارسال نشد؛ پشتیبان‌گیری ثبت نشد"), `backup-failed` (`?state=backup-failed`: "ساخت فایل پشتیبان انجام نشد: فضای خالی گوشی کافی نیست"), `backup-overdue`, `restore-picker` (file picker sheet open), `auto-lock-invalid` (custom minutes empty or out of range), `pin-change` (needs current PIN, then new PIN twice), `language-ar` (whole page flips to Arabic). Privacy: PIN change is allowed only after PIN entry.
 - **Fixtures:** shop profile and printer (4.1).
 
 ### S32 PIN prompt — P1 sheet — `?sheet=pin`
 
 - **Purpose:** turn privacy off, or open a locked screen (F9).
 - **Entry:** header eye (when privacy on), S23, S24, S31 PIN change.
-- **Content:** title "رمز حریم خصوصی را وارد کنید"; line saying why ("برای دیدن بهای تمام‌شده و سود"); 4–6 dots; numeric pad (digits follow the digit setting, input accepts all three); "رمز را فراموش کرده‌اید؟" link → info text "با قفل صفحه گوشی تأیید می‌شود" (flagged open decision).
+- **Content:** title "رمز حریم خصوصی را وارد کنید"; line saying why ("برای دیدن بهای تمام‌شده و سود"); 4–6 dots; numeric pad (digits follow the digit setting, input accepts all three); "رمز را فراموش کرده‌اید؟" link → phone screen-lock check, then a new PIN (SEC-04, settled 2026-11-29).
 - **Primary action:** **نمایش اطلاعات مالی** (when opened from the eye) / **باز کردن خرید** (from S23): label names what opens. The prototype also auto-submits at 4 digits.
 - **States:** `entry`, `wrong` (dots shake and text "رمز اشتباه است · ۴ تلاش باقی مانده"), `locked-out` (`?state=locked`: "۳۰ ثانیه صبر کنید" with countdown, pad disabled), `success` (sheet closes, header eye changes to the "visible" icon, toast "حریم خصوصی خاموش شد، با یک ضربه دوباره روشن می‌شود").
 - **Fixtures:** PIN `1234`.
@@ -548,8 +563,8 @@ Past closes list: 1405/09/07 expected 3,100,000 counted 3,100,000; 09/06 differe
 | F5 Installment and reminder | **Full** | Home card → S20 → S09 pre-filled → balance updates; reminder sheet (mock WhatsApp); setup via S06 → S10. Customer list S18 is a placeholder, so the customer is reached from S20, S06 or the S12-like search stub only. |
 | F6 Close the day | **Full** | Home or More → S26 → counted cash → difference note → confirm → closed state and share mock. |
 | F7 Print labels | **Full** | S13 or S23 or More → S28 with all printer states mocked. Pairing opens S31 printer row (mock list). |
-| F8 Backup and restore | **Partly** | Home banner and S31 backup card: back up now (success and failure), export to file mock, interval. **Restore** and first-run restore (S01, S30) are P2 placeholders. |
-| F9 Privacy mode | **Full** | App opens private; eye → S32 → wrong PIN, lockout, success → values appear (S02, S06, S13, S26, S12) → eye again turns it back on; S23 locked; "5 minutes in background" is simulated by a button in the demo-banner panel. |
+| F8 Backup and restore | **Full (mocked native parts)** | Home banner or S31 → build file → mock share sheet (shared / cancelled / not enough space) → last backup updated; reminder interval chips; S31 «بازیابی از فایل» → mock file picker → replace confirmation. No password, no cloud. |
+| F9 App lock and privacy mode | **Full** | App opens private; eye → S32 → wrong PIN, lockout, success → values appear (S02, S06, S13, S26, S12) → eye again turns it back on; S23 locked; "N minutes in background" (the configured auto-lock time) and "close and reopen the app" are simulated by buttons in the demo-banner panel. |
 
 ---
 
@@ -566,9 +581,10 @@ Past closes list: 1405/09/07 expected 3,100,000 counted 3,100,000; 09/06 differe
 9. **Installment payment to a quick sale on credit.** F2 allows credit with an optional plan (F5), but S10 is reached only from S06. A quick sale on credit therefore reaches S10 through its S06 page; the S08 success sheet adds "ایجاد خطة اقساط" when the sale has a remainder.
 10. **Customer list (S18) is P2** but F5 starts from customers in some paths. Mitigated: S19 is reachable from S06, S20 and search results; S18 placeholder links to the same S19 fixtures.
 11. **S26 and S11 fixtures differ on purpose.** The 450,000 refund in S26 is the روسری returned from #1044; the S11 default order is #1046 (refund 405,000). A completed return in the prototype updates S06 only; Home and S26 stay at their constants. State this to the user so the mismatch is not read as a bug.
-12. **S01 First-run setup** is P2, so the prototype never shows PIN and backup-password creation, although FR-61 requires them. Not needed for the design freeze flows, but the user should see this screen before architecture; promote to P1 if the user asks.
+12. ~~**S01 First-run setup** is P2, so the prototype never shows PIN and backup-password creation.~~ Resolved: S01 is P1 in v5 (spec above); the backup password was dropped by the owner (2026-11-29).
 
 ---
 
 ## 7. Revision log
 - Rev 1 (2026-11-29): first version from sitemap, flows, data model, requirements.
+- Revision 2026-11-29 (alignment with settled decisions and prototype v5; no new scope): section 0 offline rule (no network at all); S01 promoted to P1 with a spec matching v5 (no backup password, auto-lock chips, app-open lock switch, reminder interval); S02 banner button label; S31 backup card (one "build file and send" action, restore from file, unencrypted note, new states), theme row, privacy auto-lock 1–1,440 / "only on restart" replacing the fixed 5 min, app-open lock switch; S32 forgot-PIN settled; section 5 F8/F9 rows; section 6 item 12 resolved.

@@ -7,7 +7,7 @@
 **Online Store** (`ahmedalefan-prog/online-store`). Idea as given by the user: an online store. No further details yet — everything else comes from discovery. Not an electronics project so far (firmware/hardware phases skipped unless discovery says otherwise).
 
 ## Current phase
-Phase 2 — Concept and prototype. Product documents written (33 screens, 9 flows, 21 entities, FR 69 / NFR 18 / SEC 9 / HW 3).
+Phase 2 — Concept and prototype sent to the user for review (design-freeze gate). Branch `concept/prototype`: 18 P1 screens + 2 sheets, 13 placeholders, Persian default with Arabic switch, Android project; 375 screenshots, 0 automated issues; `docs/concept.md` in Arabic.
 
 ## Discovery answers
 **Round 1 (2026-11-29):**
@@ -88,6 +88,8 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
+- Known MINOR for the revision round: invoice table, 'فری‌سایز' overlaps the colour column at 390 px.
+- Fix loops so far: 1 (middle-dot separator read as Persian zero, found by orchestrator review).
 - Skill gaps found during discovery, to fix in the template's `product-discovery/references/questions.md` (and log in `docs/lessons.md`): store-management list lacks variants, expenses, order status, messaging-app intake; Data lacks a retail/clothing sub-list (size systems, variant pricing, cost method, installments); Constraints lack hosting reachability per country + VPN, backup/restore/device loss, native-vs-web for Bluetooth/background features; printing lacks Persian digits/fonts on invoices and labels.
 
 ## Open questions / waiting on the user
@@ -105,4 +107,4 @@ To confirm at the design freeze (analyst assumptions that change behaviour; the 
 |---|---|---|---|---|---|
 
 ## Last session
-<date> — <what was done, what is next>
+2026-11-29 — Discovery (6 rounds), documents, screen specs, prototype, concept. Next: user feedback on the concept and the APK, revise, then design freeze.

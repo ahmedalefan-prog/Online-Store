@@ -33,6 +33,7 @@ cp ../.claude/skills/android-capacitor/templates/globals.css app/globals.css
 npm run build && npx cap add android && npx cap sync android
 ```
 Commit the generated `app/android/` folder (it is source, not a build output). Its own `.gitignore` excludes build files.
+Add `"android/**"` to the ignores in `app/eslint.config.mjs`: `cap sync` copies the built site into `android/.../assets/public`, and lint fails on it (found in online-store).
 
 `appId` is permanent once published (reverse domain, lowercase, e.g. `com.<owner>.<product>`). Decide it in an ADR.
 

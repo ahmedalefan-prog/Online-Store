@@ -1,9 +1,9 @@
 ---
 name: arabic-rtl-ui
-description: Arabic right-to-left UI rules for Next.js + Tailwind monitoring apps — layout direction, number/unit/date formatting, bidi isolation of readings, icon mirroring, device freshness states, chart conventions and Arabic copy. Use for any screen, component or UX spec in app/ or docs/ux.md.
+description: Arabic and Persian right-to-left UI rules for Next.js + Tailwind apps (device dashboards and business apps) — layout direction, digits (Latin / Arabic-Indic / Persian), calendars (Gregorian / Solar Hijri), money (Toman/Rial/IQD), time zones, number/unit/date formatting, bidi isolation of readings, icon mirroring, device freshness states, chart conventions and Arabic copy. Use for any screen, component or UX spec in app/ or docs/ux.md.
 ---
 
-# Arabic RTL UI for device dashboards
+# Arabic / Persian RTL UI
 
 ## Setup (once per app)
 
@@ -19,13 +19,18 @@ description: Arabic right-to-left UI rules for Next.js + Tailwind monitoring app
 
 ## Numbers, units, dates
 
-- One setting decides digits for the whole app: `DIGITS` in `format.ts` (`"latn"` = 0-9, `"arab"` = ٠-٩). Default `latn` for sensor readings (decimals and units read faster); the UX spec may change it. Never mix both on one screen.
+- **One locale config for the whole app:** `APP_LOCALE` in `format.ts` sets UI language (`ar`/`fa`), digits (`latn` 0-9, `arab` ٠-٩, `arabext` Persian ۰-۹), calendar (`gregory`, `persian` = Solar Hijri, `islamic-umalqura`), time zone, and money unit. Set it per project from the product brief (it ships with Iraq defaults); if the user can switch language, store the choice and pass the config to the helpers.
+- Defaults by audience: device dashboards → `latn` for sensor readings; Persian business apps → `arabext` + `persian` calendar + `Asia/Tehran`; Arabic business apps → `arab` or `latn` as the brief says.
+- Never mix digit systems on one screen. **Exception:** the human-readable line under a barcode stays Latin (scanners and suppliers expect it).
+- **Money:** `formatMoney(amount)` with amounts stored as integers in the base unit (e.g. whole Toman); a display-only factor converts to Rial (×10). Never store floats for money.
+- **User input:** run `toLatinDigits()` on every numeric field before parsing — users type Persian, Arabic-Indic or Latin digits, often with separators.
+- **Business day:** use `startOfLocalDay()` with the shop's time zone for "today" totals and closing the day, not the phone's current zone (the owner may be travelling).
 - **Always isolate a reading** with `<ReadingValue>` (renders `<bdi dir="ltr">`). Without isolation, `25.4 °C` or `-3.2 kW` reorders inside Arabic text and becomes wrong: the minus sign jumps.
 - Same for IDs, MAC/IP addresses, serial numbers, firmware versions, phone numbers: wrap in `<bdi dir="ltr">`.
 - Units: SI symbols in Latin (`°C`, `%RH`, `V`, `A`, `kWh`, `dBm`) — they are universal on datasheets and meters. Unit names in prose may be Arabic.
-- Dates/times: `Intl.DateTimeFormat` via `formatDateTime`, time zone `Asia/Baghdad` unless the device's site says otherwise. Relative times ("قبل ٥ دقائق") via `formatRelative`.
+- Dates/times: `formatDate` / `formatDateTime` (calendar and time zone from `APP_LOCALE`; Solar Hijri renders as "۸ آذر ۱۴۰۵"). Relative times ("قبل ٥ دقائق") via `formatRelative`.
 
-## Device freshness — every device view must show it
+## Device freshness — every device view must show it (device projects only)
 
 `freshness.ts` → `deviceFreshness(lastSeen, expectedIntervalMs, now)`:
 | State | Rule | Display |

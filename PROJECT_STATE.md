@@ -116,7 +116,7 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 - Screens and flows after the design freeze
 
 ## In progress
-- Phase 5 (branch `phase5/build`, draft PR #4): native layer committed (b9de17e); data layer committed (c284acc): lib/domain + lib/db, 115 tests green incl. NFR-12 invariants and 100k-order perf smoke; CI now runs `npm test`. Next: frontend-developer wiring screens to the repositories (running), bug #3 fix, change #1/#2 UI; then Phase 6.
+- Phase 5 (branch `phase5/build`, draft PR #4): native layer committed (b9de17e); data layer committed (c284acc): lib/domain + lib/db, 115 tests green incl. NFR-12 invariants and 100k-order perf smoke; CI now runs `npm test`. Screens wired to the repositories (79db362): DataProvider, query-param detail routes, backup/restore UI (changes #1/#2), bug #3 fixed with check-fonts in lint; 119 tests green; CI green; debug APK sent to owner. Data-layer gaps reported by frontend (aggregates for debts/supplier totals/expenses, per-customer payments, supplier paging, backup progress/size, invoice logo) → address in Phase 7 if reviewers rate them MAJOR. Next: Phase 6 verification.
 - Phase 3 architecture written (docs/architecture.md, ADR-001…010), PR #2; product docs aligned with settled backup/security decisions (SEC-10 added). Architect follow-ups after approval: ADR-008 (auto-lock has no 0, "only on restart", FLAG_SECURE), §10 coverage table (SEC-10, FR-65/69), backup file name per ADR-004.
 - Phase 5 notes from architecture: detail routes → query params; average cost per variant in whole Toman (prototype bug); per-screen queries instead of loading all tables.
 - v5 (2026-11-29): owner said orders were chaotic and the search/filter-chip bar on every page should be collapsible → list pattern (collapsed search, one filter sheet, segmented Orders tabs باز/تحویل‌شده/لغوشده, two-line rows, pills only when outstanding). Open question: a delivered-but-unpaid order appears in both باز and تحویل‌شده.
@@ -133,7 +133,7 @@ Changing these needs an ADR and the user's approval, never as part of a bug fix:
 |---|---|---|---|---|---|
 | 1 | 2026-11-29 | change | Data-only quick backup (optional) — documented (FR-70, FR-72, ADR-004) | PR #3 | — |
 | 2 | 2026-11-29 | change | Restore button on first-run setup — documented (FR-71, ADR-004) | PR #3 | — |
-| 3 | 2026-11-29 | bug (open) | `font-bold`/`font-medium` generate no CSS (globals.css resets `--font-weight-*`); 9 uses in ui.tsx/ListBar.tsx render at 400. Fix in Phase 5 via /bug with a CSS-class check | — | — |
+| 3 | 2026-11-29 | bug (fixed 79db362) | `font-bold`/`font-medium` generate no CSS (globals.css resets `--font-weight-*`); 9 uses in ui.tsx/ListBar.tsx render at 400. Fix in Phase 5 via /bug with a CSS-class check | — | — |
 
 ## Last session
 2026-11-29 — Discovery (6 rounds), documents, screen specs, prototype, concept. Next: user feedback on the concept and the APK, revise, then design freeze.
